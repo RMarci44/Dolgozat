@@ -170,83 +170,59 @@ A `Kísérleti platform és beágyazott megvalósítás`, valamint az `Eredmény
 
 A `Következtetések és jövőbeli munka` szakasz a dolgozat lezárásának első változataként használható, de a beadás előtt frissíteni kell a legutolsó validációs eredmények alapján.
 
-## Bekezdés-szintű megfeleltetés a C9BUSV_diplomamunka.docx vázához
+## Hova másold a fejlesztési anyag bekezdéseit
 
-Az alábbi lista azt mutatja, hogy a fejlesztési anyag copy-ready bekezdései a `Dolgozat/C9BUSV_diplomamunka.docx` jelenlegi bekezdésszámozása szerint hova illeszthetők. A `C9BUSV ¶...` jelölés a Word dokumentumból kiolvasott bekezdésszámot jelenti. A `Projektalap / forrás` és `TODO` megjegyzéseket nem érdemes változtatás nélkül bemásolni a dolgozat főszövegébe; ezek szerkesztési segédletek.
+Ez a rész a `Dolgozat/C9BUSV_diplomamunka.docx` jelenlegi fejezetcímei alapján mondja meg, hogy a fenti szövegeket hova érdemes bemásolni. A korábbi, Wordből kiolvasott bekezdésszámokat szándékosan kivettem, mert kézi szerkesztéshez nem elég beszédesek. A keresendő pont mindig a dolgozatban látható fejezet- vagy alcím.
 
-### Bevezetés és célkitűzés
+### Bevezetés
 
-- FA-BEV-01: „A villamos hajtású kormányművekben alkalmazott...” → `C9BUSV ¶087` `Bevezetés` fejezet alá, nyitó motivációs bekezdésként.
-- FA-BEV-02: „A diplomamunka célja egy IPMSM motor hibrid...” → `C9BUSV ¶087` `Bevezetés` fejezet alá, célkitűzésként.
-- FA-BEV-03: „A jelenlegi projektállapot alapján a munka...” → `C9BUSV ¶087` `Bevezetés` fejezet alá, saját munka áttekintéseként.
-- FA-BEV-04: „A fejlesztés eddigi eredményei szerint...” → `C9BUSV ¶087` `Bevezetés` fejezet végére, jelenlegi eredmény és korlát összefoglalóként.
+A fejlesztési anyag `Bevezetés és célkitűzés` fejezetének első négy bekezdését a dolgozat `Bevezetés` fejezete alá másold. Ezek sorrendben a motivációt, a diplomamunka célját, az eddig elvégzett saját munkát és a jelenlegi eredmények rövid összefoglalását adják. Ha a bevezetésben már van saját szöveg, akkor ezekkel inkább bővítsd, ne automatikusan cseréld le.
 
-### Sensorless control elmélet
+### Elméleti háttér / Sensorless control elmélet
 
-- FA-HFI-01: „Kis fordulatszámon a visszaható elektromotoros erő...” → `C9BUSV ¶337-339`, főleg a `Miért nem működik jól bEMF alacsony...` és `Jelbefecskendezés elve...` alcímek alá.
-- FA-HFI-02: „A vizsgált struktúrában az alacsony sebességű...” → `C9BUSV ¶339` és `C9BUSV ¶344`, a HFI injektálás és demoduláció/PLL magyarázatához.
-- FA-HFI-03: „A gyakorlati megvalósításban a módszer érzékeny...” → `C9BUSV ¶340`, `C9BUSV ¶345` és `C9BUSV ¶346`, a hullámformák, nemidealitások és akusztikai/EMC kompromisszumok alá.
-- FA-SMO-01: „Nagyobb fordulatszámokon a motor indukált feszültsége...” → `C9BUSV ¶347-348`, a bEMF alapú nagysebességű becslés bevezetéséhez.
-- FA-SMO-02: „Az SMO alapgondolata, hogy a valós motorral...” → `C9BUSV ¶349`, `C9BUSV ¶354` és `C9BUSV ¶356`, a megfigyelő működéséhez és diszkrét/PLL jellegű implementációhoz.
-- FA-SMO-03: „A módszer gyakorlati korlátja, hogy erősen függ...” → `C9BUSV ¶355`, a paraméterérzékenység alá.
-- FA-HYB-01: „A hibrid sensorless stratégia célja...” → `C9BUSV ¶357-358`, a váltási kritériumok elméleti bevezetéséhez.
-- FA-HYB-02: „A projektanyagok szerint az átváltás nemcsak...” → `C9BUSV ¶359-362`, az átmenet, blending, stabilitás és hibakezelés alá.
+A `Sensorless control elmélet` fejezet HFI-ről szóló első három bekezdését a dolgozat `Sensorless control elmélet` > `Alacsony fordulatszámon – szaliencia alapú (HFI)` része alá másold. Az első bekezdés a kis fordulatszámú bEMF-problémához illik, a második a `Jelbefecskendezés elve` és `Demoduláció és szögkinyerés` alcímekhez, a harmadik pedig a `HFI hullámformák`, `Nemidealitások` és `Akusztikus/EMC` részekhez.
+
+A `Nagyobb fordulatszámú becslés SMO jellegű megfigyelővel` alatti három bekezdést a dolgozat `Sensorless control elmélet` > `Magas fordulatszámon – bEMF alapú` része alá másold. Az első bekezdés a bEMF/fluxusbecslés alapegyenleteihez, a második a megfigyelők áttekintéséhez és diszkrét implementációhoz, a harmadik pedig a paraméterérzékenység alcímhez tartozik.
+
+A `Hibrid HFI-SMO stratégia` két bekezdését a dolgozat `Sensorless control elmélet` > `Stratégiaváltás elmélet (hibrid sensorless)` része alá másold. Az első bekezdés a váltási kritériumokhoz, a második az átmenet, blending, stabilitás és hibakezelés alcímekhez illik.
 
 ### Irodalomkutatás és algoritmusválasztás
 
-- FA-IROD-01: „A sensorless IPMSM szabályozás irodalmában...” → `C9BUSV ¶363-365`, a kapcsolódó munkák és összehasonlítási keretrendszer nyitásához.
-- FA-IROD-02: „A dolgozatban választott hibrid megközelítés indoka...” → `C9BUSV ¶366-367`, az alacsony és magas sebességű módszer választásának indoklásához.
-- FA-IROD-03: „A projekt jelenlegi állapotában az irodalomkutatás mellett...” → `C9BUSV ¶368`, a tervezési döntések összefoglalásához.
+Az `Irodalomkutatás és algoritmusválasztás` három bekezdését a dolgozat azonos című fejezete alá másold. Az első bekezdés a kapcsolódó munkák és összehasonlítási szempontok bevezetése, a második a HFI és SMO választásának indoklása, a harmadik pedig a megvalósítási korlátok és tervezési döntések összefoglalása. Ide később még konkrét szakirodalmi hivatkozásokat kell tenni.
 
 ### Tervezett rendszer és szoftverarchitektúra
 
-- FA-ARCH-01: „A fejlesztett rendszer több rétegből épül fel...” → `C9BUSV ¶370-371`, a rendszeráttekintés és jelutak/blokkvázlat alá.
-- FA-ARCH-02: „A sensorless rész a FOC lánchoz szorosan kapcsolódik...” → `C9BUSV ¶371`, a FOC, megfigyelő és váltólogika kapcsolatának leírásához.
-- FA-ARCH-03: „A beágyazott szoftverben külön figyelmet igényel...” → `C9BUSV ¶373-374`, a jelkezelés, numerikus reprezentáció és paramétermenedzsment alá.
+A `Tervezett rendszer és szoftverarchitektúra` három bekezdését a dolgozat azonos című fejezete alá másold. Az első bekezdés a `Rendszeráttekintés` és `Jelutak és blokkvázlat` részekhez tartozik, a második a FOC, HFI, SMO és váltólogika kapcsolatát írja le, a harmadik pedig a `Jelkezelés` és `Paramétermenedzsment` alcímeket fejleszti.
 
 ### Matlab/Simulink implementáció
 
-- FA-SIM-01: „A Matlab/Simulink környezet célja...” → `C9BUSV ¶376`, a szimulációs modell felépítése alá.
-- FA-SIM-02: „A modellben a FOC szabályozás mellett...” → `C9BUSV ¶377-389`, az IPMSM, inverter, FOC és sensorless blokkok összefoglaló átvezetőjeként.
-- FA-SIM-03: „A Simulink környezetben külön szerepet kapnak...” → `C9BUSV ¶377`, `C9BUSV ¶384` és `C9BUSV ¶386-388`, a paramétertáblák és sensorless modellezés összekötéséhez.
+A `Matlab/Simulink implementáció` három bekezdését a dolgozat `Matlab/Simulink implementáció` fejezete alá másold. Az első bekezdés a `Szimulációs modell felépítése` alcímhez való, a második az IPMSM, inverter, FOC és sensorless blokkok közös áttekintése, a harmadik pedig a paramétertáblák, fluxusmodell és sensorless modellezés kapcsolatát írja le.
 
 ### Szimulációs vizsgálatok
 
-- FA-SZIMV-01: „A szimulációs vizsgálatok elsődleges célja...” → `C9BUSV ¶392-393`, a tesztmátrix és teljesítménymutatók alá.
-- FA-SZIMV-02: „A jelenlegi projektállapot alapján a szimulációs modell...” → `C9BUSV ¶394-395`, a paramétereltérés, robusztusság, zaj és inverterhatások alá.
-- FA-SZIMV-03: „A szimulációs eredmények értékelésekor nem elegendő...” → `C9BUSV ¶396-397`, a váltási átmenetek és eredményösszegzés alá.
+A `Szimulációs vizsgálatok` három bekezdését a dolgozat azonos című fejezete alá másold. Az első bekezdés a tesztmátrixhoz és teljesítménymutatókhoz illik, a második a paramétereltérés, robusztusság, zaj és inverterhatások részt fejleszti, a harmadik pedig a váltási átmenetek és eredményösszegzés alá való.
 
 ### Motorparaméter- és fluxusazonosítás
 
-- FA-FLUX-01: „A sensorless szabályozás pontossága erősen függ...” → `C9BUSV ¶254` `Paraméterek és hőfüggések...` részhez átvezetőként, vagy új alfejezetként `C9BUSV ¶399` előtt.
-- FA-FLUX-02: „A fluxusmap mérési és kiértékelési folyamat...” → új `Motorparaméter- és fluxusazonosítás` alfejezetbe javasolt `C9BUSV ¶399` előtt; másodlagosan `C9BUSV ¶401` adatgyűjtési részéhez kapcsolható.
-- FA-FLUX-03: „A projektben két fő azonosítási irány különíthető el...” → új alfejezetbe javasolt `C9BUSV ¶399` előtt, vagy `C9BUSV ¶406` kísérleti eljárások alá.
-- FA-FLUX-04: „A beágyazott fluxusazonosítás megvalósítása külön állapotgépet...” → `C9BUSV ¶402-405`, a beágyazott implementáció, kódstruktúra és hibakezelés alá.
+A `Motorparaméter- és fluxusazonosítás` négy bekezdésének a dolgozatban érdemes külön alcímet adni. Javasolt helye a `Kísérleti platform és beágyazott megvalósítás` fejezet előtt, mert ezek az eredmények magyarázzák, hogy a HFI és SMO miért érzékeny a munkapontfüggő paraméterekre. Ha nem akarsz új fő fejezetet nyitni, akkor tedd a `Kísérleti platform és beágyazott megvalósítás` fejezet elejére `Motorparaméter- és fluxusazonosítás` alcímmel.
+
+Az első bekezdés a paraméterfüggés általános indoklása, a második a konkrét fluxusmap mérési tartományok és számszerű eredmények összefoglalása, a harmadik a zárt hurkú és nyílt hurkú azonosítás összehasonlítása, a negyedik pedig az ECU-n futtatható fluxusazonosítási állapotgép és mérési folyamat leírása.
 
 ### Kísérleti platform és beágyazott megvalósítás
 
-- FA-KIS-01: „A kísérleti validáció beágyazott EPS hajtáskörnyezetben...” → `C9BUSV ¶399-402`, a tesztpad, mérésrendszer és beágyazott implementáció bevezetéséhez.
-- FA-KIS-02: „A HFI megvalósításánál a nagyfrekvenciás jel...” → `C9BUSV ¶407-408`, az indítási, alacsony/magas sebességű és váltási tesztek HFI oldalához.
-- FA-KIS-03: „Az SMO megvalósításánál a legfontosabb gyakorlati...” → `C9BUSV ¶408-409`, a nagysebességű és terheléslépcsős tesztek értelmezéséhez.
+A `Kísérleti platform és beágyazott megvalósítás` három bekezdését a dolgozat azonos című fejezete alá másold. Az első bekezdés a tesztpad, mérőrendszer és beágyazott környezet bevezetésére való. A második a HFI gyakorlati teszteléséhez, az indítási és kis sebességű vizsgálatokhoz kapcsolódik. A harmadik az SMO beágyazott megvalósításához, nagyobb sebességű és terheléslépcsős tesztekhez illik.
 
 ### Eredmények és összehasonlítás
 
-- FA-ERED-01: „Az eddigi eredmények alapján a hibrid sensorless...” → `C9BUSV ¶412-414`, az eredményfejezet nyitásához és kulcsgörbék bevezetéséhez.
-- FA-ERED-02: „Nagyobb nyomatékoknál ugyanakkor a két sensorless...” → `C9BUSV ¶414-416`, a HFI/SMO hibaképek és váltási stratégia értékeléséhez.
-- FA-ERED-03: „A szimuláció és mérés összehasonlításának fő tanulsága...” → `C9BUSV ¶415`, a modell és valóság eltérései alá.
-- FA-ERED-04: „A belső projektanyagok néhány külön validációs eredményt...” → `C9BUSV ¶417`, a tanulságok és javasolt fejlesztések alá.
+Az `Eredmények és összehasonlítás` négy bekezdését a dolgozat `Eredmények és összehasonlítás (szimuláció vs mérés)` fejezete alá másold. Az első bekezdés az eredményfejezet nyitása, a második a HFI és SMO nagy nyomatékú hibaképeinek értelmezése, a harmadik a szimuláció és mérés eltéréseinek magyarázata, a negyedik pedig a még pontosítandó belső validációs eredmények óvatos kezelése.
 
 ### Következtetések és jövőbeli munka
 
-- FA-KOV-01: „A munka jelenlegi állása alapján...” → `C9BUSV ¶420`, a fő eredmények rövid összefoglalásához.
-- FA-KOV-02: „A legfontosabb következtetés, hogy...” → `C9BUSV ¶421`, a korlátok és tartományfüggés megfogalmazásához.
-- FA-KOV-03: „A további munka fő irányai...” → `C9BUSV ¶422`, a továbbfejlesztési irányok alá.
+A `Következtetések és jövőbeli munka` három bekezdését a dolgozat azonos című záró fejezete alá másold. Az első a fő eredmények összefoglalása, a második a módszer korlátait és a hibrid stratégia tanulságát írja le, a harmadik pedig a továbbfejlesztési irányokat sorolja fel.
 
 ### Szerkesztési segédletek
 
-- A `Projektalap / forrás` sorok az adott fejezethez tartozó helyi projektforrásokat jelölik; ezek a dolgozat végleges főszövegében vagy lábjegyzetként, vagy saját munkát alátámasztó belső megjegyzésként kezelhetők.
-- A `TODO` sorok nem kész dolgozatszövegek, hanem azt jelzik, hogy a végleges Word dokumentumban hova kell ábra, mérési azonosító, irodalmi hivatkozás vagy pontosított numerikus adat.
-- A `Beillesztési javaslat`, a jelen `Bekezdés-szintű megfeleltetés` és a `Projektforrások rövid listája` fejezetek nem a diplomamunka főszövegébe szánt részek, hanem szerkesztési segédletek.
+A `Projektalap / forrás` sorokat ne másold be változtatás nélkül a diplomamunka főszövegébe. Ezek arra valók, hogy tudd, melyik helyi projektanyagból származik az adott szakasz tartalma. A `TODO` sorok szintén nem kész dolgozatszövegek: azt jelzik, hogy a végleges Word dokumentumban hova kell ábra, mérési azonosító, irodalmi hivatkozás vagy pontosított numerikus adat.
 
 ## Projektforrások rövid listája
 
