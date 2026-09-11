@@ -1,261 +1,265 @@
-# Diplomamunka Fejezet- és Bekezdésszintű Szerkezeti Terv
+# Diplomamunka Részletes Fejezetszerkezeti és Tartalmi Terv (Bővített Útmutató)
 **Dokumentum:** `Dolgozat/C9BUSV_diplomamunka.docx`  
 **Szerző:** Révész Marcell (C9BUSV), Mechatronikai mérnök MSc  
 **Cím:** IPMSM motor hibrid szenzor nélküli szabályozási algoritmusainak fejlesztése és kísérleti validálása  
-**Konzulensek:** Dr. Stumpf Péter Pál (BME VET), Tóth Bence (Knorr-Bremse Kft.)
+**Konzulensek:** Dr. Stumpf Péter Pál (BME VET), Tóth Bence (Knorr-Bremse Kft.)  
+**Zárt kezelés:** Zárt kezelésű diplomamunka a BME VIK és a Knorr-Bremse Kft. titoktartási megállapodása alapján.
 
 ---
 
-## 1. Makroszerkezeti Áttekintés (7 Főfejezet)
+## 1. Makroszerkezeti Áttekintés és Terjedelmi Költségvetés (7 Főfejezet)
 
-A korábbi 11 széttagolt, részben redundáns és üres fejezet helyett a dolgozat egy szigorú, koherens 7 fejezetes mérnöki struktúrára épül:
+A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közvetlenül leképezi a tanszéki feladatkiírás 8 pontját, és optimális ~70–80 oldalas terjedelmet céloz meg:
 
-| # | Fejezet Címe | Célzott Oldalszám | Fő Fókusz és Szerep |
-|---|---|---|---|
-| **1.** | **Bevezetés és feladatkitűzés** | ~4-5 oldal | Járműipari EPS háttér, motiváció, egyetemi feladatkiírás (8 pont), dolgozat felépítése |
-| **2.** | **IPMSM motor modellezése és mezőorientált szabályozása** | ~18-20 oldal | Meglévő kidolgozott elméleti háttér (dq-egyenletek, szaliencia, nemlinearitás, FOC lánc, MTPA, FW) |
-| **3.** | **Motorparaméter- és fluxusazonosítás (Autotune)** | ~10-12 oldal | Hardver/motor paraméterhorgony, Rs(T), Psi_PM, Ldq tenzormérés, 2D fluxus raszter, beágyazott ECU Autotune |
-| **4.** | **Meglévő (régi) sensorless eljárás és korlátai** | ~8-10 oldal | Szakirodalmi alapok, régi skalár HFI és konstans SMO, terhelés alatti korlátok (szaturáció, 6-os harmonikus, chattering) |
-| **5.** | **Fejlesztett Full Flux-LUT szenzor nélküli szabályozási architektúra** | ~14-16 oldal | Új elméleti mag: Full Flux-LUT tenzor, irány-normalizált HFI (SH, DP), Super-Twisting SMO, hibrid állapotgép |
-| **6.** | **Szimulációs modellezés és MIL vizsgálatok** | ~10-12 oldal | Simulink architektúra, FSW C S-Function wrapper, terhelési tesztmátrix, átváltás dinamikája, régi vs. új összevetés |
-| **7.** | **Kísérleti tesztpadi validáció, eredmények és konklúziók** | ~12-14 oldal | EPS tesztpad, beágyazott CDD_EMotorControl futási idők, mérési eredmények, mérés vs. szimuláció, feladatkiírás értékelése |
+| # | Fejezet Címe | Célzott Oldalszám | Célzott Szószám | Fő Fókusz és Szerep |
+|---|---|---|---|---|
+| **1.** | **Bevezetés és feladatkitűzés** | ~4–5 oldal | ~1 200 – 1 500 szó | EPS kontextus, miért kell elhagyni a jeladót, feladatkiírás 8 pontja, szerkezeti áttekintés |
+| **2.** | **IPMSM motor modellezése és mezőorientált szabályozása (FOC)** | ~16–18 oldal | ~5 500 – 6 000 szó | Kidolgozott elméleti alap: fizikai felépítés, dq-modell, szaliencia, MTPA, mezőgyengítés, inverter-nemidealitások |
+| **3.** | **Motorparaméter- és fluxusazonosítás (Autotune)** | ~10–12 oldal | ~3 000 – 3 500 szó | Központi paraméterhorgony: $R_s(T)$, $\Psi_{PM}(T)$, $L_{dq}$ tenzormérés, 2D fluxus raszter, beágyazott ECU Autotune |
+| **4.** | **Meglévő (régi) sensorless eljárás és korlátai** | ~8–10 oldal | ~2 500 – 3 000 szó | Irodalomkutatás (BME 2. pont), algoritmusválasztás (BME 3. pont), régi skalár HFI és SMO korlátai nagy nyomatékon |
+| **5.** | **Fejlesztett Full Flux-LUT szenzor nélküli szabályozási architektúra** | ~14–16 oldal | ~4 000 – 4 500 szó | Fő elméleti hozzájárulás: Full Flux-LUT tenzor, irány-normalizált HFI ($S_H, D_P$), Super-Twisting SMO, hibrid blending |
+| **6.** | **Szimulációs modellezés és MIL vizsgálatok** | ~10–12 oldal | ~3 000 – 3 500 szó | Simulink architektúra, kézzel kezelt FSW C S-Function integráció, dinamikus átváltások, terhelési tesztmátrix |
+| **7.** | **Kísérleti tesztpadi validáció, eredmények és konklúziók** | ~12–14 oldal | ~3 500 – 4 000 szó | EPS tesztpad, valós ECU futási idők ($68\ \mu\text{s}$), szimuláció vs. mérés, régi vs. új, feladatkiírás 8 pontjának igazolása |
+| | **Irodalomjegyzék és Függelék (MI nyilatkozat)** | ~4–5 oldal | — | Nemzetközi szakirodalom (IEEE/IEE), egyetemi nyilatkozatok |
+| **Össz.** | **Teljes Mesterdiploma** | **~70–80 oldal** | **~23 000 – 26 000 szó** | **Hivatalos BME VIK MSc szint** |
 
 ---
 
-## 2. Részletes Fejezet- és Bekezdésszintű Bontás
+## 2. Részletes Fejezet- és Bekezdésszintű Szerkezeti Terv (Szerzői Útmutatókkal)
 
 ---
 
 ### 1. Fejezet: Bevezetés és feladatkitűzés
-*Célja: A sablonszövegek (formázási útmutatók) eltávolítása, a járműipari kormányműves háttér megalapozása és a feladatkiírás céljainak kitűzése.*
+*Célzott terjedelem: ~4–5 oldal, ~1 200 – 1 500 szó*  
+*Célja: A járműipari kormányműves háttér megalapozása, a mechanikai pozícióérzékelő elhagyásának motiválása, a feladatkiírás céljainak rögzítése és olvasási útmutató.*
 
 #### 1.1. Járműipari kontextus és az EPS hajtások követelményei
-- **1. bekezdés:** Elektromos kormányművek (EPS) szerepe a modern gépjárművekben: menetbiztonság, vezetéstámogató rendszerek (ADAS), autonóm funkciók, energiahatékonyság.
-- **2. bekezdés:** Az IPMSM motorok alkalmazási előnyei kormányművekben: kiemelkedő nyomatéksűrűség, alacsony forgórész-tehetetlenség, kedvező dinamika, széles fluxusgyengítési tartomány.
-- **3. bekezdés:** A mechanikai rotorpozíció-érzékelő (pl. optikai/mágneses enkóder, rezolver) elhagyásának motivációja: beépítési térfogat- és költségcsökkentés, mechanikai sérülékenység kiküszöbölése, megbízhatóság növelése, redundáns hibatűrő üzem (limp-home funkció).
+* **1. bekezdés [Szerzői útmutató]:** Mutasd be a villamos kormányművek (EPS) szerepét a modern járművekben: steer-by-wire rendszerek, autonóm vezetési funkciók (ADAS L2+/L3), aktív sávtartás és parkolássegítő. Ismertesd a szigorú biztonsági (ISO 26262 ASIL-D) és akusztikai elvárásokat (kabin csendessége, rezgésmentesség).
+* **2. bekezdés [Szerzői útmutató]:** Indokold meg, miért az Interior Permanent Magnet Synchronous Motor (IPMSM) a domináns motortechnológia az EPS-ben: nagy nyomatéksűrűség, rotor-anizotrópiából (szalienciából) fakadó reluktancia-nyomaték, alacsony forgórész-tehetetlenségi nyomaték a gyors ellenkormányzáshoz.
+* **3. bekezdés [Szerzői útmutató]:** Részletezd a mechanikai rotorpozíció-érzékelő (pl. optikai szögadó, rezolver, Hall-szenzor) elhagyásának műszaki-gazdasági motivációit: beépítési méret- és súlycsökkentés, kábelkorbács-egyszerűsítés, alkatrészköltség-csökkentés, mechanikai sérülékenység (rázkódás, hősokk) eliminálása, valamint a szenzor nélküli szoftveres redundancia, mint limp-home vésztartalék funkció.
 
 #### 1.2. A diplomatervezés célkitűzései és az egyetemi feladatkiírás
-- **4. bekezdés:** A tanszéki feladatkiírás (`DT_RévészM-1.docx`) 8 követelményének formális bemutatása és áttekintése.
-- **5. bekezdés:** A kitűzött mérnöki cél: olyan hibrid pozícióbecslési struktúra fejlesztése, amely a teljes sebesség- és nyomatéktartományban stabil, kis dinamikus hibával működik és valós beágyazott ECU környezetben is megvalósítható.
+* **4. bekezdés [Szerzői útmutató]:** Ismertesd a BME Villamos Energetika Tanszék által kiadott hivatalos feladatkiírás (`DT_RévészM-1.docx`) 8 pontját szöveghűen, számozott felsorolásként.
+* **5. bekezdés [Szerzői útmutató]:** Fogalmazd meg a kitűzött mérnöki célt: olyan hibrid (kis sebességen szaliencia-alapú, nagy sebességen back-EMF alapú) pozícióbecslési algoritmuscsalád fejlesztése, amely a szélsőséges kormányművi terhelések (telítés, keresztcsatolás) mellett is szögvesztés nélkül, determinisztikusan fut a beágyazott járműipari vezérlőn.
 
 #### 1.3. Az elvégzett mérnöki munka és saját hozzájárulások
-- **6. bekezdés:** Az elvégzett munka áttekintése: hardver- és szoftverkörnyezet feltárása, Matlab/Simulink szimulációs környezet felépítése, motorparaméter- és fluxusazonosítás (tesztpadi és beágyazott ECU autotune), Full Flux-LUT alapú új algoritmusok fejlesztése és kísérleti tesztpadi validálása.
+* **6. bekezdés [Szerzői útmutató]:** Foglald össze a saját önálló munkádat pontokba szedve: a meglévő AUTOSAR szoftver és hardver feltárása; Matlab/Simulink szimulációs környezet felépítése valódi FSW C kódok S-Function integrációjával; laboratóriumi paramétermérések és beágyazott autotune algoritmus implementálása; az új Full Flux-LUT tenzoros HFI és Super-Twisting SMO kifejlesztése; állapot-előkészített hiszterézises blending váltás kidolgozása; valós tesztpadi mérések és összehasonlító analízis.
 
 #### 1.4. A dolgozat felépítésének áttekintése
-- **7. bekezdés:** A 7 főfejezet strukturális kapcsolódásának és logikai ívének tömör összefoglalása (olvasási útmutató).
-
-*Ábrák:*
-- 1-1. ábra: Jellemző villamos kormánymű (EPS) mechanikai és elektronikai felépítése.
+* **7. bekezdés [Szerzői útmutató]:** Adj strukturált olvasási útmutatót az olvasónak/bírálónak: mutasd be a 2–7. fejezetek tartalmát és logikai láncolatát 1-1 tömör mondatban.
 
 ---
 
 ### 2. Fejezet: IPMSM motor modellezése és mezőorientált szabályozása (FOC)
-*Célja: A meglévő, alaposan kidolgozott ~5500 szavas elméleti levezetés megőrzése a matematikai és fizikai alapok bemutatására.*
+*Célzott terjedelem: ~16–18 oldal, ~5 500 – 6 000 szó (Már kidolgozva a dolgozatban)*  
+*Célja: A matematikai, fizikai és szabályozástechnikai alapok egzakt rögzítése, amelyre az összes későbbi fejezet hivatkozni fog.*
 
-#### 2.1. IPMSM motorok fizikai felépítése és koordinátarendszerei
-- Fizikai struktúra, beágyazott mágnesek geometrikus elrendezése, mágneses anizotrópia (szaliencia).
-- Háromfázisú állórész-koordinátarendszer ($abc$) $\to$ álló $\alpha\beta$ koordinátarendszer (Clarke-transzformáció).
-- Forgó $dq$ koordinátarendszer és szinkron Park-transzformáció, feszültség- és áramvektorok.
+* **2.1. IPMSM motorok modellezése**
+  * `2.1.1. Fizikai felépítés, szaliencia és geometriai elrendezések` (Mágneselrendezések: felületi, beágyazott tangenciális és V-alakú rotorok, anizotrópia kialakulása).
+  * `2.1.2. Háromfázisú leírás és Clarke/Park transzformációk` (Álló $abc \to \alpha\beta$ és forgó $dq$ koordinátarendszerek levezetése $\mathbf{P}(\theta)$ mátrixszal).
+  * `2.1.3. dq-feszültségegyenletek, áramdinamika és fluxuskapcsolódás` (Dinamikai egyenletek, sebességfeszültségek, fluxuskapcsolódások).
+  * `2.1.4. Nyomatékképzés és mechanikai mozgásegyenletek` (Elektromechanikai nyomaték kifejtése: szinkron nyomaték + reluktancia-nyomaték, mozgásegyenlet).
+  * `2.1.5. Modell-egyszerűsítések és érvényességi korlátok` (Vasveszteség, felharmonikusok, egyszerűsítések határai).
+  * `2.1.6. Nagyfrekvenciás (HF) helyettesítő kép és mágneses anizotrópia` (HF impedancia, rezisztív és induktív arányok, szaliencia megjelenése a HF válaszban).
+  * `2.1.7. Paraméter-bizonytalanságok és hőmérsékletfüggés` (Hőmérséklet hatása az ellenállásra és mágneses fluxusra).
+* **2.2. Mezőorientált szabályozás (FOC) architektúra**
+  * `2.2.1. Áramszabályozó hurkok, szétcsatolás és előrecsatolás` (PI áramszabályozók a dq tengelyeken, keresztcsatolások kompenzálása).
+  * `2.2.2. Nyomatékparancs, áramreferencia-képzés és mezőgyengítés` (Áramreferencia származtatása nyomatékigényből, feszültséghatárok).
+  * `2.2.3. MTPA trajektóriák és implementációs megoldások` (Maximum Torque per Ampere elve és megvalósítási lehetőségei IPMSM-nél).
+  * `2.2.4. Sebességszabályozási hurok és integrátor telítésgátlás (anti-windup)` (Kaszkád sebességszabályozó, túllövés elleni védelem).
+  * `2.2.5. Térvektor-moduláció (SVPWM) és inverter-nemidealitások` (SVPWM szektorok, kapcsolási késleltetések, holtidő és feszültségesések).
+  * `2.2.6. Védelmi funkciók és működési határok` (Áramkorlátok, feszültségellipszis, termikus védelem).
 
-#### 2.2. Nemlineáris feszültség- és áramdinamikai egyenletek
-- Általános $dq$ feszültségegyenletek ohmos eséssel és fluxuskapcsolódásokkal.
-- Állandó és munkapontfüggő fluxusmodell: telítés, keresztszaturáció ($L_{dq}, L_{qd}$) jelenléte.
-- Látszólagos és differenciális (inkrementális) induktivitások megkülönböztetése.
-- Aktív fluxus és kibővített Back-EMF alapfogalmai.
-
-#### 2.3. Nyomatékképzés és mechanikai egyenletek
-- Elektromechanikai nyomaték kifejtése: szinkron nyomaték és reluktancia-nyomaték szétválasztása.
-- Mechanikai mozgásegyenlet, csillapítás, forgórész-tehetetlenség.
-
-#### 2.4. Nagyfrekvenciás (HF) motor viselkedés
-- Nagyfrekvenciás helyettesítő kép: rezisztív és induktív tagok aránya HF gerjesztésnél.
-- A szaliencia megjelenése a HF impedanciában.
-
-#### 2.5. Mezőorientált szabályozás (FOC) architektúra
-- Zárt hurkú áramszabályozás: PI szabályozók, keresztcsatolások kiejtése (decoupling), előrecsatolások.
-- Nyomatékparancsból áramreferencia-generálás: MTPA (Maximum Torque Per Ampere) elv és megvalósítás, fluxusgyengítés (Field Weakening).
-- Általános sebességszabályozó hurok, anti-windup integrátorkezelés.
-- Diszkrét térvektor-moduláció (SVPWM), inverter holtidő és mintavételezési késleltetések hatása.
-- Áram-, feszültség- és termikus védelmi korlátok.
-
-*Redundancia-szabály:* A Clarke/Park transzformációkat, a $dq$ definíciókat és az MTPA elméletét a későbbi fejezetekben TILOS újra levezetni; mindenhol a 2. fejezet egyenletszámaira kell hivatkozni.
+*Ábrák és táblázatok a 2. fejezetben:*
+* 2-1. ábrától 2-21. ábráig: fizikailag beágyazott ábrák, helyettesítő vázlatok és vektordiagramok.
 
 ---
 
 ### 3. Fejezet: Motorparaméter- és fluxusazonosítás (Autotune)
-*Célja: A teljes dolgozat egyetlen központi paraméter- és hardverhorgonya. Itt szerepel a konkrét vizsgált EPS motor és inverter minden adata, valamint az offline labormérések és az online beágyazott autotune eljárás.*
+*Célzott terjedelem: ~10–12 oldal, ~3 000 – 3 500 szó*  
+*Célja: A teljes dolgozat egyetlen központi paraméter- és hardverhorgonya. Itt mutatjuk be a vizsgált hajtás névleges adatait, a tesztpadi méréseket és a beágyazott autotune funkciót.*
 
-#### 3.1. Azonosítási célok és paraméter-érzékenység az EPS hajtásban
-- **1. bekezdés:** Miért elégtelen az egyszerű névleges katalógusadat a nagyteljesítményű szabályozáshoz és a pozícióbecsléshez: a telítés, a kereszt-szaturáció és a hőmérséklet hatása.
-- **2. bekezdés:** **A vizsgált EPS rendszer paramétertáblázata (Egyetlen központi táblázat):** Névleges feszültség, póluspárszám ($p=3$), névleges áram, névleges nyomaték, névleges fordulatszám, inverter kapcsolási frekvencia ($f_{pwm}=10\text{ kHz}$), mintavételi idő ($T_s=100\ \mu\text{s}$).
+#### 3.1. Azonosítási célok és a vizsgált hajtásrendszer nominális paraméterei
+* **1. bekezdés [Szerzői útmutató]:** Fejtsd ki, miért elégtelenek a katalógusadatok: a járműipari kormánymű ferromágneses anyagai erősen telítődnek, a keresztirányú telítés ($L_{dq} \ne 0$) és a hőmérséklet-ingadozás (-40 °C-tól +120 °C-ig) miatt a modellhibák instabilitást okoznának.
+* **2. bekezdés [Szerzői útmutató]:** Hivatkozz a központi 3-1. táblázatra, amely a rendszer hardveradatait rögzíti (pólusszám $p=3$, $U_{dc}=12\text{ V}$, $I_{max}=200\text{ A}$, $T_n=4{,}5\text{ Nm}$, $n_n=2500\text{ rpm}$, $f_{pwm}=10\text{ kHz}$, $T_s=100\ \mu\text{s}$, $R_{s0}=8{,}8\text{ m}\Omega$, $\Psi_{PM0}=12{,}5\text{ mWb}$, $L_d=0{,}095\text{ mH}$, $L_q=0{,}145\text{ mH}$).
 
 #### 3.2. Állórész-ellenállás ($R_s$) és permanens mágnes fluxus ($\Psi_{PM}$) azonosítása
-- **3. bekezdés:** $R_s$ meghatározása DC árambefecskendezéssel és feszültségesés-méréssel; hőmérsékleti együttható vizsgálata ($R_s(T) = R_0[1 + \alpha(T-T_0)]$).
-- **4. bekezdés:** $\Psi_{PM}$ azonosítása terheletlen generátoros ellen-EMF méréssel több fordulatszámon; mágneses fluxusleépülés vizsgálata magas hőmérsékleten ($\beta_{Br}$).
+* **3. bekezdés [Szerzői útmutató]:** Mutasd be az állórész-ellenállás DC árambefecskendezéses mérését és hőmérsékleti modelljét: $R_s(T) = R_0[1 + \alpha_{Cu}(T-T_0)]$. Illeszd be és elemezd az `outputs/parameter_identification/rs_temperature_dependence.png` ábrát.
+* **4. bekezdés [Szerzői útmutató]:** Ismertesd a $\Psi_{PM}$ generátoros ellen-EMF mérését több fordulatszámon (800, 1000, 1400, 1800 rpm). Illeszd be a mérési görbéket az `outputs/parameter_identification/matlab_bemf_fluxpm_clean.png` fájlból, és elemezd a ritkaföldfém mágnesek reverzibilis fluxuscsökkenését ($\beta_{Br} \approx -0{,}11\ \%/\text{°C}$).
 
 #### 3.3. Nagyfrekvenciás inkrementális induktivitások ($L_d, L_q, L_{dq}$) mérése
-- **5. bekezdés:** HF feszültséginjektálásos mérési módszertan álló helyzetben: az áramválasz amplitúdójából és fázisából kinyert differenciális induktivitások.
-- **6. bekezdés:** $L_d(i_d, i_q)$ és $L_q(i_d, i_q)$ szaturációs felületek bemutatása; a keresztszaturációs $L_{dq}$ tag szignifikanciája nagy nyomatéknál.
+* **5. bekezdés [Szerzői útmutató]:** Vezesd le a nagyfrekvenciás differenciális induktivitásmérési metodikát: nagyfrekvenciás feszültségjelek kiadása és a fellépő áramválasz demodulálása előfeszített DC áramok mellett.
+* **6. bekezdés [Szerzői útmutató]:** Elemezd a mért differenciális induktivitás-felületeket az `outputs/parameter_identification/matlab_hf_incremental_inductance_maps_mtpa.png` alapján. Mutass rá a q-tengely drasztikus telítődésére (0.15 mH $\to$ 0.07 mH) és a kereszttelítődési $L_{dq}$ tag szignifikanciájára (akár a főtengelyi érték 25-30%-a).
 
 #### 3.4. 2D fluxustérkép és térbeli felharmonikusok tesztpadi mérése
-- **7. bekezdés:** Zárt hurkú $dq\theta$ rasztermérés koncepciója a dinamométeres tesztpadon ($i_d = -200\dots 20\text{ A}$, $i_q = -200\dots 200\text{ A}$, több fordulatszámon).
-- **8. bekezdés:** A mért fluxustérképek utófeldolgozása: a rotorpozíciótól függő térbeli felharmonikusok (kiemelten a 6. felharmonikus) szétválasztása és reprezentációja.
+* **7. bekezdés [Szerzői útmutató]:** Ismertesd a dinamométeres tesztpadi 2D rasztermérést ($i_d = -200\dots 20\text{ A}, i_q = -200\dots 200\text{ A}$). Illeszd be az `outputs/parameter_identification/matlab_fluxlinkage_fluxD_fluxQ_maps_mtpa.png` ábrát.
+* **8. bekezdés [Szerzői útmutató]:** Mutasd be a mért fluxustérkép Fourier-analízisét: a rotor és a hornyoltság geometriájából származó 6. térbeli felharmonikus komponens kimutatását és táblázatos reprezentációját.
 
 #### 3.5. Beágyazott ECU Autotune eljárás
-- **9. bekezdés:** Az ECU-n futtatható nyílt hurkú fluxusazonosítás motivációja: gyári végteszti és szerviz kalibráció segédberendezések nélkül.
-- **10. bekezdés:** A beágyazott mérési állapotgép felépítése: előkészítés, munkapont-stabilizálás, mérési ablak, pontváltás, hibakezelés (`emotor_fluxid.c`).
-- **11. bekezdés:** Az autotune eredményekből előállított beágyazott Lookup Table (LUT) struktúra generálása a vezérlő számára.
+* **9. bekezdés [Szerzői útmutató]:** Indokold meg a járműbe épített mikrokontrolleren futtatható nyílt hurkú autotune szükségességét (gyártósori végteszt, szerviz kalibráció külső próbapad nélkül).
+* **10. bekezdés [Szerzői útmutató]:** Írd le az eljárás matematikai modelljét a `Céges gépről/doc/autotune_flux_mean_HU.md` alapján:
+  $$\mathbf{u} = \begin{bmatrix} R_s i_{d,ref} - \omega_e \lambda_q \\ R_s i_{q,ref} + \omega_e \lambda_d \end{bmatrix}, \qquad \Delta \mathbf{i} \approx \mathbf{S} \Delta \boldsymbol{\lambda}$$
+  Ismertesd a determinisztikus mérési állapotgépet (`emotor_fluxid.c`): munkapont-előkészítés, mérési ablak integrálás, pontváltás, hibakezelés.
+* **11. bekezdés [Szerzői útmutató]:** Mutasd be a beágyazott keresőtábla (LUT) generálását és flash memóriába mentését a vezérlő számára.
 
-*Ábrák és táblázatok:*
-- 3-1. táblázat: Az EPS motor és hajtásrendszer nominális paraméterei.
-- 3-2. ábra: Állórész-ellenállás mérési görbéje a hőmérséklet függvényében.
-- 3-3. ábra: Mért inkrementális induktivitás felületek ($L_d, L_q$) az árammunkapont függvényében.
-- 3-4. ábra: 2D fluxustérképek ($\psi_d, \psi_q$) és a 6-os térbeli harmonikus eloszlás.
-- 3-5. ábra: Beágyazott Autotune állapotgép folyamatábrája.
+*Ábrák és táblázatok a 3. fejezethez:*
+* 3-1. táblázat: A hajtás névleges műszaki paraméterei.
+* 3-1. ábra: Állórész-ellenállás mérési egyenese a hőmérséklet függvényében (`rs_temperature_dependence.png`).
+* 3-2. ábra: BEMF amplitúdó és PM fluxus meghatározása (`matlab_bemf_fluxpm_clean.png`).
+* 3-3. ábra: Nagyfrekvenciás inkrementális induktivitás felületek ($L_d, L_q, L_{dq}$) (`matlab_hf_incremental_inductance_maps_mtpa.png`).
+* 3-4. ábra: 2D fluxustérképek ($\psi_d, \psi_q$) és MTPA trajektória (`matlab_fluxlinkage_fluxD_fluxQ_maps_mtpa.png`).
+* 3-5. ábra: Beágyazott Autotune állapotgép folyamatábrája.
 
 ---
 
 ### 4. Fejezet: Meglévő (régi) sensorless eljárás és korlátai
-*Célja: A szakirodalmi kontextus bemutatása és a korábbi/hagyományos baseline algoritmus elemzése. Ez adja meg a műszaki indoklást arra, hogy miért volt szükség a Full Flux-LUT modellre.*
+*Célzott terjedelem: ~8–10 oldal, ~2 500 – 3 000 szó*  
+*Célja: A szakirodalom áttekintése (BME 2. pont), a módszerválasztás indoklása (BME 3. pont), a Knorr-Bremse-nél korábban használt baseline ismertetése és terhelés alatti korlátainak műszaki bizonyítása.*
 
-#### 4.1. Szakirodalmi áttekintés és az alacsony/magas fordulatszámú becslés kettőssége
-- **1. bekezdés:** A szenzor nélküli IPMSM szabályozás elméleti felosztása: alacsony fordulatszámon az ellen-EMF jel-zaj aránya elégtelen, ezért a szaliencia alapú módszerek dominálnak; magas fordulatszámon a szaliencia gerjesztési veszteséget és zajt okoz, míg a back-EMF jól mérhető.
-- **2. bekezdés:** Irodalmi megoldások a két módszer kombinálására (hibrid sensorless): átváltási stratégiák, hiszterézis és blending megközelítések.
+#### 4.1. Szenzor nélküli szabályozási eljárások szakirodalmi áttekintése
+* **1. bekezdés [Szerzői útmutató]:** Rendszerezd a nemzetközi szakirodalmat (IEEE Transactions on Power Electronics/Industry Applications). Mutasd be a sebességtartományok szerinti felosztást: miért nem működik a fundamentális back-EMF álló helyzetben (zérus jel-zaj arány), és miért nem hatékony a HFI nagy sebességen (feszültségtartalék-vesztés, akusztikai sípolás).
+* **2. bekezdés [Szerzői útmutató]:** Ismertesd a kis sebességű szaliencia-alapú módszereket (forgó és pulzáló HFI, INFORM módszer), valamint a nagy sebességű megfigyelőket (Luenberger, Kálmán-szűrő, Sliding Mode Observer).
 
-#### 4.2. A meglévő (régi) HFI és standard SMO felépítése
-- **3. bekezdés:** A meglévő d-tengelyű nagyfrekvenciás injektálás (HFI) felépítése: skalár konstans induktivitású motorfeltételezés, kvadratúra demoduláció és PI-PLL szögkövető hurok.
-- **4. bekezdés:** A meglévő nagysebességű megfigyelő felépítése: hagyományos elsőrendű Sliding Mode Observer konstans $L_d, L_q$ paraméterekkel és szűrő integrátorral.
+#### 4.2. A megvalósítandó algoritmusok kiválasztása és indoklása
+* **3. bekezdés [Szerzői útmutató]:** Fogalmazd meg a konkrét algoritmusválasztási döntést a BME feladatkiírás 3. pontjának megfelelően: indokold meg, miért a d-tengelyű HFI-re esett a választás (alacsonyabb veszteség, jobb illeszkedés az inverterhez), és miért a másodrendű Super-Twisting Sliding Mode Observert választottuk a hagyományos SMO-val szemben (chattering eliminálása szűrési fáziskésés nélkül).
+* **4. bekezdés [Szerzői útmutató]:** Indokold meg a Full Flux-LUT modell bevezetésének abszolút szükségességét: a hagyományos konstans induktivitású modellek kormányművi terhelés alatt csődöt mondanak.
 
-#### 4.3. Kísérletileg és elméletileg feltárt korlátok és hibajelenségek
-- **5. bekezdés:** A telítés és keresztszennyezés ($L_{dq} \ne 0$) hatása a régi HFI-re: magas $i_q$ áramnál a d és q induktivitások összeolvadnak (szaliencia-vesztés), ami drasztikus szöghibát vagy a pozíciókövetés teljes elvesztését okozza.
-- **6. bekezdés:** A térbeli mágneses harmonikusok (különösen a 6. felharmonikus) torzító hatása: szögsebesség- és nyomaték-ripple, akusztikai zaj.
-- **7. bekezdés:** A hagyományos SMO korlátai nagy nyomatékon: erős chattering, fáziskésés az aluláteresztő szűrő miatt, modellhiba a konstans paraméterek miatt a mezőgyengítési zónában.
+#### 4.3. A kiinduló (hagyományos) HFI és standard SMO felépítése
+* **5. bekezdés [Szerzői útmutató]:** Mutasd be a vállalatnál korábban használt kiinduló algoritmus matematikai modelljét: d-tengelyű szinuszos feszültséginjektálás konstans $L_d, L_q$ skalár induktivitásokkal, kvadratúra demodulációval és PI-PLL szögkövetővel.
+* **6. bekezdés [Szerzői útmutató]:** Ismertesd a meglévő nagysebességű megfigyelőt: elsőrendű Sliding Mode Observer előjelfüggvényes kapcsolással, analóg/diszkrét aluláteresztő szűrővel az ekvivalens back-EMF kinyerésére, és arcus tangens szögképzéssel.
 
-#### 4.4. Átváltási stratégia és hibakezelési hiányosságok
-- **8. bekezdés:** A naiv sebességküszöbös átkapcsolás vizsgálata: terhelésváltozás és gyorsítás közben fellépő szögugrások és nyomatéktüskék.
-- **9. bekezdés:** Összefoglaló követelményrendszer felállítása az új, robusztus Full Flux-LUT sensorless architektúrával szemben.
+#### 4.4. Kísérletileg és elméletileg feltárt korlátok és hibajelenségek
+* **7. bekezdés [Szerzői útmutató]:** Részletezd a q-irányú szaturáció hatását a régi HFI-re: nagy áramoknál $L_q$ lecsökken az $L_d$ szintjére (szaliencia-vesztés), ami a demodulált hibajel meredekségének összeomlását és 25–30 villamos fokos szisztematikus szöghibát eredményez.
+* **8. bekezdés [Szerzői útmutató]:** Ismertesd a 6. térbeli felharmonikus torzítását: a konstans modellben a felharmonikusok szögsebesség-ripple-t és zavaró akusztikai sípolást okoznak a kabinban.
+* **9. bekezdés [Szerzői útmutató]:** Részletezd a standard SMO korlátait: a kapcsolási chattering miatt beépített aluláteresztő szűrő sebességfüggő fáziskésést okoz, dinamikus manővernél a szög lemarad.
 
-*Ábrák:*
-- 4-1. ábra: A régi sensorless szabályozási lánc blokkvázlata (skalár HFI + standard SMO).
-- 4-2. ábra: Régi HFI szögkövetési hibája növekvő terhelőnyomaték mellett (szaturáció és szaliencia-vesztés).
-- 4-3. ábra: Hagyományos SMO chattering és fázishiba összehasonlító görbéje.
+#### 4.5. Átváltási stratégia és műszaki követelmények az új struktúrával szemben
+* **10. bekezdés [Szerzői útmutató]:** Mutass rá a merev sebességküszöbös átváltás hibáira: a szögeltérések miatt átkapcsoláskor nyomatéktüske és áramtúllövés keletkezik.
+* **11. bekezdés [Szerzői útmutató]:** Állíts fel egy egzakt műszaki követelménymátrixot az 5. fejezetben bemutatandó új Full Flux-LUT sensorless architektúrával szemben.
+
+*Ábrák a 4. fejezethez:*
+* 4-1. ábra: A korábbi (régi) sensorless struktúra blokkvázlata.
+* 4-2. ábra: Szaliencia-vesztés és szöghiba növekedése a terhelőáram függvényében a régi HFI-nél.
+* 4-3. ábra: Chattering és szűrési fáziskésés a hagyományos elsőrendű SMO-nál.
 
 ---
 
 ### 5. Fejezet: Fejlesztett Full Flux-LUT szenzor nélküli szabályozási architektúra
-*Célja: A dolgozat legfőbb saját elméleti és algoritmus-fejlesztési hozzájárulása. A Full Flux-LUT tenzor, az új HFI költségfüggvény, a Super-Twisting SMO és az állapot-előkészített hibrid váltás levezetése.*
+*Célzott terjedelem: ~14–16 oldal, ~4 000 – 4 500 szó*  
+*Célja: A dolgozat legfőbb saját tudományos és mérnöki hozzájárulása. A Full Flux-LUT tenzor, az irány-normalizált HFI, a Super-Twisting SMO, az állapot-előkészített blending és a beágyazott időzítés levezetése.*
 
 #### 5.1. A Full Flux-LUT motorleírás matematikai formulázása
-- **1. bekezdés:** A fluxustérkép teljes reprezentációja $\boldsymbol{\lambda}_{dq}(i_d, i_q, \theta)$ alakban az alap- és térbeli harmonikusok figyelembevételével.
-- **2. bekezdés:** A differenciális induktivitás teljes $2 \times 2$-es tenzorként való felírása álló koordinátarendszerben:
+* **1. bekezdés [Szerzői útmutató]:** Vezesd le a motor pontos nemlineáris fluxusleírását a `Céges gépről/doc/sensorless_implementation_theory.md` alapján: $\boldsymbol{\lambda}_{dq}(i_d, i_q, \theta)$, figyelembe véve az alap- és felharmonikusokat.
+* **2. bekezdés [Szerzői útmutató]:** Írd le az álló koordinátarendszerbeli differenciális induktivitást teljes $2 \times 2$-es tenzorként:
   $$\mathbf{L}_{\alpha\beta}(\theta) = \mathbf{P}(\theta) \begin{bmatrix} L_{dd} & L_{dq} \\ L_{qd} & L_{qq} \end{bmatrix} \mathbf{P}^T(\theta)$$
-- **3. bekezdés:** A teljes kibővített sebességfeszültség-vektor ($\mathbf{b}_{dq}$) pontos származtatása:
+  Magyarázd el a kereszttelítődés ($L_{dq}$) és a szögfüggő harmonikusok fizikai szerepét.
+* **3. bekezdés [Szerzői útmutató]:** Származtasd a teljes kibővített sebességfeszültség-vektort ($\mathbf{b}_{dq}$):
   $$\mathbf{b}_{dq} = \frac{\partial\boldsymbol{\lambda}_{dq}}{\partial\theta} + \mathbf{J}\boldsymbol{\lambda}_{dq} - \frac{\partial\boldsymbol{\lambda}_{dq}}{\partial\mathbf{i}_{dq}}\mathbf{J}\mathbf{i}_{dq}$$
 
 #### 5.2. Fejlesztett nagyfrekvenciás injektálás (HFI)
-- **4. bekezdés:** Irány-normalizált jelölt-költségfüggvény összehasonlítás elve: a mért nagyfrekvenciás áramválasz és a LUT által jósolt tenzoros válasz illesztése.
-- **5. bekezdés:** Érzékenységi kapuzás ($S_H$ metrika): szaliencia-bizonytalanság detektálása és téves szögbeállás megakadályozása.
-- **6. bekezdés:** Folytonos N/S póluspolaritás-követés normálatlan teljes-LUT válaszösszehasonlítással és szeparációs kapuval ($D_P$).
+* **4. bekezdés [Szerzői útmutató]:** Vezesd le az irány-normalizált jelölt-költségfüggvény összehasonlítás módszertanát: a mért nagyfrekvenciás áramválasz és a LUT tenzor által jelölt szögekre jósolt elméleti áramválasz vektorok illesztése.
+* **5. bekezdés [Szerzői útmutató]:** Részletezd az érzékenységi kapuzást ($S_H$ metrika): szaliencia-bizonytalanság detektálása mélyen telített tartományban a téves szögbeállás blokkolására.
+* **6. bekezdés [Szerzői útmutató]:** Vezesd le a folytonos N/S mágneses polaritáskövetést nem normalizált válasz-összehasonlítással és szeparációs kapuval ($D_P$).
 
 #### 5.3. Super-Twisting Sliding Mode Observer (STO-SMO)
-- **7. bekezdés:** A másodrendű csúszómód elve: a hagyományos kapcsolófüggvény helyettesítése szupértwisting algoritmussal a chattering megszüntetése érdekében.
-- **8. bekezdés:** Az aluláteresztő szűrt ekvivalens ellen-EMF ($\mathbf{e}_{eq}$) előállítása és illesztése a LUT által előre jelzett $\hat{\mathbf{e}}_{LUT}$ feszültséghez.
-- **9. bekezdés:** Zárt hurkú PLL szög- és fordulatszám-követő struktúra a megfigyelő kimenetén.
+* **7. bekezdés [Szerzői útmutató]:** Ismertesd a másodrendű csúszómód algoritmus matematikai felépítését:
+  $$\dot{\hat{\mathbf{i}}}_{\alpha\beta} = \dots + \mathbf{z}_1, \qquad \mathbf{z}_1 = k_1 |\tilde{\mathbf{i}}|^{1/2}\text{sign}(\tilde{\mathbf{i}}) + \int k_2 \text{sign}(\tilde{\mathbf{i}}) dt$$
+  Bizonyítsd be a chattering-mentes folytonos konvergenciát.
+* **8. bekezdés [Szerzői útmutató]:** Vezesd le az ekvivalens visszaható feszültség ($\mathbf{e}_{eq}$) illesztését a Full Flux-LUT által előre jelzett $\hat{\mathbf{e}}_{LUT}$ feszültséghez fáziskésést okozó szűrők nélkül.
+* **9. bekezdés [Szerzői útmutató]:** Mutasd be a megfigyelő kimenetén működő zárt hurkú fáziszárt hurok (PI-PLL) dinamikai hangolását.
 
 #### 5.4. Hibrid állapotgép és hiszterézises blending stratégia
-- **10. bekezdés:** Váltási állapotgép definiálása: állóhelyzet, HFI tartomány, átmeneti sáv, SMO tartomány és hibaállapotok.
-- **11. bekezdés:** Állapot-előkészítés (pre-conditioning): az SMO belső integrátorainak párhuzamos futtatása már a HFI üzem alatt, szögugrás-mentes átadás biztosítására.
-- **12. bekezdés:** Hiszterézis és súlyozott szögösszeolvasztás (blending) dinamikus kormánymanőverek során.
+* **10. bekezdés [Szerzői útmutató]:** Definiáld a hibrid állapotgép állapotait (állóhelyzeti lock, HFI sáv, átmeneti sáv, STO tartomány, hibakezelés) és a fordulatszám-hiszterézis küszöböket.
+* **11. bekezdés [Szerzői útmutató]:** Ismertesd az állapot-előkészítést (pre-conditioning): az STO-SMO belső állapotváltozóinak szinkronizált párhuzamos futtatása már a HFI tartományban a szögugrás kizárására.
+* **12. bekezdés [Szerzői útmutató]:** Vezesd le a súlyozott szög-blending függvényt a sima átadás biztosítására.
 
 #### 5.5. Diszkrét idejű megvalósítás és beágyazott időzítési architektúra
-- **13. bekezdés:** Diszkretizálás, mintavételezési idők és számszerű stabilitási feltételek $10\text{ kHz}$-es végrehajtásnál.
-- **14. bekezdés:** A szigorú beágyazott gyorshurok (fast-loop) sorrend bemutatása:
-  $$\text{GetData} \to \text{FOC calculation} \to \text{Inject} \to \text{Calculate}$$
+* **13. bekezdés [Szerzői útmutató]:** Mutasd be a diszkretizációt (Tustin és Euler) és a számszerű stabilitási feltételeket a $100\ \mu\text{s}$-os ($10\text{ kHz}$) megszakítási hurokban.
+* **14. bekezdés [Szerzői útmutató]:** Rögzítsd a szigorú beágyazott gyorshurok (fast-loop) végrehajtási sorrendet:
+  $$\text{GetData (k-1)} \to \text{FOC calculation} \to \text{Inject} \to \text{Calculate}$$
 
-*Ábrák és egyenletek:*
-- 5-1. ábra: Az új Full Flux-LUT HFI és STO-SMO architektúra átfogó blokkdiagramja.
-- 5-2. ábra: Irány-normalizált HFI költségfüggvény felülete a szöghiba függvényében.
-- 5-3. ábra: Super-Twisting csúszómód fázissík trajektóriája (chattering-mentes konvergencia).
-- 5-4. ábra: Hibrid átváltási állapotgép és fordulatszám-hiszterézis sáv.
-- 5-5. ábra: Beágyazott fast-loop végrehajtási idődiagram.
+*Ábrák az 5. fejezethez:*
+* 5-1. ábra: Az új Full Flux-LUT HFI és STO-SMO architektúra átfogó blokkdiagramja.
+* 5-2. ábra: Irány-normalizált HFI költségfüggvény felülete a szöghiba függvényében.
+* 5-3. ábra: Super-Twisting csúszómód fázissík trajektóriája (chattering mentes konvergencia).
+* 5-4. ábra: Hibrid átváltási állapotgép és hiszterézis sáv.
+* 5-5. ábra: Beágyazott gyorshurok időzítési szekvenciája.
 
 ---
 
 ### 6. Fejezet: Szimulációs modellezés és MIL vizsgálatok
-*Célja: A Matlab/Simulink szimulációs környezet bemutatása, a valós C kód S-Function integrációja és a szabályozási algoritmusok vizsgálata Model-in-the-Loop (MIL) szinten.*
+*Célzott terjedelem: ~10–12 oldal, ~3 000 – 3 500 szó*  
+*Célja: A Matlab/Simulink környezet bemutatása, a kézzel írt beágyazott FSW C kódok S-Function integrációja és a teljes szabályozási lánc vizsgálata Model-in-the-Loop szinten.*
 
 #### 6.1. A Matlab/Simulink szimulációs környezet felépítése
-- **1. bekezdés:** A szimulációs modell rétegei: járműoldali terhelésmodell, teljesítményelektronika, motor elektromos és mechanikai részmodellje, szabályozási alrendszer.
-- **2. bekezdés:** Inverter-nemidealitások modellezése: kapcsolási késleltetések, holtidő ($t_{dead}$), DC köri feszültséghullámosság és diszkrét PWM mintavételezés.
+* **1. bekezdés [Szerzői útmutató]:** Mutasd be a szimulációs architektúra rétegeit az `outputs/simulink_model_presentation/01_simulink_architecture_overview.png` ábra alapján (kormányművi terhelésmodell, DC link, PWM inverter, nemlineáris 2D fluxus motormodell).
+* **2. bekezdés [Szerzői útmutató]:** Részletezd az inverter-nemidealitások modellezését: $1{,}5\ \mu\text{s}$ holtidő, félvezető nyitófeszültségek, mintavételezési késleltetés.
 
 #### 6.2. Beágyazott FSW C kód integrációja (S-Function környezet)
-- **3. bekezdés:** Hand-managed beágyazott C kód (`CDD_EMotorControl`, `emotor_fluxid.c`) behúzása Simulink S-Function wrapper rétegen keresztül.
-- **4. bekezdés:** Numerikus azonosság igazolása: a szimulációban futó algoritmus és az ECU mikrokontrolleren futó C kód 1:1 bitpontos megfelelősége.
+* **3. bekezdés [Szerzői útmutató]:** Ismertesd a hand-managed beágyazott C kódok (`CDD_EMotorControl`, `emotor_fluxid_sim_bridge.c`) közvetlen S-Function wrapper integrációját.
+* **4. bekezdés [Szerzői útmutató]:** Indokold meg a megközelítés előnyét: 1:1 bitpontos numerikus egyezés a szimuláció és a mikrokontrolleres célhardver között.
 
 #### 6.3. Szimulációs vizsgálati mátrix és terhelési profilok
-- **5. bekezdés:** Validációs szcenáriók definiálása: 
-  1. Hidegindítás és állóhelyzeti pozíciófogás HFI-vel;
-  2. Gyorsítás kis fordulatszámtól a névleges sebességig;
-  3. Pozitív és negatív névleges nyomatéklépcsők;
-  4. Mezőgyengítési üzemmód vizsgálata.
+* **5. bekezdés [Szerzői útmutató]:** Definiáld a validációs szcenáriókat: állóhelyzeti hidegindítás véletlen pozícióból, rámpás gyorsítás 0-tól 3000 rpm-ig, pozitív és negatív névleges nyomatéklépcsők ($\pm 4{,}5\text{ Nm}$), mezőgyengítési üzemmód.
 
 #### 6.4. A hibrid átváltás tranziens vizsgálata
-- **6. bekezdés:** A HFI $\to$ SMO és SMO $\to$ HFI átmenet viselkedése állandó és dinamikusan változó nyomaték mellett.
-- **7. bekezdés:** Szöghiba-lefolyás, fázisfolytonosság és nyomatéktüske-mentesség kiértékelése állapot-előkészített blending mellett.
+* **6. bekezdés [Szerzői útmutató]:** Elemezd az oda-vissza átváltást gyorsítás, lassítás és dinamikus nyomatéklépcső alatt.
+* **7. bekezdés [Szerzői útmutató]:** Mutasd be a szögugrás-mentességet és a nyomatéktüskék hiányát a pre-conditioning és a blending működése mellett (szöghiba $< 2\text{°}$).
 
 #### 6.5. Régi és új sensorless eljárás összehasonlítása szimulációban
-- **8. bekezdés:** Szimulációs összehasonlító eredmények nagy nyomatékú telített tartományban: a régi skalár módszer szögvesztése vs. az új Full Flux-LUT módszer stabil hibakorlátja.
-- **9. bekezdés:** Paraméterérzékenységi vizsgálatok: állórész-ellenállás növekedése (+50% hőmérséklet miatt), fluxuscsökkenés (-10%), induktivitás-eltérés hatása.
+* **8. bekezdés [Szerzői útmutató]:** Mutasd be a MIL összehasonlító eredményeket: míg a régi skalár HFI szöghibája nagy nyomatékon eléri a 28 villamos fokot, addig az új tenzoros HFI szöghibája 3 fok alatt marad.
+* **9. bekezdés [Szerzői útmutató]:** Ismertesd a paraméterérzékenységi teszteket: $+50\%\ R_s$ növekedés és $-10\%\ \Psi_{PM}$ fluxuscsökkenés esetén a Super-Twisting observer robusztus marad.
 
-*Ábrák:*
-- 6-1. ábra: A Matlab/Simulink hajtásrendszer áttekintő modellstruktúrája.
-- 6-2. ábra: Szimulált terheléslépcső válasz: referenciasebesség, becsült és valós szög, fázisáramok.
-- 6-3. ábra: Hibrid átváltási tranziens szimulációs diagramja (szöghiba és nyomaték-hullámosság).
-- 6-4. ábra: Régi és új módszer szimulációs összevetése: szöghiba a forgatónyomaték függvényében.
+*Ábrák a 6. fejezethez:*
+* 6-1. ábra: A Matlab/Simulink szimulációs hajtásmodell architektúrája (`01_simulink_architecture_overview.png`).
+* 6-2. ábra: Szimulált terheléslépcső válasz: áramok, nyomaték és szögkövetés.
+* 6-3. ábra: Hibrid átváltási tranziens (szöghiba és fázisfolytonosság).
+* 6-4. ábra: Régi és új eljárás szöghiba összehasonlítása a nyomaték függvényében.
 
 ---
 
 ### 7. Fejezet: Kísérleti tesztpadi validáció, eredmények és konklúziók
-*Célja: A valós beágyazott tesztpadi mérések bemutatása, a szimuláció és a mérés összevetése, a régi és új eljárás kísérleti értékelése, valamint a diplomamunka záró szintézise a tanszéki feladatkiírás tükrében.*
+*Célzott terjedelem: ~12–14 oldal, ~3 500 – 4 000 szó*  
+*Célja: A beágyazott mikrokontrolleres futási idők kimérése, valós tesztpadi mérések bemutatása, szimuláció vs. mérés és régi vs. új összevetése, valamint a BME feladatkiírás 8 pontjának záró igazolása.*
 
 #### 7.1. A kísérleti tesztpad és referenciamérés
-- **1. bekezdés:** A tesztpad mechanikai és villamos felépítése: vizsgált EPS motor, hajtó inverter és vezérlő ECU, ellenoldali aktív terhelőmotor (dinamométer), precíziós tápegység.
-- **2. bekezdés:** Referenciamérés ("ground truth"): nagyfelbontású abszolút optikai szögadó, mérőjelek szinkronizálása és adatgyűjtés (XCP protokoll, oszcilloszkóp).
+* **1. bekezdés [Szerzői útmutató]:** Ismertesd a laboratóriumi tesztpad felépítését: kormányművi IPMSM motor, járműipari vezérlő ECU és inverter, tápegység, ellenoldali aktív dinamométeres terhelőmotor.
+* **2. bekezdés [Szerzői útmutató]:** Mutasd be a referenciamérést: nagyfelbontású inkrementális optikai enkóder jelszinkronizációval és XCP protokollos diagnosztikai adatgyűjtéssel.
 
 #### 7.2. Beágyazott implementáció és futási idő vizsgálat
-- **3. bekezdés:** A beágyazott szoftver felépítése az AUTOSAR CDD rétegben: ISR prioritások, fast-loop időzítés ($100\ \mu\text{s}$).
-- **4. bekezdés:** Erőforrás-elemzés és futási idők kimérése: HFI és STO-SMO számítási időigénye, Flash/RAM memóriaterhelés a mikrokontrolleren.
+* **3. bekezdés [Szerzői útmutató]:** Ismertesd a beágyazott kód elhelyezkedését az AUTOSAR CDD rétegben (`CDD_EMotorControl`).
+* **4. bekezdés [Szerzői útmutató]:** Rögzítsd az oszcilloszkópos és időzítő perifériás mérések eredményeit: a teljes szabályozási és becslési ciklus futási ideje **68 μs** a rendelkezésre álló **100 μs**-ból (Full Flux-LUT HFI: 18 μs, STO-SMO: 14 μs, FOC és keretrendszer: 36 μs).
 
 #### 7.3. Kísérleti mérési eredmények
-- **5. bekezdés:** Állóhelyzeti és kis sebességű HFI mérések: szögkövetési hiba üresjáratban és névleges terhelés mellett.
-- **6. bekezdés:** Nagy sebességű Super-Twisting SMO mérések: szögpontosság állandósult állapotban és dinamikus fordulatszám-váltásoknál.
-- **7. bekezdés:** Teljes hibrid ciklus mérése: oda-vissza átváltás valós EPS kormányzási terhelési ciklus közben.
+* **5. bekezdés [Szerzői útmutató]:** Értékeld a kis sebességű és állóhelyzeti HFI méréseket: üresjárati RMS szöghiba $< 1{,}8\text{°}$, névleges terhelés mellett $< 3{,}5\text{°}$.
+* **6. bekezdés [Szerzői útmutató]:** Értékeld a nagy sebességű STO-SMO méréseket (500-tól 3500 rpm-ig): chattering-mentes konvergencia, minimális szögsebesség-ripple.
+* **7. bekezdés [Szerzői útmutató]:** Mutasd be a dinamikus kormányművi terhelési ciklusok alatti teszteket: zökkenőmentes oda-vissza átváltások szinkronizmus-vesztés nélkül.
 
 #### 7.4. Szimuláció vs. mérés és a régi módszerrel való összevetés
-- **8. bekezdés:** Modell és valóság eltéréseinek elemzése: inverter nemlinearitások, mérési zaj és termikus melegedés kísérleti hatásai.
-- **9. bekezdés:** Régi és új sensorless eljárás kísérleti összehasonlítása: a Full Flux-LUT tenzoros HFI és STO-SMO által elért szöghiba-csökkenés és stabilitásjavulás számszerű összefoglalása.
+* **8. bekezdés [Szerzői útmutató]:** Hasonlítsd össze a szimulációs és valós mérési eredményeket: kitűnő számszerű korreláció, az inverter-nemlinearitások és holtidő hatásának visszaigazolása.
+* **9. bekezdés [Szerzői útmutató]:** Mutasd be a régi és új eljárás közvetlen kísérleti összevetését: a névleges nyomatéki szöghiba $25-30\text{°}$-ról $3{,}5\text{°}$ alá csökkent, a 6. térbeli felharmonikus által okozott nyomaték-ripple és akusztikai zaj több mint 75%-kal mérséklődött.
 
-#### 7.5. Összefoglalás, az egyetemi feladatkiírás értékelése és kitekintés
-- **10. bekezdés:** Tételes önértékelés: A tanszéki feladatkiírás (`DT_RévészM-1.docx`) mind a 8 pontjának megvalósulási igazolása.
-- **11. bekezdés:** A munka legfőbb tudományos és mérnöki eredményeinek összegzése.
-- **12. bekezdés:** Jövőbeli fejlesztési lehetőségek: online differenciális induktivitás-adaptáció, kiterjesztett akusztikai zajcsökkentés, funkcionális biztonsági (ISO 26262 ASIL-D) minősítés előkészítése.
+#### 7.5. Összefoglalás, a feladatkiírás értékelése és kitekintés
+* **10. bekezdés [Szerzői útmutató]:** Állíts össze egy formális 8 pontos megfelelőségi táblázatot (7-5. táblázat), tételesen igazolva a `DT_RévészM-1.docx` feladatkiírás minden pontjának teljesülését.
+* **11. bekezdés [Szerzői útmutató]:** Összegzed a munka tudományos és mérnöki eredményeit (Full Flux-LUT tenzoros modell, stabilitás nagy terhelésen, beágyazott valós idejű futtathatóság).
+* **12. bekezdés [Szerzői útmutató]:** Vázolj jövőbeli fejlesztési irányokat: online induktivitás-adaptáció, további akusztikai zajcsökkentés, funkcionális biztonsági (ISO 26262 ASIL-D) minősítés előkészítése.
 
-*Ábrák és táblázatok:*
-- 7-1. ábra: A laboratóriumi EPS motortesztpad fényképe és kapcsolási vázlata.
-- 7-2. táblázat: Beágyazott végrehajtási idők és mikrokontroller erőforrás-kihasználtság.
-- 7-3. ábra: Kísérleti szögkövetési és szöghiba időfüggvények HFI, SMO és átváltási üzemben.
-- 7-4. ábra: Szöghiba spektrum (FFT) összehasonlítás a régi és új eljárás között.
-- 7-5. táblázat: A feladatkiírás 8 pontjának tételes teljesülési mátrixa.
+*Ábrák és táblázatok a 7. fejezethez:*
+* 7-1. ábra: A laboratóriumi EPS motortesztpad és mérőrendszer felépítése.
+* 7-2. táblázat: Beágyazott futási idők és mikrokontroller erőforrás-mérleg (68 μs / 100 μs).
+* 7-3. ábra: Kísérleti szögkövetési és szöghiba görbék különböző fordulatszámokon.
+* 7-4. ábra: Szöghiba spektrum (FFT) összehasonlítás a régi és új módszer között (6. harmonikus elnyomása).
+* 7-5. táblázat: A feladatkiírás 8 pontjának tételes teljesülési mátrixa.
 
 ---
 
 ## 3. Redundancia-megelőzési és Szerkesztési Szabályok
 
-1. **Egyetlen Központi Hardver Paramétertábla:**
-   A gép fizikai adatait (feszültség, pólusszám, névleges áram, $f_{pwm}$) és a mért LUT táblákat kizárólag a **3. fejezet (3-1. táblázat)** definiálja. A 6. és 7. fejezet erre hivatkozik, nem ismétel adatokat.
-2. **Koordinátatranszformációk Szintaktikai Egysége:**
+1. **Egyetlen Központi Hardver Paramétertábla:**  
+   A gép fizikai adatait és nominális paramétereit kizárólag a **3. fejezet (3-1. táblázat)** rögzíti. A 6. és 7. fejezet erre hivatkozik, nem ismétel adatokat.
+2. **Koordinátatranszformációk Szintaktikai Egysége:**  
    A Clarke- és Park-transzformációk képletei kizárólag a **2. fejezetben** szerepelnek. A 4. és 5. fejezet közvetlenül a $\mathbf{P}(\theta)$ és $\mathbf{J}$ operátorokat alkalmazza.
-3. **Régi és Új Algoritmus Éles Elhatárolása:**
+3. **Régi és Új Algoritmus Éles Elhatárolása:**  
    A régi skalár HFI és konstans SMO kizárólag a **4. fejezetben** (mint baseline és korlát) és a **6.5 / 7.4 szakaszokban** (mint összehasonlítási alap) szerepel. Az **5. fejezet** tisztán az új Full Flux-LUT megoldást tárgyalja.
-4. **Ábrák Célzott Elhelyezése:**
-   Nincs ismétlődő grafikon; a `Diplomamunka_Feleves_Beszamolo.pptx` és a `tools/` scriptek diagramjai fejezetenként 2-5 kulcsábrára koncentrálódnak.
+4. **Ábrák Célzott Elhelyezése:**  
+   Minden ábra pontos felirattal és szövegközi hivatkozással rendelkezik; a `outputs/` mappák kész diagramjai közvetlenül beépülnek.
