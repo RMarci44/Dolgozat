@@ -262,4 +262,9 @@ A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közv
 3. **Régi és Új Algoritmus Éles Elhatárolása:**  
    A régi skalár HFI és konstans SMO kizárólag a **4. fejezetben** (mint baseline és korlát) és a **6.5 / 7.4 szakaszokban** (mint összehasonlítási alap) szerepel. Az **5. fejezet** tisztán az új Full Flux-LUT megoldást tárgyalja.
 4. **Ábrák Célzott Elhelyezése:**  
-   Minden ábra pontos felirattal és szövegközi hivatkozással rendelkezik; a `outputs/` mappák kész diagramjai közvetlenül beépülnek.
+   Minden ábra pontos felirattal és szövegközi hivatkozással rendelkezik; a `outputs/` mappák kész diagramjai közvetlenül beépülnek a megfelelő képaláírás fölé.
+5. **Címsorok Számozása a Word Sablonban:**  
+   A `Heading 1`, `Heading 2`, `Heading 3` stílusok a BME Word sablonban beépített automatikus többszintű számozással rendelkeznek (`1.`, `1.1.`, `2.1.1.`), ezért a címsorok szövegébe TILOS keménykódolt számelőtagot írni (különben a Word megkettőzi a számot).
+6. **Dinamikus Képaláírások és Táblázatok Formátuma:**  
+   Minden ábra- és táblázatfelirat a Word natív dinamikus mezőkódjait használja (`{ STYLEREF 1 \s }‑{ SEQ Ábra \* ARABIC \s 1 }`, illetve `{ SEQ Táblázat }`), a táblázatok pedig valódi formázott Word táblázatként (`<w:tbl>`, fejléc-árnyalással és cellakitöltéssel), nem pedig listapontokként jelennek meg.
+
