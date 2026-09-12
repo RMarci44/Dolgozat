@@ -61,36 +61,33 @@ A diplomatervezés feladatainak megoldása során a mérnöki kiindulópontot a 
 * **Elsőrendű SMO chattering jelensége:** A nagy fordulatszámú tartományban a hagyományos előjelfüggvényes ($\text{sgn}$) kapcsolású állapotmegfigyelő nagyfrekvenciás kapcsolási zajt (chattering) visz a becsült indukált feszültségbe, amelyet kizárólag aluláteresztő szűrőkkel lehet csillapítani, ami fáziskésést és dinamikai pontatlanságot eredményez.
 * **Hibrid átváltási tranziens:** A kis és nagy sebességű becslők közötti diszkrét átkapcsolás szögugrást és áramlökést okozhat, amennyiben a két algoritmus belső állapotai és fáziszárt hurkai (PLL) nincsenek szinkronizálva.
 
-A fenti hiányosságok kiküszöbölésére a diplomamunka központi célkitűzése egy olyan **fejlesztett, Full Flux-LUT alapú hibrid szenzor nélküli szabályozási architektúra kidolgozása**, amely:
-1. Teljes 2D fluxustérkép-tenzorra támaszkodva egzakt módon modellezi a telítődést, a kereszttelítődést és a térbeli felharmonikusokat.
-2. Irány-normalizált költségfüggvényű HFI-vel és polaritáskövetéssel minimálisra csökkenti a kis fordulatszámú szöghibát még a maximális terhelési pontokban is.
-3. Másodrendű Super-Twisting csúszómód megfigyelővel (STO-SMO) chattering-mentes és késleltetés-minimalizált kiterjesztett indukált feszültség (Extended Back-EMF) becslést valósít meg.
-4. Állapot-előkészített, hiszterézises és súlyozott szög-interpolációs (blending) mechanizmussal garantálja a zökkenőmentes dinamikus átmenetet a teljes sebességtartományban.
-5. Determinisztikusan, szigorú mikromásodperces időzítési korlátok között beágyazható a sorozatgyártású járműipari Infineon AURIX TriCore TC387 mikrovezérlő $100\ \mu\text{s}$-os gyors szabályozási megszakítási rutinjába.
+A fenti tapasztalatokból kiindulva a diplomamunka központi célkitűzése egy olyan továbbfejlesztett, hibrid szenzor nélküli szabályozási architektúra kidolgozása és beágyazott validálása volt, amely:
+1. Figyelembe veszi a motor valós, mért nemlineáris mágneses viselkedését (a telítődés hatását a terhelőáram függvényében).
+2. Nagy kormányművi terhelések mellett is pontos és stabil rotorpozíció-becslést garantál az alacsony fordulatszámú tartományban.
+3. Korszerű, sima működésű megfigyelővel biztosítja a közepes és nagy sebességű állapotbecslést, kiküszöbölve a kapcsolási zajokat és a szűrési késleltetéseket.
+4. Zökkenőmentes, észrevehetetlen dinamikus átmenetet valósít meg a kis és nagy fordulatszámú becslési eljárások között.
+5. Determinisztikusan, a szigorú valós idejű keretidőn belül futtatható a sorozatgyártású járműipari mikrokontrolleren.
 
 ---
 
 ## 1.3. Az elvégzett mérnöki munka és saját hozzájárulások
 
-A kitűzött feladatok megoldása során a szerző a kutatási, modellezési, implementációs és laboratóriumi mérési feladatokat teljes önállósággal végezte el. A diplomamunka során elért legfőbb saját mérnöki hozzájárulások az alábbi 7 pontban foglalhatók össze:
+A kitűzött célok elérése érdekében a kutatási, modellezési, beágyazott szoftverfejlesztési és laboratóriumi mérési feladatokat önállóan végeztem el. A diplomamunka során elért legfőbb saját mérnöki hozzájárulások az alábbiakban foglalhatók össze:
 
-1. **Járműipari kormányműves beágyazott architektúra feltárása és követelményelemzése:**  
-   A sorozatgyártású Knorr-Bremse EPS hajtáslánc hardverének (háromfázisú MOSFET inverter, söntáramos mérés, AURIX TC387 mikrovezérlő) és a hozzá tartozó AUTOSAR-kompatibilis beágyazott C szoftverkörnyezetének (`CDD_EMotorControl`) részletes feltárása, az időzítési és memóriakorlátok számszerűsítése.
-2. **Kísérleti tesztpadi motorparaméter- és fluxusazonosítás (Autotune):**  
-   * Az állórész fázisellenállás pontos fizikai mérése klímakamrában (hűtő- és fűtőkamrában) 3 diszkrét hőmérsékleti ponton közvetlenül kalibrált multiméterrel, a réz hőmérsékleti modelljének ($R_s(T)$), valamint a beágyazott szoftverben az effektív soros ellenállás-modellnek ($R_{s,\text{eff}} = R_{\text{phase}} + R_{\text{contact}} + R_{\text{mosfet}}$) a meghatározása.
-   * A forgórész permanens mágneses fluxuskapcsolódásának ($\Psi_{PM} = 12{,}51\ \text{mWb}$) kísérleti azonosítása külső hajtógéppel forgatott generátoros üzemben a vonali ellen-EMF feszültségek mérésével.
-   * Nagyfrekvenciás feszültséginjektálással a differenciális induktivitás-térképek ($L_{dd}, L_{qq}, L_{dq}$) és a mágneses szaliencia kísérleti felmérése a teljes áramtartományban ($-210\ \text{A} \dots +210\ \text{A}$).
-   * A beágyazott open-loop feszültség-elővezérelt Autotune algoritmus C nyelvű megvalósításának feldolgozása, amely $2\pi$ villamos periódusos áramátlagolással, szekvenciális véges differenciás Jacobi-perturbációval ($U_{test} = 0{,}5\ \text{V}$), csillapított Gauss-Newton korrekcióval ($\gamma = 0{,}05, \mu = 0{,}15$), valamint 2., 4. és 6. rendű térbeli Fourier-harmonikus azonosítással készít 2D fluxustérképet.
-3. **Az elsőként implementált hagyományos sensorless eljárás kísérleti kiértékelése és korlátainak feltárása:**  
-   A fejlesztési folyamat első lépéseként a szerző maga tervezte meg és implementálta a konvencionális (skaláris HFI és standard elsőrendű SMO) becslőláncot. A laboratóriumi EPS próbapadi mérések és a futtatási eredmények részletes kiértékelése során a hallgató kimutatta, hogy ez a klasszikus megközelítés csupán terheletlen állapotban stabil: kormányművi terhelés hatására mélyen telítődik, a kereszttelítés miatt $30^\circ$-ot meghaladó szögpozíció-hibát szenved, az elsőrendű SMO pedig jelentős chatteringet és fáziskésést okoz. Ez a kísérleti felismerés szolgált közvetlen alapul az új típusú Full Flux-LUT architektúra kidolgozásához.
-4. **Fejlesztett Full Flux-LUT alapú HFI pozícióbecslő kifejlesztése:**  
-   Új, differenciális tenzort tartalmazó irány-normalizált költségfüggvény ($J_H^{\text{dir}}$) tervezése és implementálása, amely függetleníti a demodulációt a kapocsfeszültség-amplitúdó torzulásától. Érzékenységi kapuzás ($S_H$) beépítése az izotróp és gyenge szalienciájú pontok kezelésére, valamint folyamatos északi-déli (N/S) polaritáskövető állapotgép kidolgozása $D_P$ szeparációs kapuzással.
-5. **Másodrendű Super-Twisting csúszómód állapotmegfigyelő (STO-SMO) tervezése:**  
-   Folyamatos kapcsolófüggvényű STO algoritmus tervezése a kiterjesztett indukált feszültség (Extended Back-EMF) becslésére. A módszer kiküszöböli a chatteringet, nincs szükség fázist késleltető aluláteresztő szűrőkre, így a megfigyelő dinamikus sávszélessége jelentősen kibővül.
-6. **Hibrid átváltási és folyamatos szög-blending állapotgép kidolgozása:**  
-   Állapot-előkészített, hiszterézises sebességküszöbös (200/400 rpm, 25 rpm hiszterézis) átmeneti logika kialakítása, amely súlyozott cosinus-típusú interpolációval garantálja a szögugrás- és áramtüske-mentes dinamikus átadást még hirtelen terheléslépcsők idején is.
-7. **Matlab/Simulink Model-in-the-Loop (MIL) és beágyazott tesztpadi validáció:**  
-   Komplett szimulációs környezet felépítése, amely S-Function wrapper segítségével közvetlenül a kézzel fejlesztett, AUTOSAR-kompatibilis FSW C kódokat futtatja. A teljes rendszer kísérleti validálása valós laboratóriumi EPS próbapadon aktív dinamométeres terhelés mellett, igazolva a becslő $68{,}0\ \mu\text{s}$-os futásidejét a mikrokontroller $100\ \mu\text{s}$-os idejéből (32% biztonsági tartalék).
+1. **Járműipari beágyazott környezet és követelmények feltárása:**  
+   Részletesen feltártam a sorozatgyártású EPS hajtáslánc hardveres és szoftveres környezetét, valamint a járműipari mikrovezérlő és az AUTOSAR architektúra által támasztott valós idejű időzítési és memóriakorlátokat.
+2. **Kísérleti motorparaméter- és fluxusazonosítás:**  
+   Mérési eljárásokat dolgoztam ki és hajtottam végre a motor valós fizikai paramétereinek meghatározására: klímakamrában, különböző hőmérsékleteken kimértem az állórész-ellenállást, generátoros forgatási méréssel azonosítottam a mágneses fluxust, valamint nagyfrekvenciás mérésekkel feltérképeztem az áramfüggő induktivitásokat.
+3. **Kezdeti szenzor nélküli becslő implementálása és korlátainak feltárása:**  
+   A fejlesztés első mérföldköveként beágyazott C nyelven megvalósítottam a hagyományos (skaláris HFI és standard SMO) szabályozási láncot. A próbapadi mérésekkel igazoltam, hogy ez a klasszikus megoldás terhelés alatt mélyen telítődik és nem képes stabil működést nyújtani, kísérletileg bizonyítva az új architektúra szükségességét.
+4. **Fejlesztett, telítődést kezelő kis sebességű pozícióbecslő kidolgozása:**  
+   Új típusú nagyfrekvenciás injektálási eljárást terveztem és implementáltam, amely a motor mért mágneses karakterisztikáit bevonva kormányművi terhelés mellett is pontos és robusztus szögpozíció-becslést szolgáltat.
+5. **Zajmentes, magasabb rendű csúszómód megfigyelő tervezése:**  
+   A közepes és nagy sebességű tartományra egy sima működésű, másodrendű csúszómód megfigyelőt valósítottam meg, amely fáziskésést okozó szűrők nélkül, dinamikusan becsli a motor belső feszültségeit és a forgórész szöghelyzetét.
+6. **Zökkenőmentes hibrid átváltási stratégia kialakítása:**  
+   Kifejlesztettem egy hiszterézises tartományban működő, folytonos szög-interpolációs állapotgépet, amely rántásmentes átmenetet biztosít a kis és nagy fordulatszámú becslők között, kiküszöbölve a szögugrásokat és nyomatéklökéseket.
+7. **Modellalapú és próbapadi validáció:**  
+   Teljes körű Matlab/Simulink szimulációs környezetet építettem fel a saját beágyazott C forráskódok futtatására, majd a teljes hibrid szabályozási rendszert sikeresen validáltam valós laboratóriumi EPS próbapadon aktív terhelés mellett, igazolva a becslő pontosságát és valós idejű működőképességét.
 
 ---
 
