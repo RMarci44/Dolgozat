@@ -114,19 +114,19 @@ A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közv
 
 ### 4. Fejezet: Meglévő (régi) sensorless eljárás és korlátai
 *Célzott terjedelem: ~8–10 oldal, ~2 500 – 3 000 szó*  
-*Célja: A szakirodalom áttekintése (BME 2. pont), a módszerválasztás indoklása (BME 3. pont), a Knorr-Bremse-nél korábban használt baseline ismertetése és terhelés alatti korlátainak műszaki bizonyítása.*
+*Célja: A szakirodalom áttekintése (BME 2. pont), a módszerválasztás indoklása (BME 3. pont), az első fázisban a szerző által megvalósított konvencionális sensorless eljárás felépítésének ismertetése és terhelés alatti korlátainak műszaki bizonyítása.*
 
 #### 4.1. Szenzor nélküli szabályozási eljárások szakirodalmi áttekintése
 * **1. bekezdés [Szerzői útmutató]:** Rendszerezd a nemzetközi szakirodalmat (IEEE Transactions on Power Electronics/Industry Applications). Mutasd be a sebességtartományok szerinti felosztást: miért nem működik a fundamentális back-EMF álló helyzetben (zérus jel-zaj arány), és miért nem hatékony a HFI nagy sebességen (feszültségtartalék-vesztés, akusztikai sípolás).
 * **2. bekezdés [Szerzői útmutató]:** Ismertesd a kis sebességű szaliencia-alapú módszereket (forgó és pulzáló HFI, INFORM módszer), valamint a nagy sebességű megfigyelőket (Luenberger, Kálmán-szűrő, Sliding Mode Observer).
 
 #### 4.2. A megvalósítandó algoritmusok kiválasztása és indoklása
-* **3. bekezdés [Szerzői útmutató]:** Fogalmazd meg a konkrét algoritmusválasztási döntést a BME feladatkiírás 3. pontjának megfelelően: indokold meg, miért a d-tengelyű HFI-re esett a választás (alacsonyabb veszteség, jobb illeszkedés az inverterhez), és miért a másodrendű Super-Twisting Sliding Mode Observert választottuk a hagyományos SMO-val szemben (chattering eliminálása szűrési fáziskésés nélkül).
+* **3. bekezdés [Szerzői útmutató]:** Fogalmazd meg a konkrét algoritmusválasztási döntést a BME feladatkiírás 3. pontjának megfelelően: indokold meg, miért a d-tengelyű HFI-re esett a választás az első körben, és miért a másodrendű Super-Twisting Sliding Mode Observert választottuk a továbbfejlesztés során a hagyományos SMO-val szemben (chattering eliminálása szűrési fáziskésés nélkül).
 * **4. bekezdés [Szerzői útmutató]:** Indokold meg a Full Flux-LUT modell bevezetésének abszolút szükségességét: a hagyományos konstans induktivitású modellek kormányművi terhelés alatt csődöt mondanak.
 
 #### 4.3. A kiinduló (hagyományos) HFI és standard SMO felépítése
-* **5. bekezdés [Szerzői útmutató]:** Mutasd be a vállalatnál korábban használt kiinduló algoritmus matematikai modelljét: d-tengelyű szinuszos feszültséginjektálás konstans $L_d, L_q$ skalár induktivitásokkal, kvadratúra demodulációval és PI-PLL szögkövetővel.
-* **6. bekezdés [Szerzői útmutató]:** Ismertesd a meglévő nagysebességű megfigyelőt: elsőrendű Sliding Mode Observer előjelfüggvényes kapcsolással, analóg/diszkrét aluláteresztő szűrővel az ekvivalens back-EMF kinyerésére, és arcus tangens szögképzéssel.
+* **5. bekezdés [Szerzői útmutató]:** Mutasd be az első fázisban a szerző által megvalósított kiinduló algoritmus matematikai modelljét: d-tengelyű szinuszos feszültséginjektálás konstans $L_d, L_q$ skalár induktivitásokkal, kvadratúra demodulációval és PI-PLL szögkövetővel.
+* **6. bekezdés [Szerzői útmutató]:** Ismertesd az elsőként felépített nagysebességű megfigyelőt: elsőrendű Sliding Mode Observer előjelfüggvényes kapcsolással, analóg/diszkrét aluláteresztő szűrővel az ekvivalens back-EMF kinyerésére, és arcus tangens szögképzéssel.
 
 #### 4.4. Kísérletileg és elméletileg feltárt korlátok és hibajelenségek
 * **7. bekezdés [Szerzői útmutató]:** Részletezd a q-irányú szaturáció hatását a régi HFI-re: nagy áramoknál $L_q$ lecsökken az $L_d$ szintjére (szaliencia-vesztés), ami a demodulált hibajel meredekségének összeomlását és 25–30 villamos fokos szisztematikus szöghibát eredményez.
