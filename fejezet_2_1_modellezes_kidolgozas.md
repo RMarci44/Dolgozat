@@ -91,6 +91,73 @@ A szaliencia létezésének két fundamentális műszaki következménye van a h
 1. **Reluktancia-nyomaték képződése:** Az elektromágneses nyomaték nem pusztán a permanens mágneses mező és a fázisáramok Lorentz-kölcsönhatásából (szinkron nyomaték) származik, hanem a forgórész mágneses anizotrópiája miatt minimális energiájú helyzetbe igyekvő reluktancia-hatásból is. Megfelelően megválasztott, negatív $d$-tengelyű áramkomponens ($i_d < 0$) injektálásával a reluktancia-nyomaték pozitív előjellel adódik hozzá a permanens mágneses nyomatékhoz, ami jelentős nyomatéktöbbletet biztosít azonos áramfelvétel mellett (MTPA üzem).
 2. **Szenzor nélküli állapotbecsülhetőség kis sebességeken:** Mivel az állórész felől mérhető nagyfrekvenciás impedancia a rotor szöghelyzetével szorosan összefüggve periodikusan változik ($L_q \neq L_d$), a gép mágneses szalienciája lehetővé teszi a forgórész szöghelyzetének nagyfrekvenciás feszültséginjektálással (HFI) történő rekonstruálását nulla fordulatszámon és álló helyzetben is [[20]](https://doi.org/10.1109/28.703973).
 
+#### A kutatásban vizsgált járműipari EPS IPMSM motor fizikai felépítése és konstrukciós sajátosságai
+
+A jelen fejezetben bemutatott elméleti modell és a dolgozat későbbi részeiben alkalmazott szabályozási, illetve állapotbecslési eljárások kísérleti bázisát egy kifejezetten elektromechanikus szervokormányzási (EPS) követelményekre tervezett, nagy teljesítménysűrűségű belső állandómágneses szinkronmotor (IPMSM) képezi. A villamos gép valós 2D keresztmetszetét, lemezelt mágneses körét és mechanikai szerkezetét a 2-1b. ábra szemlélteti.
+
+![2-1b. ábra: A kutatásban vizsgált járműipari EPS IPMSM motor valós 2D keresztmetszete és szerkezeti felépítése](../outputs/figures/chapter2/fig_2_1b_eps_motor_cross_section.png)
+
+*2-1b. ábra: A kutatásban vizsgált járműipari EPS IPMSM motor valós 2D keresztmetszete és szerkezeti felépítése: 12-hornyos állórész fogankénti koncentrált tekercseléssel (FSCW, q = 1/2), 8-pólusú (p = 4) forgórész pólusonként egy-egy beágyazott tangenciális síkmágnessel (NdFeB) és a végeken kialakított fluxusgátakkal, a forgórész-tehetetlenséget csökkentő belső könnyítő furatokkal és küllőkkel, valamint a külső és belső geometriai határok milliméteres skálázásával.*
+
+A 2-1b. ábrán bemutatott motor elektromechanikai kialakítása több kulcsfontosságú konstrukciós sajátosságot egyesít:
+
+1. **Horony- és pólusszám megválasztása ($Q_s = 12, 2p = 8$):** A gép 12 állórész-foggal/horonnyal ($Q_s = 12$) és 8 forgórész-pólussal ($2p = 8$, vagyis $p = 4$ póluspárral) rendelkezik. Az egy horonyra, pólusra és fázisra jutó horonyszám:
+   $$q = \frac{Q_s}{2p \cdot m} = \frac{12}{8 \times 3} = \frac{1}{2}$$
+   amely tört-horony koncentrált tekercselést (Fractional-Slot Concentrated Winding, FSCW) határoz meg.
+
+2. **Fogankénti koncentrált tekercselés fizikai működése és előnyei:** A hagyományos elosztott tekercseléssel ellentétben – ahol a rézvezetők több hornyon átnyúlva keresztezik egymást a gép két végén, terjedelmes és melegedő tekercsfejeket képezve – a **fogankénti koncentrált tekercselésnél** minden tekercs önállóan, közvetlenül egyetlen lemezelt állórész-fog köré van felcsévélve (mint a cérna a csévélőorsóra). Ennek kiemelkedő gyakorlati jelentősége van az EPS hajtásban:
+   - A tekercsek a homlokoldalon nem keresztezik és nem fedik át egymást térben, így a tekercsfejek hossza minimális. Ezáltal a motor tengelyirányú hossza rendkívül rövid marad, ami elengedhetetlen a szűk kormányművi beépítéshez. Emellett a holt rézvezetők elhagyása drasztikusan lecsökkenti az állórész-ellenállást ($R_s$) és a rézveszteséget.
+   - A tekercsek tűs csévélőgéppel automatizáltan, kiváló rézkitöltési tényezővel (akár 50–55%) gyárthatók, és közvetlen, szoros termikus csatolásban állnak a lemezcsomaggal.
+   - **Fizikai hibaelkülönítés (fault isolation):** Mivel a különböző fázisok tekercsei fizikailag különálló fogakon helyezkednek el és térben el vannak szeparálva, egy fázison belüli esetleges menetzárlat vagy túlmelegedés nem tud közvetlenül átterjedni a többi fázisra. Ez kulcsfontosságú az ISO 26262 ASIL D szintű hibatűréshez.
+
+3. **Duális háromfázisú redundáns architektúra és a fékpadi vizsgálati rendszer kapcsolata:** Az állórész 12 tekercse két függetlenített, szimmetrikus 3-fázisú csillagrendszerre tagolódik (Híd 1: $a_1, b_1, c_1$ és Híd 2: $a_2, b_2, c_2$), amelyek izolált csillagponttal ($N_1, N_2$) kapcsolódnak a vezérlőelektronika két független 3-fázisú inverteréhez. A hajtás villamos táplálását, a kapcsok bekötését és a próbapadi mechanikai terhelés felépítését a 2-1c. ábra mutatja be.
+
+![2-1c. ábra: A duális 3-fázisú EPS hajtásrendszer és a fékpadi aktív terhelés villamos-mechanikai kapcsolása](../outputs/figures/chapter2/fig_2_1c_dual_inverter_motor_dyno_system.png)
+
+*2-1c. ábra: A duális 3-fázisú EPS hajtásrendszer és a fékpadi aktív terhelés villamos-mechanikai kapcsolási vázlata: a közös DC tápellátás ($U_{DC} = 12\ \text{V}$ pufferkondenzátorral és akkumulátorral), a két független 3-fázisú MOSFET feszültséginverter (H1 és H2 alsó oldali fázisáram-söntökkel), az $a_1, b_1, c_1$ és $a_2, b_2, c_2$ motorkapcsok, az izolált csillagpontú ($N_1, N_2$) 12-hornyos állórész-tekercselés, a közös merev tengelyen mért eredő belső nyomaték ($T_e = T_{e,1} + T_{e,2}$), a torziós nyomatékmérő és enkóder cella ($T_{shaft}, \theta_m, \omega_m$), valamint a mechanikai bemenetet (terhelést) szolgáltató aktív szervomotor (dinamométer).*
+
+Hibamentes üzemben a két hídegység szimmetrikusan, 50-50%-ban osztja meg a terhelést ($T_{e,1} = T_{e,2} \le 14\ \text{Nm}$), előállítva a közös tengelyen a maximális $T_{e,total} \approx 25{,}7\ \text{Nm}$-es tengelynyomatékot. Bármely inverterág vagy tekercsfázis hibája esetén a sérült hídfél lekapcsol, és a hibátlan csatorna önállóan fenntartja a csökkentett segédnyomatékot (limp-home üzem).
+
+4. **Beágyazott síkmágneses forgórész (IPM) és fluxusgátak:** A forgórész lemezcsomagjában pólusonként egy-egy darab nagyteljesítményű, téglalap keresztmetszetű neodímium-vas-bór (NdFeB) lapos permanens mágnes helyezkedik el a forgórész kerülete mentén tangenciálisan beágyazva (összesen 8 db mágnes a 8 pólushoz, amint az a 2-1b. ábrán látható). A mágnesek két végénél kialakított nemmágneses levegőrések (fluxusgátak) és a forgórész külső peremén hagyott vékony (sub-milliméteres) szilárdsági vashidak minimalizálják a mágnesek saját belső szórt fluxusát, és a hasznos fluxust a légrés felé irányítják. A szilárdsági vashidak biztosítják a lemezcsomag mechanikai integritását a centrifugális erőkkel szemben a maximális $4000\ \text{min}^{-1}$-es határfordulatszámig. Mivel a $q$-tengely mentén a mágneses fluxus akadálytalanul záródik a ferromágneses vasutakon, míg a $d$-tengely mentén a mágnes alacsony permeabilitású rést képez ($\mu_r \approx 1{,}05$), jelentős mágneses aszimmetria jön létre, amely telítetlen állapotban $\xi_0 = L_{qq,0}/L_{dd,0} \approx 1{,}71$ szalienciaarányt biztosít.
+
+5. **Forgórészi tehetetlenség- és tömegcsökkentés:** A forgórész belső ferromágneses magjában – a mágneses fluxusutakon kívül – 16 darab belső körkörös könnyítő furat és 8 darab radiális küllős geometria került kialakításra. Mivel a mágneses mező zöme a forgórész aktív külső zónájában záródik, a belső vas eltávolítása nem rontja az elektromágneses teljesítményt, viszont radikálisan csökkenti a forgórész poláris tehetetlenségi nyomatékát ($J = 2{,}0 \times 10^{-3}\ \text{kg}\cdot\text{m}^2$). Ez elengedhetetlen a szervokormányzási dinamikában a gyors kormányzási reakciók biztosításához.
+
+A motor fő geometriai és névleges elektromechanikai paramétereit a 2-2. táblázat foglalja össze.
+
+*2-2. táblázat: A dolgozatban vizsgált kormányművi IPMSM motor névleges elektromechanikai és geometriai paraméterei.*
+
+| Paraméter megnevezése | Szimbólum | Érték | Mértékegység |
+| :--- | :---: | :---: | :---: |
+| Névleges közbensőköri feszültség | $U_{DC,nom}$ | $12{,}0$ / $28{,}0$ | $\text{V}$ |
+| Megengedett működési feszültségtartomány | $U_{DC}$ | $10{,}0 - 30{,}0$ | $\text{V}$ |
+| Névleges mechanikai fordulatszám | $n_n$ | $2100$ | $\text{min}^{-1}$ |
+| Maximális mezőgyengítési fordulatszám | $n_{max}$ | $4000$ | $\text{min}^{-1}$ |
+| Névleges fázisáram (tartós RMS) | $I_n$ | $60 - 80$ | $\text{A}_{RMS}$ |
+| Maximális csúcsáram-korlát | $I_{max}$ | $200 - 230$ | $\text{A}$ |
+| Póluspárok száma | $p$ | $4$ ($2p = 8$ pólus) | $-$ |
+| Állórész horonyszám | $Q_s$ | $12$ ($q = 1/2$ FSCW) | $-$ |
+| Fázisrendszer architektúra | $-$ | Duális 3-fázisú csillag (szigetelt csillagpontok) | $-$ |
+| Állórész-ellenállás ($20^\circ\text{C}$-on) | $R_{s0}$ | $8{,}0$ | $\text{m}\Omega$ |
+| Rézvezetők hőfoktényezője | $\alpha_{Cu}$ | $0{,}00393$ | $\text{K}^{-1}$ |
+| Permanens mágneses fluxuskapcsolódás | $\Psi_{PM}$ | $12{,}51$ (modell) / $12{,}55$ (mért) | $\text{mWb}$ |
+| Nyomatékállandó | $K_t$ | $0{,}0875$ | $\text{Nm/A}_{RMS}$ |
+| Telítetlen differenciális öninduktivitás ($d$-tengely, nullpont) | $L_{dd,0}$ | $80{,}6$ | $\mu\text{H}$ |
+| Telítetlen differenciális öninduktivitás ($q$-tengely, nullpont) | $L_{qq,0}$ | $137{,}7$ | $\mu\text{H}$ |
+| Telítetlen nullponti szalienciaarány | $\xi_0 = L_{qq,0}/L_{dd,0}$ | $1{,}71$ | $-$ |
+| Mért differenciális hosszirányú induktivitási sáv | $L_{dd}$ | $46{,}8 - 138{,}4$ (átlag: $101{,}5$) | $\mu\text{H}$ |
+| Mért differenciális keresztirányú induktivitási sáv | $L_{qq}$ | $39{,}4 - 157{,}2$ (átlag: $101{,}3$) | $\mu\text{H}$ |
+| Mért differenciális kereszttelítődési sáv | $L_{dq}, L_{qd}$ | $[-12{,}5, +14{,}5]$ | $\mu\text{H}$ |
+| 6. térbeli felharmonikus fluxusamplitúdó | $\Psi_6$ | $\approx 0{,}66$ | $\text{mWb}$ |
+| Redukált forgórész-tehetetlenségi nyomaték | $J$ | $2{,}0 \times 10^{-3}$ | $\text{kg}\cdot\text{m}^2$ |
+| Belső viszkózus csillapítási tényező | $B$ | $1{,}5 \times 10^{-4}$ | $\text{N}\cdot\text{m}\cdot\text{s/rad}$ |
+| Állórész külső átmérő | $D_{so}$ | $154{,}0$ | $\text{mm}$ |
+| Állórész belső furatátmérő | $D_{si}$ | $92{,}0$ | $\text{mm}$ |
+| Fizikai légrésvastagság | $\delta$ | $0{,}8$ | $\text{mm}$ |
+| Forgórész külső átmérő | $D_{ro}$ | $90{,}4$ | $\text{mm}$ |
+| Belső tengelyátmérő | $D_{shaft}$ | $26{,}0$ | $\text{mm}$ |
+| Inverter kapcsolási holtidő | $t_d$ | $1249$ ($\approx 1{,}25$) | $\text{ns}$ ($\mu\text{s}$) |
+| PWM kapcsolási frekvencia | $f_{sw}$ | $10$ ($T_s = 100\ \mu\text{s}$) | $\text{kHz}$ |
+
 ---
 
 ### 2.1.2. Háromfázisú modell és koordináta-transzformációk (Clarke/Park)
@@ -204,6 +271,10 @@ A feszültség- és áramviszonyok szabatos leírására a 2-4. ábra bemutatja 
 ![2-4. ábra: IPMSM d- és q-tengelyű ekvivalens helyettesítő kapcsolása az általános fluxuskapcsolódásokkal](../outputs/figures/chapter2/fig_2_4_dq_flux_linkage_circuit.png)
 
 *2-4. ábra: Az IPMSM d- és q-tengelyű villamos helyettesítő áramköre a szinkron forgó dq rendszerben az általános fluxusmodell alapján: (a) d-tengely; (b) q-tengely, feltüntetve az $R_s$ állórész-ellenállást, az általános fluxusváltozási tagokat ($\frac{d\lambda_d}{dt}, \frac{d\lambda_q}{dt}$), valamint a sebességi feszültséggenerátorokat ($-\omega_e \lambda_q, +\omega_e \lambda_d$).*
+
+A valós járműipari IPMSM hajtásokban – különösen az EPS beavatkozók mély mágneses telítésében – a $\lambda_d(i_d, i_q)$ és $\lambda_q(i_d, i_q)$ fluxuskapcsolódások, valamint az ezekből származó $T_e(i_d, i_q)$ belső elektromágneses nyomaték erősen nemlineáris, csatolt függvényei mindkét tengelyáramnak. A telítődés és a tengelyek közötti kereszttelítődés miatt a valós állapotfüggvények analitikus zárt formulákkal nem írhatók le kielégítő pontossággal. A vizsgált kormányművi motor fékpadi rasztermérési eljárását, a mérőrendszer felépítését, valamint a teljes kísérletileg azonosított 2D fluxuskapcsolódási és nyomatéktáblázatokat a dolgozat 3. fejezete (*A motorparaméterek azonosítása és kísérleti validációja*) részletezi.
+
+
 
 #### Az általános, egyszerűsítetlen modell kifejtése a differenciális induktivitás tenzorral
 
@@ -399,6 +470,10 @@ A látszólagos induktivitás a szekáns meredekségét (a teljes áram és flux
 *2-5. ábra: A látszólagos (szekáns, $L$) és a differenciális / inkrementális (tangens, $L^{inc}$) induktivitás geometriai értelmezése a nemlineáris mágneses telítési görbén [[15]](https://doi.org/10.1002/9781118524336).*
 
 A differenciális induktivitás tenzor ismerete elengedhetetlen mind a pontos áramszabályozó-hangoláshoz, mind a nagyfrekvenciás szenzor nélküli pozícióbecsléshez.
+
+A differenciális induktivitás tenzor $\mathbf L_{dq}(\mathbf i_{dq})$ elemeinek ismerete kiemelkedő gyakorlati jelentőséggel bír a nagy dinamikájú FOC szabályozókörben: egyrészt a belső áramszabályozó PI paramétereinek munkapontfüggő adaptálásához (gain scheduling) és az előrecsatolt dinamikus feszültségi szétcsatoláshoz, másrészt a kis fordulatszámú szenzor nélküli pozícióbecslés (HFI) anizotrópiamodelljéhez. Mivel a mágneses telítődés hatására a keresztirányú induktivitás ($L_{qq}$) mélyen lecsökken, a tengelyek közötti kereszttelítődés révén pedig jelentős vegyes tagok ($L_{dq}, L_{qd}$) lépnek fel, a tenzorelemek pontos leírása elengedhetetlen a stabilitás megőrzéséhez. A differenciális induktivitási felületek fékpadi azonosítási metodikáját és a mért 2D karakterisztikákat a dolgozat 3. fejezete mutatja be részletesens.
+
+
 
 #### Vasveszteségek modellezése
 
