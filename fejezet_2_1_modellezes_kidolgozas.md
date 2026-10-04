@@ -4,7 +4,7 @@ A korszerű járműipari elektromechanikus beavatkozók, köztük a villamos sze
 
 A 2. fejezet az IPMSM-hajtás szabályozási célú elektromechanikai modelljét és szabályozási struktúráját tárgyalja. A 2.1. alfejezet a fizikai felépítésből kiindulva vezeti le a háromfázisú és a transzformált koordinátarendszerbeli állapotegyenleteket, valamint az elektromágneses nyomatékot. A telítődést, a kereszttelítődést és a szögfüggést a teljes fluxustérkép-alapú modell kezeli. Ehhez veszteségi és invertermodellek, majd a kis sebességű helyzetbecsléshez szükséges nagyfrekvenciás (HF) kisjelű modell kapcsolódik.
 
-A 2.2. alfejezet ezekre az összefüggésekre építve mutatja be a mezőorientált áram- és sebességszabályozást, a maximális nyomaték/áram munkapontot (Maximum Torque Per Ampere, MTPA) és a mezőgyengítést.
+A 2.2. alfejezet a levezetett modellből képezi az áramreferenciákat és az inverter feszültségparancsát. A tárgyalás a maximális nyomaték/áram munkaponttól (Maximum Torque Per Ampere, MTPA) és a mezőgyengítéstől az áramszabályozáson át a modulációig vezet. A járműszintű nyomatékigény és a próbapadi aktív terhelés e szabályozási lánc külső kapcsolatait adja.
 
 ---
 
@@ -90,7 +90,7 @@ A két kialakítás elvi struktúráját és jellemző mágneses fluxusutait a 2
 
 *2-1. ábra: A felületi és a belső állandómágneses szinkronmotor: (a) SPMSM, (b) tangenciálisan beágyazott síkmágneses IPMSM. A szürke az állórészvasat, a világoskék a forgórészt, a bézs a hornyokat, a kék és narancssárga a váltakozó mágnespolaritásokat jelöli. A szaggatott nyilak a pozitív $d$- és $q$-irányt jelölik: a $d$-tengely a mágnespólus középvonalában, a $q$-tengely az interpoláris irányban helyezkedik el. Az SPMSM fundamentális modelljében $L_d\approx L_q$, míg az IPMSM-rész az $L_q>L_d$ szaliencia szemléltető kisjelű esetét ábrázolja. A szaliencia elméleti háttere [[17]](https://doi.org/10.1109/TIA.1986.4504786).*
 
-Mechanikai szempontból a beágyazás lehetővé teszi a mágnesek vasmaggal történő megtámasztását. A megengedett fordulatszámot azonban a vashidak feszültségállapota, az anyagjellemzők, a rögzítés és a hőmérséklet együtt határozzák meg. A belső elrendezés önmagában nem igazol egy adott fordulatszámhatárt, korrózióvédelmet vagy termikus stabilitást.
+Mechanikai szempontból a beágyazás lehetővé teszi a mágnesek vasmaggal történő megtámasztását. A megengedett fordulatszámot a vashidak feszültségállapota, az anyagjellemzők, a rögzítés és a hőmérséklet együtt határozzák meg.
 
 Elektromágneses szempontból a belső elrendezés közvetlen következménye a **mágneses anizotrópia**, azaz a **szaliencia (saliency)** megjelenése. A szinkrongépek leírásában alkalmazott $dq$ koordinátarendszer konvenciója szerint:
 - A **hosszirányú tengely ($d$-tengely)** pozitív irányát a fundamentális permanensmágnes-fluxushoz igazítjuk. A szokásos belső mágneses topológiában a hosszirányú áramgerjesztés fluxusútját a kis permeabilitású mágnesréteg és a fluxusgátak növekvő reluktanciája befolyásolja.
@@ -129,13 +129,13 @@ q_s=\frac{Q_s}{2pm}.
 $$
 A két háromfázisú rendszer összesen $m=6$ fázist tartalmaz, így $Q_s=12$ és $p=4$ mellett $q_s=1/4$. A tört érték tört horonyszámú tekercselést jellemez. Ez a mennyiség a horony–pólus–fázis kombinációk összehasonlítását szolgálja. A tekercselés térharmonikusainak meghatározásához ezenfelül a tekercsoldalak konkrét elrendezését is figyelembe kell venni.
 
-A két inverterrel táplált, közös tengelyű hajtás és az aktív terheléses vizsgálat elvi kapcsolatát a 2-1c. ábra mutatja be. A háromfázisú egyenletek ilyen architektúrában csatornánként alkalmazhatók. Ha a tekercsrendszerek mágneses kölcsönhatása számottevő, a teljes gép fluxusmodelljének mindkét rendszer áramaitól függenie kell. A két független háromfázisú modell összege ekkor további közelítés.
+A két inverterrel táplált, közös tengelyű hajtás és az aktív terheléses vizsgálat elvi kapcsolatát a 2-1c. ábra mutatja be. A következő háromfázisú villamos és nyomatékegyenletek egy csatornára vonatkoznak. A csatornánkénti modell a tekercsrendszerek közötti mágneses kölcsönhatást elhanyagolja. Ha ez számottevő, a teljes gép fluxusmodelljének mindkét rendszer áramaitól függenie kell. A közös forgórész mechanikai egyenletében a két csatorna eredő nyomatéka szerepel.
 
 ![2-1c. ábra: A duális 3-fázisú EPS hajtásrendszer és a fékpadi aktív terhelés villamos-mechanikai kapcsolása](../outputs/figures/chapter2/fig_2_1c_dual_inverter_motor_dyno_system.png)
 
 *2-1c. ábra: Két háromfázisú inverterrel táplált, közös forgórészű EPS-hajtás és aktív terhelőgép elvi kapcsolata. A vázlat különálló $N_1$ és $N_2$ csillagpontú tekercsrendszereket ábrázol, melyek mágnesesen csatoltak. A vékony folytonos vonal villamos kapcsolatot, a vastag vonal mechanikai tengelykapcsolatot, a szaggatott vonal mérési jelet jelöl. A közbensőköri feszültség $U_{DC}$, a motor mechanikai szöge $\theta_m$, szögsebessége $\omega_m$. A két tekercsrendszer elektromágneses nyomatékának összege a közös forgórészt hajtja. A pozitív $T_{load}$ terhelőnyomaték fékező irányú.*
 
-Az egyenletes nyomatékmegosztás a két csatorna szimmetriája és azonos referencia esetén adódó üzemállapot, nem általános fizikai kényszer. A hibás csatorna lekapcsolása utáni továbbműködéshez a fennmaradó csatorna áram-, feszültség- és hőkorlátainak, valamint a hibás tekercsrendszer elektromágneses hatásának vizsgálata is szükséges.
+A csatornák közötti nyomatékmegosztás és a továbbműködés szabályozási feltételeit a 2.2.1. szakasz tárgyalja.
 
 A 2-2. táblázat a geometriai modell póluspárszámát és a beágyazott motorvezérlőben alkalmazott villamos modellparamétereket, valamint szabályozási korlátokat foglalja össze.
 
@@ -144,7 +144,6 @@ A 2-2. táblázat a geometriai modell póluspárszámát és a beágyazott motor
 | Mennyiség | Érték |
 | :--- | :--- |
 | Póluspárok száma, $p$ | $4$ |
-| |
 | Áramvektor-amplitúdókorlát csatornánként, $I_{\max}$ | $230\ \text{A}$ |
 | Gyors szabályozási ciklus, $T_s$ | $100\ \mu\text{s}$ |
 | Fázisellenállás-referencia, $R_{\mathrm{ph},0}$ | $7{,}64\ \text{m}\Omega$ |
@@ -157,7 +156,7 @@ $$
 R_{\mathrm{ph}}(T)=R_{\mathrm{ph},0}\bigl[1+\alpha_{\mathrm{ph},0}(T-T_0)\bigr]
 \tag{2.7}
 $$
-A megadott referenciaértékhez $\alpha_{\mathrm{ph},0}\approx0{,}00293\ \text{K}^{-1}$ relatív hőfoktényező tartozik. A hajtásoldali effektív ellenállás a fázistekercselés, az érintkezők és a vezető MOSFET-ek ellenállásának összege. Az utóbbi két komponens külön referenciaértékekkel szerepel a modellben. Az ellenállásmodell a rendelkezésre álló hőmérsékletjel alapján képez eredő ohmos feszültségesést. Az áramkorlát az amplitúdóinvariáns áramvektor csúcsértékére vonatkozik, míg a $100\ \mu\text{s}$ ciklusidő $10\ \text{kHz}$ szabályozási végrehajtási frekvenciát jelent.
+A motormodell $R_s$ paramétere a tekercselés fázisonkénti ellenállása. A hajtás teljes ohmos feszültségesésének számításához az érintkezők és a vezető MOSFET-ek ellenállása is hozzájárul, így $R_\Sigma=R_{\mathrm{ph}}+R_{\mathrm{contact}}+R_{\mathrm{MOSFET}}$. E komponensek külön referenciaértékekkel szerepelnek a hőmérsékletfüggő modellben. A táblázat áramkorlátja a később bevezetett amplitúdóinvariáns áramvektor csúcsértékére vonatkozik, a gyors szabályozási ciklus szerepét pedig a 2.2. alfejezet ismerteti.
 
 ---
 
@@ -402,13 +401,7 @@ A numerikus kiértékelésben a fluxusértékek és az áram szerinti deriválta
 
 #### A lineáris, telítetlen határeset
 
-A konstans induktivitású modell az általános fluxusmodellből a következő feltevésekkel adódik:
-1. a térbeli fluxus felharmonikusok elhanyagolhatók: $\frac{\partial\boldsymbol\lambda_{dq}}{\partial\theta_e} = \mathbf 0$,
-2. a kereszttelítődés elhanyagolható: $L_{dq} = L_{qd} = 0$,
-3. a mágneses kör telítetlen, így a differenciális és látszólagos induktivitások egybeesnek és állandók: $L_{dd} = L_d = \text{const}$, $L_{qq} = L_q = \text{const}$,
-4. a permanensmágnes-gerjesztés fluxusvektora a $d$-tengelybe esik, és $\Psi_{PM}$ állandó:
-
-akkor a fluxuskapcsolódások lineáris szuperpozícióvá egyszerűsödnek:
+A fejezet elején rögzített lineáris határesetben a fluxustérkép szögfüggetlen, a kereszttagok zérusak, és az induktivitások állandók. A (2.3) fluxuskapcsolatot felidézve:
 $$
 \lambda_d = L_d i_d + \Psi_{PM}, \qquad \lambda_q = L_q i_q
 \tag{2.40}
@@ -626,7 +619,7 @@ T_e=\frac{3}{2}p(\lambda_di_q-\lambda_qi_d).
 $$
 Ez telített, kereszttelítődő, de szögfüggetlen és energetikailag konzisztens modellben is érvényes. Szögfüggő fluxustérképnél viszont a második koenergiatag általában nem hagyható el.
 
-A fluxus áram szerinti integrálása a koenergiát csak egy áramfüggetlen $C(\theta_e)$ függvény erejéig határozza meg. Ennek deriváltja az áram nélküli fogazási nyomatékot is tartalmazhatja, ezért a teljes nyomatékhoz konzisztens koenergia- vagy külön nyomatéktérkép szükséges. A bilineáris fluxusinterpoláció önmagában nem biztosít energetikai konzisztenciát.
+A fluxus áram szerinti integrálása a koenergiát csak egy áramfüggetlen $C(\theta_e)$ függvény erejéig határozza meg. Ennek deriváltja az áram nélküli fogazási nyomatékot is tartalmazhatja, ezért a teljes nyomatékhoz konzisztens koenergia- vagy külön nyomatéktérkép szükséges. Az energetikai konzisztencia a fluxustérkép és az interpolált deriváltak közös tulajdonsága, amelynek helyi feltételeit a 2.1.5. szakasz tárgyalja. A 2.2.2. szakasz munkapontkeresése a (2.65) szögfüggetlen nyomatékmodelljére épül.
 
 A mechanikai tengelyteljesítményt a csapágyveszteség, a csillapítás és a gyorsításhoz szükséges teljesítmény levonása után lehet a kapocsteljesítménnyel összevetni. A $T_e$ nyomaték általában nem azonos a tengelyen mért $T_{shaft}$ nyomatékkal.
 
@@ -646,7 +639,7 @@ Ez a reluktancia-elv teszi lehetővé a kormányművi IPMSM hajtásokban az MTPA
 
 #### Mechanikai forgórész-dinamika
 
-A motortengelyre redukált mechanikai modellben az eredő nyomaték határozza meg a szöggyorsulást. A kormánymű áttételeinek és torziós rúdjának külön dinamikáját a hajtásrendszer modellje kezeli:
+A motortengelyre redukált mechanikai modellben az eredő nyomaték határozza meg a szöggyorsulást. A duális hajtásban az alábbi $T_e$ a két csatorna eredő elektromágneses nyomatékát jelöli. A kormánymű áttételeinek és torziós rúdjának külön dinamikáját a hajtásrendszer modellje kezeli:
 $$
 J \frac{d\omega_m}{dt} = T_e - T_L - B \omega_m
 \tag{2.67}
@@ -673,11 +666,11 @@ A korábbi $\theta_e=p\theta_m$ alak az egyeztetett szögorigóval, $\theta_{e0}
 
 ### 2.1.5. Telítődés, veszteségek és inverter-nemidealitások
 
-A 2.1.3. szakasz teljes fluxusmodellje már tartalmazza a telítődést és a kereszttelítődést. Az alábbiakban a differenciális tenzor fizikai értelmezése, majd a vasveszteség és az inverter feszültséghibájának kiegészítő modellje következik. A mágneses nemlinearitások nagy áramnál különösen fontosak [[23]](https://doi.org/10.1109/TIA.2006.882646), [[24]](https://doi.org/10.1109/IAS.1998.732255). A kisfeszültségű hajtásban az inverterhiba a parancsolt feszültség jelentős hányadát is kiteheti.
+A 2.1.3. szakasz teljes fluxusmodelljéhez itt a telítődés fizikai értelmezése, a veszteségi ág és az inverter feszültséghibája kapcsolódik. A mágneses nemlinearitások nagy áramnál különösen fontosak [[23]](https://doi.org/10.1109/TIA.2006.882646), [[24]](https://doi.org/10.1109/IAS.1998.732255). A kisfeszültségű hajtásban az inverterhiba a parancsolt feszültség jelentős hányadát is kiteheti.
 
 #### Mágneses telítődés és a differenciális induktivitás tenzor
 
-Telítődésben a fluxuskapcsolódás áram szerinti meredeksége munkapontfüggő, kereszttelítődésnél pedig a másik tengely árama is befolyásolja. A (2.29) fluxusfüggvény:
+A (2.29), (2.34) és (2.35) összefüggést tömören felidézve a telítődés az áram–fluxus kapcsolat munkapontfüggő meredekségében jelenik meg:
 $$
 \lambda_d = \lambda_d(i_d, i_q, \theta_e), \qquad \lambda_q = \lambda_q(i_d, i_q, \theta_e)
 \tag{2.70}
@@ -695,14 +688,11 @@ $$
 \tag{2.72}
 $$
 
-A tenzor elemeinek fizikai értelmezése:
-- $L_{dd} = \frac{\partial\lambda_d}{\partial i_d}$: a $d$-tengely differenciális öninduktivitása, amely az $i_d$ áram munkapontbeli növekményére adott $\lambda_d$ fluxusváltozást méri.
-- $L_{qq} = \frac{\partial\lambda_q}{\partial i_q}$: a $q$-tengely differenciális öninduktivitása, amely a keresztirányú telítődés mértékét tükrözi.
-- $L_{dq} = \frac{\partial\lambda_d}{\partial i_q}$ és $L_{qd} = \frac{\partial\lambda_q}{\partial i_d}$: a kereszttelítődést jellemző kölcsönös differenciális induktivitások. Az egyik tengely fluxusváltozását írják le a másik tengely áramnövekményének hatására. A diagonális lineáris modellben zérusak.
+A diagonális elemek az adott tengely helyi áram–fluxus meredekségét, a kereszttagok a másik tengely áramának hatását adják meg. A telítődést ezért a munkapont körüli növekményekből, a teljes tenzorral jellemezzük.
 
 Ha a két fluxuskapcsolódás ugyanabból a sima, konzervatív koenergiafüggvényből származik, akkor a két kereszttag egyenlő: $L_{dq}=L_{qd}$. Ez a kölcsönösség azt fejezi ki, hogy az $i_q$ áramváltozás $\lambda_d$ fluxusra gyakorolt helyi hatása megegyezik az $i_d$ áramváltozás $\lambda_q$ fluxusra gyakorolt helyi hatásával. Az egyenlőség minden rögzített rotorhelyzetnél érvényes. Mért vagy illesztett térképeknél a két becsült érték mérési zaj, eltérő interpoláció vagy illesztési hiba miatt különbözhet. Veszteséges, frekvenciafüggő mérési eredményekre a konzervatív modell kölcsönösségi feltétele nem alkalmazható automatikusan.
 
-A kereszttagok egyenlősége önmagában még nem biztosítja, hogy a modell helyes kisjelű energiatárolást ír le. Ehhez a munkapont körüli bármely nemzérus áramnövekménynek pozitív másodrendű energiatagot kell eredményeznie. Matematikailag ezt a differenciális induktivitás tenzor pozitív definit tulajdonsága fejezi ki. Szimmetrikus $2\times2$ tenzornál ennek két feltétele van: $L_{dd}>0$ és $L_{dd}L_{qq}-L_{dq}^2>0$. Az első a $d$-irányú helyi induktivitás pozitivitását, a második a két tengely együttes energiatárolását ellenőrzi. Csak a második feltétel teljesülése nem elegendő, mert két negatív sajátértékű tenzornak is lehet pozitív determinánsa. Ezek a mágneses modell feltételei, nem a teljes szabályozókör stabilitásának bizonyítékai.
+A munkapont körüli pozitív kisjelű energiatárolást a differenciális induktivitás tenzor pozitív definit tulajdonsága fejezi ki. Szimmetrikus $2\times2$ tenzornál ennek feltétele $L_{dd}>0$ és $L_{dd}L_{qq}-L_{dq}^2>0$. Az első a $d$-irányú helyi induktivitás pozitivitását, a második a két tengely együttes energiatárolását jellemzi. E feltételek a mágneses modell helyi tulajdonságai, míg a szabályozókör dinamikáját a 2.2.3. szakasz tárgyalja.
 
 A tenzor álló $\alpha\beta$ koordinátarendszerbeli alakját a (2.47) összefüggés adja meg.
 
@@ -723,12 +713,12 @@ A szekáns az adott tengely árammetszetén, a másik áram és a szög rögzít
 
 *2-5. ábra: A szekáns és az érintő geometriai értelmezése a $\Delta\lambda/\lambda_0=\tanh(i/I_0)$ elvi telítési görbén. A narancssárga szekáns meredeksége a látszólagos, a zöld érintőé a differenciális induktivitást szemlélteti. A szekáns referenciaértéke a metszet $\lambda(0)$ fluxusa, a másik tengelyáram és a villamos szög rögzítése mellett. Az induktivitás-fogalmak elméleti háttere [[15]](https://doi.org/10.1002/9781118524336).*
 
-A tenzor az áramszabályozó munkapontfüggő hangolásának, a dinamikus feszültség-előrecsatolásnak és az injektált nagyfrekvenciás áramválasz előrejelzésének alapja. A stabilitás vizsgálatában a szabályozási késleltetést, a diszkretizálást, a korlátozásokat és a térképhibát is figyelembe kell venni. A tenzor azonosítását a 3. fejezet tárgyalja.
+A differenciális induktivitás a lokális dinamikát írja le, míg a szekáns egy véges áramváltozáshoz tartozó átlagos meredekség. A 2.2.3. szakasz előrecsatolása és erősítésütemezése ezért a differenciális tenzort használja. Ugyanez a tenzor adja a 2.1.6. szakasz nagyfrekvenciás áramválaszának modelljét.
 
 
 #### Vasveszteségek modellezése
 
-A forgás, az áramváltozás és a kapcsolási gerjesztés időben változó mágneses mezőt hozhat létre a vasmagban, hiszterézis- és örvényáram-veszteséggel. A veszteségmentes fluxusmodell ezeket nem tartalmazza. Egy lehetséges koncentrált paraméteres kiegészítés a belső mágnesező ág mellé rendelt vasveszteségi ellenállás ($R_i$, más jelöléssel $R_c$ vagy $R_{fe}$) [[25]](https://doi.org/10.1109/TEC.2002.808329). Értéke általában frekvencia- és munkapontfüggő. Az ekvivalens kapcsolás nem tekinthető az összes veszteségi jelenség egzakt leírásának. A 2-6. ábra ezt a kiegészítést szemlélteti.
+A forgás, az áramváltozás és a kapcsolási gerjesztés időben változó mágneses mezőt hozhat létre a vasmagban, hiszterézis- és örvényáram-veszteséggel. A veszteségmentes fluxusmodell ezekkel koncentrált paraméteres vasveszteségi ággal egészíthető ki. A belső mágnesező ág mellé rendelt $R_i$ ellenállás frekvencia- és munkapontfüggő [[25]](https://doi.org/10.1109/TEC.2002.808329). A 2-6. ábra ezt a kiegészítést szemlélteti.
 
 ![2-6. ábra: Vasveszteség-ellenállással kiegészített összevont dq-vektoros helyettesítő kapcsolás](../outputs/figures/chapter2/fig_2_6_iron_loss_equivalent_circuit.png)
 
@@ -765,7 +755,7 @@ A képlet tagjainak jelentése:
 - $d_{dt}U_{DC}$ a holtidőhöz rendelt feszültséghiba nagysága. A $d_{dt}$ dimenziótlan tényező, $U_{DC}$ a közbensőköri feszültség.
 - $\Delta U_{\mathrm{cond}}$ a külön modellezett vezetési feszültségesés nagysága. Ide csak az a rész kerülhet, amelyet az effektív $R_s$ még nem tartalmaz. Ellenkező esetben ugyanazt a MOSFET- vagy kontaktusveszteséget kétszer venné figyelembe a modell.
 
-Az ábra egyszerűsített esetében $d_{dt}=t_d/T_{\mathrm{PWM}}$, vagyis a holtidő és a PWM-periódusidő aránya. Egy tényleges modulációban a kapcsolási élek száma és időzítése is befolyásolja az átlagolt hibát, ezért a kompenzációhoz effektív tényezőt kell használni. A vizsgált szabályozóban ennek beállított értéke $d_{dt}=0{,}02425$. Ez feszültséghiba-modellezési tényező, nem másodpercben megadott holtidő. A fizikai $t_d$ holtidő ebből az értékből önmagában nem határozható meg. A 2-7. ábra $1/16$ aránya külön szemléltető példa, nem a szabályozó beállítása.
+Az ábra egyszerűsített esetében $d_{dt}=t_d/T_{\mathrm{PWM}}$, vagyis a holtidő és a PWM-periódusidő aránya. Egy tényleges modulációban a kapcsolási élek száma és időzítése is befolyásolja az átlagolt hibát, ezért a modellben effektív tényező szerepel. A feszültséghiba szabályozási kompenzációját és a vizsgált hajtás kitöltéskorrekciós beállítását a 2.2.4. szakasz tárgyalja.
 
 A (2.76) hídágfeszültség-hibája még nem azonos a motor tekercsére jutó feszültség hibájával. A tekercsfeszültség ugyanis a hídág kimenete és a motor csillagpontja között értelmezett. Szigetelt csillagpontnál a mindhárom hídágban azonos hibakomponens a csillagpont potenciálját tolja el, de a fázisok közötti feszültségeket nem változtatja meg. Ez a közös módusú rész a három hídághiba átlaga. A fázis–csillagpont feszültség hibájához ezt le kell vonni:
 $$
@@ -854,9 +844,9 @@ A szimmetrikus differenciális tenzor nem zérus $L_{dq}=L_{qd}$ kereszttagjai a
 
 A modellben szereplő effektív ellenállás és induktivitás frekvenciafüggő lehet. Az áramkiszorítás, a közelségi hatás és az örvényáramok miatt eltérhetnek az egyenáramú ellenállástól, illetve a kvázistatikus fluxustérkép deriváltjától [[30]](https://doi.org/10.1109/TEC.2005.847991), [[31]](https://doi.org/10.1109/TIA.2008.921380). A vezetékek és a motor parazita elemei kapcsolási lengéseket is okozhatnak, amelyeket a tisztán induktív modell nem ír le [[32]](https://doi.org/10.1109/TIA.2002.802920).
 
-Az inverter-nemlinearitás és a mintavételi időzítés a modell bemeneti feszültségének és a hozzá tartozó áramnövekménynek a meghatározását befolyásolja [[33]](https://doi.org/10.1109/TIA.2005.844411). A modell pontosságát ezért az alkalmazott gerjesztési frekvencián és munkapontban kell ellenőrizni. A hivatkozott források a jelenségek hátterét adják, nem a vizsgált EPS-motor konkrét HF-impedanciáját vagy lengési frekvenciáját igazolják.
+Az inverter-nemlinearitás és a mintavételi időzítés a modell bemeneti feszültségének és a hozzá tartozó áramnövekménynek a meghatározását befolyásolja [[33]](https://doi.org/10.1109/TIA.2005.844411). A kisjelű modell alkalmazási tartományát így a gerjesztési frekvencia, az árammunkapont és a mérőlánc dinamikája együtt határozza meg.
 
-A motormodell helyzetbecslési felhasználását a 4. és 5. fejezet tárgyalja.
+A motormodell helyzetbecslési felhasználása a szenzor nélküli eljárásokat tárgyaló fejezetekhez tartozik. A következő, 2.2. alfejezet a (2.65) nyomatékmodellből árammunkapontot választ, a (2.36) feszültségegyenletből pedig az áramreferencia követéséhez szükséges feszültséget képezi. A differenciális tenzor, az inverterhiba és a (2.67) mechanikai egyenlet rendre az áramhurok hangolásához, a feszültségkompenzációhoz és az aktív terhelés szabályozásához kapcsolódik.
 
 ---
 
