@@ -1,6 +1,6 @@
 # 7. A kiinduló szenzor nélküli helyzetbecslő és korlátai
 
-A mezőorientált szabályozáshoz a forgórész villamos szöghelyzetének ismerete szükséges. A **szenzor nélküli (sensorless) helyzetbecslés** a mért villamos mennyiségek és a motormodell alapján, külön rotorhelyzet-érzékelő nélkül becsüli meg a rotorhelyzetet és a fordulatszámot. A „szenzor nélküli” megnevezés tehát a rotorhelyzet-érzékelő elhagyására utal, nem a villamos mérések megszüntetésére.
+A mezőorientált szabályozáshoz a forgórész villamos szöghelyzetének ismerete szükséges. A **szenzor nélküli (sensorless) helyzetbecslés** a mért villamos mennyiségek és a motormodell alapján, külön rotorhelyzet-érzékelő nélkül becsüli meg a rotorhelyzetet és a fordulatszámot. A „szenzor nélküli” megnevezés tehát a rotorhelyzet-érzékelő elhagyására utal, a villamos mérések megtartásával.
 
 Az 5. fejezet a becsléshez szükséges motormodellt, a 6. fejezet pedig a munkapontfüggő mágneses jellemzők azonosítását tárgyalta. Ezekre építve a jelen fejezet először áttekinti a helyzetbecslési módszereket és a módszerválasztás szempontjait, majd bemutatja a fejlesztés kiindulópontját jelentő, két becslési eljárást összekapcsoló **hibrid helyzetbecslőt**. A működési elv és a korlátok elemzése a 8. fejezetben tárgyalt továbbfejlesztés követelményeit alapozza meg. A szimulációs és próbapadi eredmények értékelése a 9. és 10. fejezethez tartozik.
 
@@ -8,7 +8,7 @@ Az 5. fejezet a becsléshez szükséges motormodellt, a 6. fejezet pedig a munka
 
 ### 7.1.1. A helyzetinformáció forrásai és a sebességtartományok
 
-A helyzetbecslés szempontjából két, egymást kiegészítő fizikai információforrás különösen fontos: a rotor fogásával létrejövő indukált feszültség és a motor mágneses anizotrópiája. Acarnley és Watson áttekintése az állandómágneses gépek szenzor nélküli eljárásait az indukált feszültség, az induktivitás és a fluxuskapcsolódás felhasználása szerint rendszerezi [[70]](https://doi.org/10.1109/TIE.2006.870868). A két fő információforrás elkülönítése nem jelent két kizárólagos algoritmustípust. Egy megfigyelő több modellösszefüggést és gerjesztési jelet is felhasználhat.
+A helyzetbecslés szempontjából két, egymást kiegészítő fizikai információforrás különösen fontos: a rotor forgásával létrejövő indukált feszültség és a motor mágneses anizotrópiája. Acarnley és Watson áttekintése az állandómágneses gépek szenzor nélküli eljárásait az indukált feszültség, az induktivitás és a fluxuskapcsolódás felhasználása szerint rendszerezi [[70]](https://doi.org/10.1109/TIE.2006.870868). A két fő információforrás algoritmikusan kombinálható: egy megfigyelő több modellösszefüggést és gerjesztési jelet is felhasználhat.
 
 
 Terheletlen, közel szinuszos állandómágneses fluxus esetén az indukált feszültség alapharmonikusának amplitúdója:
@@ -31,7 +31,7 @@ A **nagyfrekvenciás feszültséginjektálás** (High-Frequency Injection, HFI) 
 
 A becslés négy egymásra épülő műveletből áll. Először a vezérlő az alapfrekvenciás feszültségparancshoz hozzáadja a gerjesztést. A motor erre nagyfrekvenciás áramösszetevővel válaszol, amely az árammérésben a nyomatékképzéshez tartozó árammal együtt jelenik meg. A demoduláció a gerjesztéssel összehangolt kiértékeléssel elkülöníti a helyzetfüggő választ. Végül a szögdetektor és a szögkövető hurok ebből állítja elő a szabályozáshoz használt rotorhelyzetet. E műveletek jelútját a 7-1. ábra szemlélteti.
 
-![7-1. ábra: A nagyfrekvenciás injektálás helyzetbecslő jelhurka](../outputs/figures/chapter7/fig_7_hfi_chain.png)
+![7-1. ábra: A nagyfrekvenciás injektálás helyzetbecslő jelhurka](<abrak/figures/chapter7/fig_7_hfi_chain.png>)
 
 *7-1. ábra: A HFI elvi jelhurka. A gerjesztés a motor anizotróp áramválaszát hozza létre, a demoduláció ebből választja le a helyzetfüggő összetevőt, a szögdetektor és a PLL pedig szöget és sebességet állít elő. A becsült szög a következő gerjesztés irányát is meghatározza. A rajz a működési elvet szemlélteti, a kiinduló megvalósítás részletes jelútját a 7-3. ábra adja meg.*
 
@@ -69,9 +69,9 @@ $$
 \tag{7.3}
 $$
 
-A $\gamma_h(t)$ szög a kijelölt tengely irányát adja meg. Állórészi $\alpha$-tengelyű injektálásnál $\gamma_h=0$, a becsült $d$-tengelyű változatban $\gamma_h(t)=\hat\theta_e(t)$, ahol $\hat\theta_e$ a becsült villamos rotorhelyzet. A hordozó nem forgatja körbe a vektort, hanem a kijelölt tengely két iránya között váltakoztatja. Rotorhoz rendelt gerjesztésnél maga a tengely a becsült rotorhelyzettel együtt mozog.
+A $\gamma_h(t)$ szög a kijelölt tengely irányát adja meg. Állórészi $\alpha$-tengelyű injektálásnál $\gamma_h=0$, a becsült $d$-tengelyű változatban $\gamma_h(t)=\hat\theta_e(t)$, ahol $\hat\theta_e$ a becsült villamos rotorhelyzet. A hordozó a vektort a kijelölt tengely két iránya között váltakoztatja. Rotorhoz rendelt gerjesztésnél maga a tengely a becsült rotorhelyzettel együtt mozog.
 
-**Négyszöghullámú injektálásnál** a feszültség néhány mintavételi ütem alatt vált előjelet. A négyszöghullám a jelalakot határozza meg, nem önmagában a gerjesztés irányát. A tengely mentén pulzáló változat diszkrét alakja:
+**Négyszöghullámú injektálásnál** a feszültség néhány mintavételi ütem alatt vált előjelet. A négyszöghullám a jelalakot határozza meg, a gerjesztés irányát külön kell kijelölni. A tengely mentén pulzáló változat diszkrét alakja:
 
 $$
 \mathbf u_{\alpha\beta,h,k}
@@ -132,7 +132,7 @@ $$
 
 Itt $\theta_e$ a villamos rotorhelyzet, $\omega_e=\dot\theta_e$ a villamos szögsebesség, $\Psi_{PM}$ pedig a permanensmágnes-fluxuskapcsolódás alapharmonikusának állandónak tekintett amplitúdója. A (7.6) első sora szerint pozitív forgásirányban a feszültségvektor a rotor $q$-tengelyére mutat, vagyis a $d$-tengelyhez képest $90^\circ$-kal előrébb jár. A második sor ezt a vektorirányt fordítja vissza szöggé, az előjelfüggvény pedig a forgásirányt kezeli.
 
-Az indukált feszültség azonban közvetlenül nem mérhető. Mérhető az $\mathbf i_{\alpha\beta}$ áram, az $\mathbf u_{\alpha\beta}$ feszültség pedig ismert vagy rekonstruálható. A motor áramegyenletében az indukált feszültség az egyetlen ismeretlen tag, ezért a **megfigyelő** a motorral párhuzamosan egy számítási modellt futtat. A modell ugyanazt a feszültséget kapja, mint a motor, a becsült (kalappal jelölt) és a mért áram $\mathbf s=\hat{\mathbf i}_{\alpha\beta}-\mathbf i_{\alpha\beta}$ eltéréséből pedig korrigálja önmagát. Ha például egy komponensnél a becsült áram $12\ \text{A}$, a mért $10\ \text{A}$, akkor $s=+2\ \text{A}$: a modell túl nagy áramot jósol, ezért a korrekciónak ezt kell csökkentenie. A módszerek abban térnek el, hogyan képezik ebből a korrekciót. Alkalmasságukat a hajtás követelményeire a 7.2. pont 7-1. táblázata minősíti.
+Az indukált feszültség terhelt üzemben közvetlenül nem különíthető el a kapocsfeszültség mérésével. Mérhető az $\mathbf i_{\alpha\beta}$ áram, az $\mathbf u_{\alpha\beta}$ feszültség pedig ismert vagy rekonstruálható. Ismert motorparaméterek és bemeneti feszültség mellett az áramegyenlet keresett ismeretlen tagja az indukált feszültség. Ennek becslésére a **megfigyelő** a motorral párhuzamosan egy számítási modellt futtat. Ideális esetben a modell ugyanazt a feszültséget kapja, mint a motor, a becsült (kalappal jelölt) és a mért áram $\mathbf s=\hat{\mathbf i}_{\alpha\beta}-\mathbf i_{\alpha\beta}$ eltéréséből pedig korrigálja önmagát. Ha például egy komponensnél a becsült áram $12\ \text{A}$, a mért $10\ \text{A}$, akkor $s=+2\ \text{A}$: a modell túl nagy áramot jósol, ezért a korrekciónak ezt kell csökkentenie. A módszerek abban térnek el, hogyan képezik ebből a korrekciót. Alkalmasságukat a hajtás követelményeire a 7.2. pont 7-1. táblázata minősíti.
 
 Az $\mathbf e_{\alpha\beta}$ tag felbontása a választott motormodelltől függ. Chen és munkatársai **kiterjesztett indukált feszültségmodellje** a szalienciához tartozó tagokat is a helyzetinformációt hordozó vektorba foglalja [[22]](https://doi.org/10.1109/TIE.2003.809391), az (5.52)–(5.54) szerint. A **Boldea-féle aktív fluxus** a fluxuskapcsolódásból egy induktív tag levonásával képez fluxusvektort [[21]](https://doi.org/10.1109/TPEL.2008.2002394). Ez az (5.55)–(5.58) szerint a lineáris alapmodellben a rotor $d$-tengelyével párhuzamos, nemlineáris térképnél az iránykapcsolatot külön kell meghatározni.
 
@@ -206,7 +206,7 @@ $$
 
 A második sor az első és a (7.7) első sorának különbsége, pontos $\hat{\mathbf L}_{\alpha\beta}=\mathbf L_{\alpha\beta}$ modellt feltételezve. Az előjelfüggvény komponensenként értendő, $K_s>0$ az erősítés. Ha a becsült áram túl nagy ($s>0$), a $v_s$ pozitív, és a modell áramváltozását csökkenti, ellenkező eltérésnél fordítva. Elég nagy $K_s$ mellett az áramhiba nullához közelít és ott gyors kapcsolgatással marad, ezt nevezzük csúszómódnak. Ekkor $\mathbf s\approx\mathbf 0$ és $\dot{\mathbf s}\approx\mathbf 0$ miatt $\mathbf v_s\approx\mathbf e_{\alpha\beta}$. A gyors kapcsolgatás aluláteresztő szűrővel (LPF) képzett átlaga, az ekvivalens korrekció tehát az ismeretlen indukált feszültséget közelíti. Ebből a (7.6) második sora ad rotorhelyzetet. A 7-2. ábra ezt a jelutat mutatja.
 
-![7-2. ábra: Az árammegfigyelő alapú helyzetbecslés szerkezete](../outputs/figures/chapter7/fig_7_smo_chain.png)
+![7-2. ábra: Az árammegfigyelő alapú helyzetbecslés szerkezete](<abrak/figures/chapter7/fig_7_smo_chain.png>)
 
 *7-2. ábra: Az SMO elvi hatásvázlata. Ugyanaz a feszültség hajtja a motort és az árammodellt. A becsült és a mért áram különbsége, az $\mathbf s=\hat{\mathbf i}-\mathbf i$ áramhiba adja a nemlineáris korrekciót, amelynek $\mathbf v_s$ feszültsége levonódik a modell bemenetéből. A korrekció szűrt értéke szolgáltat indukált feszültséget és szögkövetést.*
 
@@ -231,7 +231,7 @@ A digitális késleltetés és az indukált feszültség szűrése a teljes megf
 
 A kis sebességű szaliencia-alapú és a nagyobb sebességű indukált feszültség alapú becslő eltérő üzemi tartományban megbízható. Az indukált feszültség a (7.6) szerint a sebességgel arányos, ezért álló helyzetben eltűnik, kis sebességen pedig elvész a feszültségmodell hibájában és a zajban. A nagyfrekvenciás injektálás ezzel szemben a rotorhelyzettől függő áramválaszt hoz létre mozgás nélkül is, de járulékos feszültséget és áramhullámosságot igényel. A hibrid becslő a két információforrást sebességtartomány szerint osztja meg. Silva, Asher és Sumner fluxusmegfigyelőt és nagyfrekvenciás injektálást kombináló, zérus sebességet is magában foglaló megoldást mutattak be [[79]](https://doi.org/10.1109/TIE.2006.870867). Tervezése három kérdést vet fel: mikor kapcsoljon át a rendszer, hogyan képezze a közös szöget, és hogyan adja át az állapotot az újonnan aktivált ágnak.
 
-Mindkét ág rotorhelyzetet és sebességet szolgáltat, a mezőorientált szabályozás pedig egy közös szöget kap. A tartományválasztás $q$ állapotát a (7.12) első sora írja le. A felső $\omega_\uparrow$ küszöb felett az indukált feszültség alapú, az alsó $\omega_\downarrow$ alatt a szaliencia-alapú ág az aktív. A két küszöb közötti hiszterézissávban az állapot nem változik, így a sebességbecslés ingadozása nem okoz oda-vissza kapcsolgatást.
+Mindkét ág rotorhelyzetet és sebességet szolgáltat, a mezőorientált szabályozás pedig egy közös szöget kap. A tartományválasztás $q$ állapotát a (7.12) első sora írja le. A felső $\omega_\uparrow$ küszöb felett az indukált feszültség alapú, az alsó $\omega_\downarrow$ alatt a szaliencia-alapú ág az aktív. A két küszöb közötti hiszterézissávban az állapot megmarad, így a sávon belüli sebességingadozás mellett is stabil marad az ágválasztás.
 
 $$
 \begin{aligned}
@@ -261,11 +261,11 @@ A módszerválasztás a villamos szervokormány követelményeiből és a rendel
 4. **Jelkészlet és időkeret.** A gyors szabályozási ciklus $T_s=100\ \mu\text{s}$. A becslő bemenetei a mért fázisáramok, az egyenfeszültségű közbenső kör feszültsége és a vezérlő feszültségparancsa, ezért a módszernek külön fázisfeszültség-mérés nélkül, ezen az időkereten belül kell működnie.
 5. **Közös rotorhelyzet.** A két háromfázisú tekercsrendszer ugyanahhoz a rotorhoz tartozik, ezért a szabályozás egyetlen szöget kap.
 
-A 7-1. táblázat ezen követelmények szerint minősíti a 7.1. pont módszercsaládjait. A jelölések: **igen** a követelményt teljesíti, **részben** feltételekkel vagy többletfeladattal teljesíti, **nem** önmagában nem teljesíti. Az 5. követelmény egyetlen becslőre nem értelmezhető, ezért csak a hibrid sorban szerepel.
+A 7-1. táblázat az első négy követelmény szerint a 7.1. pontban tárgyalt becslőváltozatokat veti össze. A minősítés az adott modell és jelfeldolgozás feltételei mellett érvényes: **igen** elvileg teljesíti, **részben** feltételekkel vagy többletfeladattal teljesíti, **nem** önmagában nem teljesíti. Az injektálás lekapcsolása, külön polaritásdetektor, adaptív megfigyelőerősítés vagy más zajmodell módosíthatja a besorolást, ezért az eredmények teljes módszercsaládokra nem általánosíthatók. A számítási igény összevetése a szükséges műveleteken alapul, azonos hardveren mért futásidő-adatok nélkül. Az 5. követelmény rendszerszintű: a két becslő közös szögének képzését a 7.6. pont tárgyalja.
 
-**7-1. táblázat: A módszercsaládok alkalmassága a hajtás követelményeire.**
+**7-1. táblázat: A tárgyalt becslőváltozatok alkalmazási feltételei a hajtás követelményei szerint.**
 
-| Módszercsalád | 1. Álló helyzet, kis sebesség | 2. Gerjesztésmentes nagy sebesség | 3. Polaritás | 4. Bemenetek, számítási igény |
+| Tárgyalt változat | 1. Álló helyzet, kis sebesség | 2. Gerjesztésmentes nagy sebesség | 3. Polaritás | 4. Bemenetek, számítási igény |
 |:---|:---|:---|:---|:---|
 | Szinuszos injektálás (forgó vagy pulzáló) [[20]](https://doi.org/10.1109/28.703973) | **Igen**: anizotrópiát használ | **Nem**: állandó HF-gerjesztés | **Nem**: csak tengelyirány [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418) | **Részben**: demodulációs szűrő késlelteti a hurkot |
 | Négyszöghullámú injektálás [[71]](https://doi.org/10.1109/TIA.2011.2126552) | **Igen**: anizotrópiát használ | **Nem**: állandó HF-gerjesztés | **Nem**: csak tengelyirány [[88]](https://doi.org/10.1109/TIA.2008.921418) | **Igen**: szűrő nélküli differenciaképzés, pontos mintaidőzítéssel |
@@ -278,15 +278,11 @@ A 7-1. táblázat ezen követelmények szerint minősíti a 7.1. pont módszercs
 
 **Kis sebesség: becsült tengelyű négyszöghullámú injektálás.** Az 1. követelmény a szaliencia-alapú módszerekhez vezet, közülük a hordozó alakja és kiértékelése három szempont szerint dönthető el:
 
-- **Szűrőkésleltetés.** A szinuszos hordozó szorzásos demodulációja aluláteresztő szűrőt igényel, amely a szögkövető hurok sávszélességét korlátozza, a munkaponti ofszet kompenzálásához pedig nagy időállandójú szűrő szükséges. Négyszöghullámú gerjesztésnél a pozitív és negatív feszültségszakaszhoz tartozó áramminták különbsége közvetlenül adja a helyzetfüggő áramnövekményt, szűrő nélkül. Yoon és munkatársai ezzel nagy sávszélességű, szűrőkésleltetés nélküli hibajelképzést valósítottak meg [[71]](https://doi.org/10.1109/TIA.2011.2126552). A fejlesztés korábbi, $800\ \text{Hz}$-es pulzáló, $\alpha$-tengelyű szinuszos változatának értékelése is a szűrés dinamikai korlátját mutatta: a demodulációs és az ofszetkompenzáló szűrők miatt lassú volt a dinamikus válasz és nagy a szöghiba, a hordozó alacsony frekvenciája miatt pedig a módszer a névleges sebesség mintegy 5%-áig (kb. $100\ \text{min}^{-1}$) működött, a jelfeldolgozás pedig összetett volt (7.3. pont). Négyszöghullámú gerjesztésnél a feszültségimpulzusok a $10\ \text{kHz}$-es szabályozási ciklushoz kötötten váltanak (a hordozó $2{,}5\ \text{kHz}$, 7.4.1. pont), ami jóval a villamos alapharmonikus fölött van, ezért a nagyfrekvenciás egyszerűsített gépmodell érvényes, és a hordozó frekvenciája nem a szűrők sávszélességén múlik.
-- **A gerjesztés iránya.** A becsült $d$-tengely mentén injektálva a $\hat q$-irányú áramválasz a szöghibával arányos, ezért egyetlen skaláris hibajelből PLL-lel zérusra szabályozható [[73]](https://doi.org/10.1109/TIA.2004.840978). A $d$-irányú gerjesztés nyomatékhullámosságot csak a reluktanciatagon keresztül kelt: az (5.57) alapján $\Delta T\approx\tfrac32 p(L_d-L_q)\,i_q\,\Delta i_d$, szemben a $q$-irányú injektálással, amely a mágnesfluxus-tagon is hullámosságot okozna.
+- **Szűrőkésleltetés.** A szinuszos hordozó szorzásos demodulációja aluláteresztő szűrőt igényel, amely a szögkövető hurok sávszélességét korlátozza, a munkaponti ofszet kompenzálásához pedig nagy időállandójú szűrő szükséges. Négyszöghullámú gerjesztésnél a pozitív és negatív feszültségszakaszhoz tartozó áramminták különbsége közvetlenül adja a helyzetfüggő áramnövekményt, szűrő nélkül. Yoon és munkatársai ezzel nagy sávszélességű, szűrőkésleltetés nélküli hibajelképzést valósítottak meg [[71]](https://doi.org/10.1109/TIA.2011.2126552). A korábbi, $800\ \text{Hz}$-es pulzáló, $\alpha$-tengelyű szinuszos változat értékelése is a szűrés dinamikai korlátját mutatta: a demodulációs és az ofszetkompenzáló szűrők miatt lassú volt a dinamikus válasz és nagy a szöghiba. Az alacsony hordozófrekvencia mellett a módszer a névleges sebesség mintegy 5%-áig (kb. $100\ \text{min}^{-1}$) működött, összetett jelfeldolgozással (7.3. pont). Négyszöghullámú gerjesztésnél a feszültségimpulzusok a $10\ \text{kHz}$-es szabályozási ciklushoz kötötten váltanak (a hordozó $2{,}5\ \text{kHz}$, 7.4.1. pont). A vizsgált kis sebességű tartományban ez jóval a villamos alapharmonikus fölött van, ami elősegíti a nagyfrekvenciás modell alkalmazását, de az 5.1.6. szakasz további feltételeit is ellenőrizni kell.
+- **A gerjesztés iránya.** A becsült $d$-tengely mentén injektálva a $\hat q$-irányú áramválasz kis szöghibánál, a diagonális modellben a szöghibával közel arányos, ezért skaláris hibajelként használható a PLL-ben [[73]](https://doi.org/10.1109/TIA.2004.840978). A lineáris modellben, pontos tengelyorientáció mellett a $d$-irányú gerjesztés nyomatékhullámosságot csak a reluktanciatagon keresztül kelt: a (5.66) alapján $\Delta T\approx\tfrac32 p(L_d-L_q)\,i_q\,\Delta i_d$, szemben a $q$-irányú injektálással, amely a mágnesfluxus-tagon is hullámosságot okozna.
 - **Polaritás.** A szaliencia-alapú hibajel csak tengelyirányt ad, a mágneses polaritás kiválasztására ezért külön, telítődési aszimmetriát használó teszt szükséges [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418), amelyet a 7.4.6. pont ismertet.
 
-A négyszöghullámú injektálás feltétele a gerjesztés és az áramminta egyértelmű összerendelése. A négyszöghullám önmagában nem biztosít helyes hibajel-előjelet vagy munkapontfüggetlen hurokerősítést. Három további gyakorlati korlátot a módszer kidolgozásakor külön kezelni kellett:
-
-- **Terhelésfüggő szöghiba.** A HFI az egyszerűsített, a keresztirányú telítődést elhanyagoló modellre épül, ezért a mágneses tengelyt követi, nem a fizikait. Terhelés alatt a kettő eltér, ezért terhelésfüggő, táblázatból vett szögkorrekció szükséges.
-- **Gyenge hasznos jel.** A HFI-áramválasz kicsi, és a nagyobb alapharmonikus áram elfedi. Az alapharmonikus robusztus eltávolítása nélkül a becslés terheléssel instabillá válik, erős szűréssel viszont lassú lesz, ezért a szűrés helyett a mintavételes különbségképzés előnyös.
-- **Hallható zaj.** A hordozó hallható zajt kelt, amely az injektálási frekvencia hallhatósági tartomány ($20\ \text{kHz}$) fölé tolásával vagy a kapcsolási frekvencia szétszórásával mérsékelhető.
+A négyszöghullámú injektálás feltétele a gerjesztés és az áramminta egyértelmű összerendelése. Önmagában nem biztosít helyes hibajel-előjelet vagy munkapontfüggetlen hurokerősítést. A terhelésfüggő tengelyeltérést, az alapharmonikus áram elnyomását és a hallható zajt a 7.3. pont összehasonlítása, illetve a 7.4. és 7.7. pont elemzése részletezi.
 
 **Nagyobb sebesség: Super-Twisting jellegű megfigyelő.** A 2. követelmény miatt itt gerjesztés nélküli, indukált feszültségre épülő becslő szükséges. Szaliens IPMSM-ben a konstans induktivitású modell az indukált feszültségbe terheléstől függő hibát visz, ezért a szalienciához tartozó tagokat is tartalmazó kiterjesztett indukált feszültségmodell indokolt [[22]](https://doi.org/10.1109/TIE.2003.809391). A megfigyelő típusát a következő szempontok döntik el:
 
@@ -296,34 +292,34 @@ A négyszöghullámú injektálás feltétele a gerjesztés és az áramminta eg
 
 Ezek együtt a Super-Twisting szerkezetű SMO-t indokolják: alacsony számítási igény, a hiba előjelén alapuló robusztus korrekció és kisebb szűrési igény. Ez nem általános robusztussági állítás: lineáris vagy Kálmán-szűrős változattal az összehasonlítás csak azonos motor, feszültségmodell, mintavétel és hangolási feltételek mellett lenne számszerűen megalapozható. Az ideális algoritmus véges idejű konvergenciája [[77]](https://doi.org/10.1109/TAC.2012.2186179) simított kapcsolófüggvény és szűrt feszültség mellett nem vihető át közvetlenül, a megvalósítás ezért csak közelíti az ideális alakot.
 
-**A nem választott módszerek.** A kiterjesztett Kálmán-szűrő számítási terhelése és nehéz újrahangolása, az MRAS paraméterfüggése és a Luenberger-megfigyelő állandó erősítésének kompromisszuma az előző szempontok szerint a $100\ \mu\text{s}$-os ciklusban és a motorparaméterek munkaponti változása mellett hátrányt jelent. Ez műszaki mérlegelés, nem azt állítja, hogy e módszerek pontossága általában elmarad: az EKF például optimálisan kezeli a zajt, ára a számítási igény. A fejlesztés irodalomáttekintése is ezt a képet mutatta: a nagy sebességű közlemények között az SMO szerepelt a leggyakrabban, az MRAS más algoritmusokkal együtt, az EKF pedig ritkán.
+A választás nem általános pontossági rangsor. Az EKF például a modell- és mérésbizonytalanságot is figyelembe veszi a korrekció súlyozásakor, de eredményessége a linearizálástól és a zajmodellektől is függ.
 
-**Hibrid felépítés.** Az 1. és 2. követelmény ellentmond egymásnak egyetlen információforrás esetén, ezért a két ágat a (7.12) szerinti tartományválasztás és szögkeverés kapcsolja össze. A váltás küszöbe a sebességbecslés ingadozása miatt hiszterézises: az alsó sebesség alatt csak a HFI, a felső fölött csak az SMO határozza meg a szöget és a sebességet, a közbenső sávban a két becslés súlyozottan keveredik. A belépő ágat a kilépő ág érvényes állapotaival kell inicializálni, különben az átvételkor szögugrás és sebességingadozás keletkezik. A küszöb helyét az indukált feszültség amplitúdója és a feszültségmodell hibája határozza meg: a (7.1) szerint a $350$ és $450\ \text{min}^{-1}$ küszöb között az amplitúdó $1{,}83$ és $2{,}36\ \text{V}$, vagyis a hiszterézissáv $0{,}52\ \text{V}$ amplitúdókülönbséget fed le. A részleteket a 7.6. pont tárgyalja. A 7-3. ábra a kiinduló megvalósítás teljes jelútját mutatja. A következő pontok ennek a kiinduló megoldásnak a működését vezetik le, nem a 8. fejezet teljes fluxustérképre épülő módszerét.
+**Hibrid felépítés.** Az 1. és 2. követelményt a (7.12) tartományválasztása és szögkeverése kapcsolja össze, a kiinduló megvalósítás hiszterézisét, időalapú áttűnését és állapotátadását a 7.6. pont részletezi. A küszöbök megválasztásának fontos szempontja az indukált feszültség amplitúdója és a feszültségmodell hibája: a (7.1) szerint a $350$ és $450\ \text{min}^{-1}$ küszöb között az amplitúdó $1{,}83$ és $2{,}36\ \text{V}$, vagyis a hiszterézissáv $0{,}52\ \text{V}$ amplitúdókülönbséget fed le. A 7-3. ábra e kiinduló megoldás jelútját mutatja, nem a 8. fejezet teljes fluxustérképre épülő módszerét.
 
-![7-3. ábra: A kiinduló hibrid helyzetbecslő jelútja](../outputs/figures/chapter7/fig_7_1_old_sensorless_structure.png)
+![7-3. ábra: A kiinduló hibrid helyzetbecslő jelútja](<abrak/figures/chapter7/fig_7_1_old_sensorless_structure.png>)
 
-*7-3. ábra: A kiinduló HFI–SMO becslő elvi jelútja. A HFI-ág a demodulált áramnövekményből, az SMO-ág az árammodell korrekciós feszültségéből képez szöginformációt. A külön szögkorrekciók után a hiszterézises, időalapú áttűnés adja a következő szabályozási ciklus rotorhelyzetét. A blokkvázlat a kiinduló algoritmus felépítését, nem mérési eredményt ábrázol.*
+*7-3. ábra: A kiinduló HFI–SMO becslő elvi jelútja. A HFI-ág a demodulált áramnövekményből, az SMO-ág az árammodell korrekciós feszültségéből képez szöginformációt. A külön szögkorrekciók után a hiszterézises, időalapú áttűnés adja a következő szabályozási ciklus rotorhelyzetét. A blokkvázlat a kiinduló algoritmus felépítésének elvi szemléltetése.*
 
 
-## 7.3. A kiinduló megvalósítás fejlődése
+## 7.3. A kiinduló megvalósítás módszertani előzményei
 
-A kiinduló becslő nem egyetlen lépésben született: a megoldás egymást követő változatokon keresztül alakult ki, és minden változat az előző mért vagy tapasztalt korlátját oldotta fel. Ez a pont ezt a láncolatot mutatja be, mert a 7.4–7.6. pont már a végső szerkezetet vezeti le, az egyes elemek okát viszont a fejlődés magyarázza. A leírt korlátok a fejlesztés során készült belső összefoglalókon és mérési diákon alapulnak. Ezek fejlesztési tapasztalatok, nem a jelen fejezetben közölt, egységes feltételek között felvett teljesítményadatok.
+A hordozó, a jelfeldolgozás, a megfigyelő és az átváltás megválasztását az alábbi változatok működési tulajdonságai indokolják. Az összehasonlítás alapját eltérő vizsgálati feltételek mellett készült belső mérési összefoglalók adják, ezért következtetései a módszerválasztás minőségi értékelésére korlátozódnak. Számszerű teljesítményrangsor csak azonos feltételek mellett állítható fel. A kiválasztott szerkezet részletes levezetését a 7.4–7.6. pont tartalmazza.
 
-**1. A pulzáló szinuszos HFI.** Az első kis sebességű változat az állórészi $\alpha$-tengely mentén pulzáló, körülbelül $800\ \text{Hz}$ frekvenciájú szinuszos feszültséget injektált. A válasz amplitúdómodulált áram, amelyben az egyenösszetevő, a hordozó amplitúdója és a helyzetinformáció is megjelenik. Ez utóbbi a villamos szög kétszeresén hordozódik, ezért 180°-os periodicitású. A helyzetjelet szorzásos demodulációval, aluláteresztő szűréssel és PLL-lel kellett kinyerni, a hibákat pedig három kompenzáció kezelte: az $\alpha$-tengelyen megjelenő egyenösszetevő ofszetkorrekciója, a terheléstől függő kereszttelítődési szög offline mérésen alapuló korrekciója és a polaritás-kétértelműség feloldása. A módszer nulla terhelésen és $\pm 6\ \text{N}\,\text{m}$ között, kb. $\pm 100\ \text{min}^{-1}$ sebességen, valamint lépcsős terhelésugrásnál (1 és 3 N m) is használható eredményt adott. Három korlátja azonban nyilvánvalóvá vált: a szűrők miatt lassú volt a dinamikus válasz és nagy a szöghiba, az $800\ \text{Hz}$-es hordozó a névleges sebesség mintegy 5%-án túl már nem volt elég magas, a PLL dinamikája pedig a terheléstől függött, ezért adaptív PI-erősítések kellettek. A szükséges jelfeldolgozás összetettsége is akadályozta a továbbfejlesztést.
+**1. A pulzáló szinuszos HFI.** A kis sebességű helyzetbecsléshez vizsgált változat az állórészi $\alpha$-tengely mentén pulzáló, körülbelül $800\ \text{Hz}$ frekvenciájú szinuszos feszültséget injektál. A válasz amplitúdómodulált áram, amelyben az egyenösszetevő, a hordozó amplitúdója és a helyzetinformáció is megjelenik. Ez utóbbi a villamos szög kétszeresén hordozódik, ezért 180°-os periodicitású. A helyzetjel kinyerése szorzásos demodulációval, aluláteresztő szűréssel és PLL-lel történik. A hibákat az $\alpha$-tengelyen megjelenő egyenösszetevő ofszetkorrekciója, a terhelésfüggő kereszttelítődési szög offline mérésen alapuló korrekciója és a polaritás-kétértelműség feloldása kezeli. A mérési összefoglalók nulla terhelésen és $\pm 6\ \text{N}\,\text{m}$ között, közel $\pm 100\ \text{min}^{-1}$ sebességen, valamint $1$ és $3\ \text{N}\,\text{m}$ nagyságú lépcsős terhelésváltozásnál működő helyzetbecslésről számolnak be. Alkalmazását a szűrők miatti lassú dinamikus válasz és nagy szöghiba, valamint a hordozófrekvencia korlátozza: az $800\ \text{Hz}$-es gerjesztés a névleges sebesség mintegy 5%-án túl nem biztosít megfelelő frekvenciaszétválasztást. A PLL terhelésfüggő dinamikája adaptív PI-erősítéseket igényel. E feltételek és az összetett jelfeldolgozás együtt korlátozzák a módszer alkalmazhatóságát.
 
-**2. Négyszöghullámú injektálás a becsült tengelyben.** A szűrőkésleltetés és a sebességkorlát feloldásához a hordozót a $10\ \text{kHz}$-es szabályozási ciklushoz kötött ütemben (a $100\ \mu\text{s}$-os ciklusok négyes sorozatával, $2{,}5\ \text{kHz}$-es hordozóval) váltó feszültségimpulzusokra cserélték, amelyeket a becsült $d$-tengely mentén adnak ki. Az áramot a pozitív és a negatív szakaszban mintavételezik, a különbségük közvetlenül a szöghibával arányos jel, amelyet a PLL zérusra szabályoz. Így megszűnt a demodulációs szűrő és az ofszetkompenzálás, a hordozó frekvenciája pedig már nem korlátozta a sebességtartományt. Az új változat viszont csak nulla nyomatékon működött megbízhatóan: a hibajel a mágneses tengelyt követi, és terhelés alatt a kereszttelítődés miatt ez eltér a fizikaitól. Emellett a rotorszög differenciálásával és mozgóátlag-szűréssel képzett sebesség is hibás volt: a szögzaj a deriválás miatt felerősödik, a szűrés pedig késleltetést visz a szabályozásba. A kiinduló becslőben a HFI-ág sebessége a PLL integrátorából és arányos tagjából adódik (7.4.5. pont), a FOC sebességjele viszont a kevert szög szűrt időbeli különbségéből készül (7.6. pont), ezért a szűrés késleltetése ott is megmarad.
+**2. Négyszöghullámú injektálás a becsült tengelyben.** A $10\ \text{kHz}$-es szabályozás négy $100\ \mu\text{s}$-os ciklusából álló sorozat $2{,}5\ \text{kHz}$-es hordozót ad a becsült $d$-tengelyen. Az ellentétes impulzusok árammintáinak különbségéből közvetlen PLL-hibajel készül (7.4.2–7.4.3), külön demodulációs szűrő és ofszetkompenzálás nélkül. A vizsgált kis sebességű tartományban a hordozófrekvencia nem jelentett elsődleges korlátot, ez azonban nem terjeszthető ki tetszőleges sebességre. A vizsgált változat csak nulla nyomatékon működött megbízhatóan, terhelés alatt ugyanis a követett mágneses tengely a kereszttelítődés miatt eltér a geometriai tengelytől. A rotorszög differenciálásával és mozgóátlag-szűréssel képzett sebességet a felerősített szögzaj és a szűrőkésés is korlátozta. A kiinduló becslő HFI-sebessége a PLL-ből adódik (7.4.5), míg a FOC sebességjele a kevert szög szűrt különbségéből készül (7.6), így a két sebességjel késleltetése eltér.
 
-**3. Nagy sebességű megfigyelő.** Mivel a HFI csak kis sebességig használható és járulékos gerjesztést igényel, a nagyobb sebességekhez indukált feszültségre épülő megfigyelőt fejlesztettek. Az első, előjelfüggvényes csúszómód-korrekció rezgést (chattering) okozott. Ennek csökkentésére két irány adódott: a folytonos, szigmoid kapcsolófüggvény, és a Super-Twisting korrekció, amelynek belső integrálása simábbá teszi a viselkedést és kisebb szűrési igényű. A Super-Twisting megfigyelő hangolása azonban bonyolultabb, és állandó erősítésnél nagy sebességen instabilitás léphet fel, ezért erősítésütemezésre volt szükség. Nagy nyomatéknál a mágneses telítődés megváltoztatja a differenciális induktivitásokat, a névleges paraméterek pontatlanná válnak, ezért az induktivitásokat a munkaponttól függő kétdimenziós táblából frissítik. A kereszttelítődés itt is a számított fluxus és a valódi rotortengely eltéréséhez, tehát terhelésfüggő szöghibához vezet, amelyet a fluxustáblából számított szögkorrekció csökkent.
+**3. Nagy sebességű megfigyelő.** Az előjelfüggvényes csúszómód-korrekció rezgést (chattering) okozott. A rezgés mérséklésére vizsgált változatok folytonos szigmoid kapcsolófüggvényt, illetve belső integrálást használó Super-Twisting korrekciót alkalmaztak. A 7.2. pont alapján kiválasztott megfigyelőben az erősítésütemezés az állandó erősítés nagy sebességű instabilitását mérsékli, a munkapontfüggő induktivitástábla a telítődést, a fluxustáblából számított szögkorrekció pedig a tengelyeltérést kezeli. E műveleteket a 7.5. pont vezeti le.
 
-**4. HFI és SMO összekapcsolása.** Mivel a két becslő tartománya csak együtt fedi le a teljes sebességtartományt, szükség volt a kettőt összekapcsoló átváltásra. A váltás három követelményt támasztott: a küszöbnél a becslések ide-oda kapcsolgatását aszimmetrikus hiszterézissel kellett megakadályozni, a belépő ágat a kilépő ág szögével, sebességével és integrátoraival kellett inicializálni, hogy ne lépjen fel szögugrás, a küszöb környezetében pedig a hirtelen átkapcsolás helyett fokozatos, súlyozott szögkeverés kellett. A váltást kis ($50\ \text{min}^{-1}/\text{s}$) és nagy ($500\ \text{min}^{-1}/\text{s}$) gyorsulásnál is vizsgálták, ami megmutatta, hogy a HFI ki- és bekapcsolásához lágyabb átmenet kell, mint az SMO-hoz.
+**4. HFI és SMO összekapcsolása.** A 7.6. pontban részletezett váltás aszimmetrikus hiszterézist, szög-, sebesség- és integrátorállapot-átadást, valamint fokozatos szögkeverést alkalmaz. A kis ($50\ \text{min}^{-1}/\text{s}$) és nagy ($500\ \text{min}^{-1}/\text{s}$) gyorsulással végzett vizsgálatokban a HFI ki- és bekapcsolása az SMO-ág váltásánál fokozatosabb átmenetet igényelt.
 
-**5. A HFI gyakorlati hibáinak kezelése.** A nagyobb terhelésű és hosszabb üzem további, a négyszöghullámú injektálásra jellemző korlátokat tárt fel. Terhelés alatt a kis HFI-áramválaszt elfedi a nagy alapharmonikus áram, ami instabilitást okoz, ezért a demodulációt olyan módszerre kellett cserélni, amely az alapharmonikus áramot eltávolítja a nagyfrekvenciás összetevőből. A hordozó hallható zajt kelt, amelyet az injektálási frekvencia hallhatósági határ ($20\ \text{kHz}$) fölé tolása vagy a kapcsolási frekvencia szórása mérsékel. A mágneses polaritás kétértelműségét a becsült $d$-tengelyen kiadott pozitív és negatív feszültségimpulzus csúcsáramának összehasonlítása oldja fel, szükség esetén 180°-os szögkorrekcióval. A differenciális induktivitás mérése lassú forgás mellett a rotorhelyzettel periodikus (2. és 6.) harmonikusokat mutatott, ezért a helyzetfüggő induktivitásváltozás nem tekinthető ideális szinuszosnak.
+**5. A HFI gyakorlati hibáinak kezelése.** Nagyobb terhelésnél a kis HFI-választ elfedő alapharmonikus áram instabilitást okozott. A 7.4.2. pont demodulációja ezért az alapharmonikus összetevő elnyomására épül. A hallható zaj mérséklésének lehetséges módja a hordozó $20\ \text{kHz}$ fölé emelése vagy a kapcsolási frekvencia szórása. A kiinduló $2{,}5\ \text{kHz}$-es sorozat zajmentességét a vizsgálatok nem igazolják. A pozitív és negatív $d$-irányú impulzus csúcsáramát összevető polaritásteszt szükség esetén $180^\circ$-os korrekciót ad (7.4.6). Lassú forgás mellett a differenciális induktivitásban mért 2. és 6. rendű komponensek arra utalnak, hogy a helyzetfüggés nem ideális szinusz.
 
-A fejlődés tehát nem eszközcserék sorozata, hanem a korlátok feloldásának lánca: a szűrőkésleltetés a négyszöghullámú injektálást, a HFI sebességkorlátja a megfigyelőt, a két ág egymást kiegészítő tartománya az átváltást, a terhelésfüggő hibák pedig a táblázatos korrekciókat indokolták. A fejezetben tárgyalt állapot ennek a láncnak a modulokra bontott végeredménye. A kiinduló megvalósításban megmaradt alternatív megfigyelők, gerjesztési sorozatok és hangolási bemenetek puszta jelenléte nem bizonyítja, hogy azok működés közben is használatban voltak, ezért a levezetés csak a dokumentált működésű ágakat követi.
+A további levezetés a dokumentált kiinduló ágakra és gerjesztési sorozatra korlátozódik. Az alternatív változatok üzemi teljesítményének igazolása külön vizsgálatot igényel.
 
 ## 7.4. A kis sebességű ág: négyszöghullámú injektálás
 
-A kis sebességű ág a 7.2. pont 1. követelményének megfelelően nem az indukált feszültségből, hanem a rotor mágneses szalienciájából nyeri a szögjelet: nagyfrekvenciás feszültséget ad ki, és az áramválasz irányfüggő amplitúdójából következtet a rotor helyzetére [[71]](https://doi.org/10.1109/TIA.2011.2126552), [[73]](https://doi.org/10.1109/TIA.2004.840978). A jelút hat lépésből áll, amelyek a következő alpontokat adják:
+A kis sebességű ág a 7.2. pont 1. követelményének megfelelően a rotor mágneses szalienciájából nyeri a szögjelet: nagyfrekvenciás feszültséget ad ki, és az áramválasz irányfüggő amplitúdójából következtet a rotor helyzetére [[71]](https://doi.org/10.1109/TIA.2011.2126552), [[73]](https://doi.org/10.1109/TIA.2004.840978). A jelút hat lépésből áll, amelyek a következő alpontokat adják:
 
 1. a HFI-feszültség kiadása és az áramminták időzítése (7.4.1. pont),
 2. a háromminta-demoduláció, amely az alapharmonikus áramot kioltja (7.4.2. pont),
@@ -349,11 +345,11 @@ $$
 \tag{7.13}
 $$
 
-A gerjesztés négy, egyenként $100\ \mu\text{s}$-os ütemből álló sorozat: két ütemig pozitív, két ütemig negatív feszültség (7.13). Ennek periódusideje $400\ \mu\text{s}$, vagyis a hordozó $2{,}5\ \text{kHz}$ frekvenciájú négyszögjel. Mivel a pozitív és negatív szakasz egyforma hosszú, az átlaga nulla, tehát nem ad hozzá egyenfeszültséget a motorhoz.
+A gerjesztés négy, egyenként $100\ \mu\text{s}$-os ütemből álló sorozat: két ütemig pozitív, két ütemig negatív feszültség (7.13). Ennek periódusideje $400\ \mu\text{s}$, vagyis a hordozó $2{,}5\ \text{kHz}$ frekvenciájú négyszögjel. A pozitív és negatív szakasz egyforma hossza zérus középértékű, egyenfeszültség-összetevőtől mentes gerjesztést ad.
 
 Az injektált feszültség amplitúdója $V_{\mathrm{inj}}$, a vizsgált szimulációban $2\ \text{V}$. Ezt a feszültséget az inverter ugyanabból a közbenső köri feszültségből adja, amelyből az áramszabályozó is dolgozik, ezért a kettő együtt nem léphet túl a rendelkezésre álló kereten. Az algoritmus ezt úgy biztosítja, hogy az injektálás alatt az áramszabályozó feszültségkeretét $1{,}5V_{\mathrm{inj}}$-vel csökkenti. Teljes amplitúdónál ez $3\ \text{V}$, ami a szimulációban használt $28\ \text{V}$-os közbenső köri feszültséghez képest körülbelül $11\%$. A keretcsökkentés csak a szabályozó számolásában szerepel, a tényleges közbenső köri feszültség nem változik. Ez a gerjesztés ára a 7.2. pont 2. követelménye szerint: a szabályozónak kevesebb feszültség marad a nyomatékképző áram létrehozására.
 
-A (7.13) szerinti feszültséget a szabályozó a FOC $dq$ koordinátáiban adja ki, a PWM-hez viszont az állórészi $\alpha\beta$ rendszerre kell visszaforgatni. Ezt az inverz Park-transzformáció végzi a $\theta_{\mathrm{Inv}}$ szöggel. Ez nem pontosan a $\theta_{\mathrm{FOC}}$, mert a kiadott feszültség a következő ciklusban hat, amikor a rotor már tovább fordult: a $\theta_{\mathrm{Inv}}$ ezért a $\theta_{\mathrm{FOC}}$-nál a sebességből számolt, egyciklusnyi elfordulással nagyobb. Az injektált feszültség tényleges iránya az állórészi rendszerben így $\hat\theta_H+\theta_{\mathrm{Inv}}-\theta_{\mathrm{FOC}}$, vagyis a kívánt $\hat\theta_H$ iránytól az egyciklusnyi elfordulás szögével tér el.
+A (7.13) szerinti feszültséget a szabályozó a FOC $dq$ koordinátáiban adja ki, a PWM-hez viszont az állórészi $\alpha\beta$ rendszerre kell visszaforgatni. Ezt az inverz Park-transzformáció végzi a $\theta_{\mathrm{Inv}}$ szöggel. Ez eltér a $\theta_{\mathrm{FOC}}$ értékétől, mert a kiadott feszültség a következő ciklusban hat, amikor a rotor már tovább fordult: a $\theta_{\mathrm{Inv}}$ ezért a $\theta_{\mathrm{FOC}}$-nál a sebességből számolt, egyciklusnyi elfordulással nagyobb. Az injektált feszültség tényleges iránya az állórészi rendszerben így $\hat\theta_H+\theta_{\mathrm{Inv}}-\theta_{\mathrm{FOC}}$, vagyis a kívánt $\hat\theta_H$ iránytól az egyciklusnyi elfordulás szögével tér el.
 
 Ez az eltérés kicsi, ezért az alábbi levezetés a gerjesztés irányát $\hat\theta_H$-nak tekinti, és a tengelyeket egy gerjesztési perióduson belül rögzítettnek veszi. A tengelyek közbeni elmozdulása és az előretartás a tényleges időzítési modell része, amelyet a levezetés elhagy.
 
@@ -369,7 +365,7 @@ $$
 
 A képlet szemléletes jelentése: $\Delta\mathbf i_{\alpha\beta}=(\mathbf i_1-\mathbf i_0)-\tfrac12(\mathbf i_3-\mathbf i_1)$, vagyis az első ütem áramváltozásából kivonják a következő két ütem együttes áramváltozásának felét. Ideális időzítésnél az első ütemben pozitív, a következő kettőben egy pozitív és egy negatív feszültségszakasz hat. A második tagban a két ellentétes szakasz nagyfrekvenciás válasza kioltja egymást, így az csak az alapharmonikus áram két ütemnyi változását hordozza. Ennek fele megegyezik az első ütem alapharmonikus változásával, ezért a kivonás után a gerjesztés áramválasza marad meg, az alapharmonikus áram lassú változása pedig kiesik. A demoduláció így aluláteresztő szűrő nélkül képez hibajelet [[71]](https://doi.org/10.1109/TIA.2011.2126552).
 
-A súlyok az aszimmetrikus mintapozíciókhoz tartoznak. Ha az alapharmonikus áram a rövid időablakban $\mathbf i_f(t)=\mathbf a+\mathbf b t$, a $0$, $T_s$ és $3T_s$ időpontok behelyettesítése után a konstans tag együtthatója $3/2-1-1/2=0$, a lineáris tagé pedig $(3/2)T_s-(1/2)3T_s=0$. A demoduláció tehát a konstans és a lineárisan változó fundamentális összetevőt kioltja. Nem távolít el tetszőleges tranzienst. Ha a helyi áramtrajektóriában $(1/2)\mathbf c t^2$ tag is van, ennek maradéka $-(3/2)\mathbf c T_s^2$.
+A súlyok az aszimmetrikus mintapozíciókhoz tartoznak. Ha az alapharmonikus áram a rövid időablakban $\mathbf i_f(t)=\mathbf a+\mathbf b t$, a $0$, $T_s$ és $3T_s$ időpontok behelyettesítése után a konstans tag együtthatója $3/2-1-1/2=0$, a lineáris tagé pedig $(3/2)T_s-(1/2)3T_s=0$. A demoduláció tehát a konstans és a lineárisan változó fundamentális összetevőt kioltja. Általános tranziensből maradék összetevő maradhat. Ha a helyi áramtrajektóriában $(1/2)\mathbf c t^2$ tag is van, ennek maradéka $-(3/2)\mathbf c T_s^2$.
 
 A 7-4. ábra az alkalmazott feszültségparancsot és a mintapozíciókat mutatja. Az áramválasz **előjeléhez a ténylegesen alkalmazott feszültség időzítése is szükséges**. Jelölje $\bar s_0$, $\bar s_1$ és $\bar s_2$ az első három mintaközben kialakuló, amplitúdóra normált átlagos HF-feszültséget. Az (5.84) kisjelű összefüggésből:
 
@@ -383,13 +379,13 @@ $$
 \tag{7.15}
 $$
 
-Itt $\mathbf L_{\alpha\beta}$ a rögzített munkapont differenciális tenzora. A $\kappa_H$ együttható a demoduláció és a feszültség-időzítés együttes eredménye. Ideális, késleltetés nélküli alkalmazásnál az első három szakasz $(+1,+1,-1)$, ekkor $\kappa_H=+1$. Egy teljes ütemmel késleltetett, már periodikus alkalmazásnál a szakaszok $(-1,+1,+1)$, így $\kappa_H=-2$. A normálás a nagyságbeli eltérést eltávolítja, az előjelkülönbséget azonban nem.
+Itt $\mathbf L_{\alpha\beta}$ a rögzített munkapont differenciális tenzora. A $\kappa_H$ együttható a demoduláció és a feszültség-időzítés együttes eredménye. Ideális, késleltetés nélküli alkalmazásnál az első három szakasz $(+1,+1,-1)$, ekkor $\kappa_H=+1$. Egy teljes ütemmel késleltetett, már periodikus alkalmazásnál a szakaszok $(-1,+1,+1)$, így $\kappa_H=-2$. A normálás a nagyságbeli eltérést eltávolítja, az előjelkülönbség viszont megmarad.
 
-A kiinduló megvalósításból ellenőrizhető a szabályozó hívása, a mintatárolás és a PWM-parancs kimeneti tartása. Ezekből önmagukban nem következik minden üzemi helyzetre egy rögzített, egész ütemes fizikai késleltetés, ezért a (7.15) nem rendel ilyet a rendszerhez. Az előjel helyességét a PWM-frissítés, a tényleges feszültség és az áramminta összehangolt vizsgálatával kell igazolni a 9. fejezetben.
+A vezérlési és mintavételi sorrend, valamint a PWM-parancs tartása önmagában nem határoz meg minden üzemi helyzetre rögzített, egész ütemes fizikai késleltetést, ezért a (7.15) nem rendel ilyet a rendszerhez. Az előjel helyességét a PWM-frissítés, a tényleges feszültség és az áramminta összehangolt vizsgálatával kell igazolni a 9. fejezetben.
 
-![7-4. ábra: Négyszöghullámú injektálási parancs és demodulációs mintapozíciók](../outputs/figures/chapter7/fig_7_2_hfi_timing.png)
+![7-4. ábra: Négyszöghullámú injektálási parancs és demodulációs mintapozíciók](<abrak/figures/chapter7/fig_7_2_hfi_timing.png>)
 
-*7-4. ábra: Az aktív négyszöghullámú feszültségparancs $s_k$ és a háromminta-demoduláció szemléltetése egy példaáramon. Egy ütem egy 100 µs-os szabályozási ciklus, a minták súlya zárójelben szerepel. Az áramgörbe szemléltető, nem mért.*
+*7-4. ábra: Az aktív négyszöghullámú feszültségparancs $s_k$ és a háromminta-demoduláció szemléltetése egy példaáramon. Egy ütem egy 100 µs-os szabályozási ciklus, a minták súlya zárójelben szerepel. Az áramgörbe feltételezett, szemléltető jelalak.*
 
 ### 7.4.3. A skaláris szaliencia-modell hibajele
 
@@ -474,7 +470,7 @@ A kiinduló megvalósítás ezt az összefüggést munkapontfüggő induktivitá
 
 A tábla a korábbi, $1850\ \text{Hz}$-es injektálásos induktivitásmérésből származik, amely a $d$- és $q$-tengelyi áramtér pontjaiban határozta meg az induktivitásokat. Ez nem azonos a 6. fejezetben közölt, később feldolgozott azonosítással, ezért a további korlátvizsgálat az utóbbi adatokat a diagonális modell feltevéseinek ellenőrzésére használja, nem a kiinduló korrekciós tábla hitelesítésére.
 
-A táblaalapú kiegészítés lényeges különbség a korrekció nélküli skaláris HFI-hez képest. A visszacsatolt hibajel azonban továbbra is a (7.17) egyszerű normált keresztirányú válasza, a teljes tenzor pedig nem jelenik meg a mért válasz előrejelzésében vagy a helyzetjelöltek közvetlen összevetésében. A tábla tehát a becsült szög kimenetét korrigálja, nem magát a detektor modelljét teszi teljessé.
+A táblaalapú kiegészítés lényeges különbség a korrekció nélküli skaláris HFI-hez képest. A visszacsatolt hibajel továbbra is a (7.17) egyszerű normált keresztirányú válasza, a mért válasz előrejelzése és a helyzetjelöltek összevetése a teljes tenzor nélkül történik. A tábla a becsült szög kimenetét korrigálja, miközben a detektor redukált modellje változatlan marad.
 
 ### 7.4.5. A HFI fáziszárt hurka
 
@@ -494,7 +490,7 @@ $$
 
 Az első egyenlet a hibajel idő szerinti integrálját gyűjti, a második ehhez adja a hibajel pillanatnyi, $K_{P,H}$-szorosát. A névleges erősítések $K_{P,H}=350$ és $K_{I,H}=2\cdot10^5$, az integrátor pedig $\pm300\ \text{rad/s}$-ra korlátozott.
 
-**Sebesség és szög.** A $\omega_{H,k}^{*}$ javasolt sebesség nem kerül közvetlenül felhasználásra. A $\hat\omega_{H,k}$ az előző értékből indulva ennek felé lép, de ciklusonként csak korlátozott mértékben:
+**Sebesség és szög.** A $\omega_{H,k}^{*}$ javasolt sebesség korlátozott lépéseken keresztül érvényesül. A $\hat\omega_{H,k}$ az előző értékből indulva ennek felé lép, de ciklusonként csak korlátozott mértékben:
 
 $$
 \hat\omega_{H,k}
@@ -503,7 +499,7 @@ $$
 \tag{7.22}
 $$
 
-A $\operatorname{lim}$ a lépés nagyságát korlátozza: $3\ldots8\ \text{rad/s}$ ciklusonként, a hibajel nagyságával növekvő értékkel, a teljes sebesség pedig $\pm1700\ \text{rad/s}$-nál nem lehet nagyobb. Ez $3\cdot10^{4}\ldots8\cdot10^{4}\ \text{rad/s}^2$ megengedett szöggyorsulásnak felel meg, csökkenti az ugrásszerű változásokat, de a nagy gyorsulások követését is korlátozza.
+A $\operatorname{lim}$ a lépés nagyságát korlátozza: $3\ldots8\ \text{rad/s}$ ciklusonként, a hibajel nagyságával növekvő értékkel, a teljes sebesség korlátja pedig $\pm1700\ \text{rad/s}$. Ez $3\cdot10^{4}\ldots8\cdot10^{4}\ \text{rad/s}^2$ megengedett szöggyorsulásnak felel meg, csökkenti az ugrásszerű változásokat, de a nagy gyorsulások követését is korlátozza.
 
 A belső szög a sebesség integrálja. A mechanikai fordulatszám ($n_H$, $\text{min}^{-1}$) a villamos sebesség $p$ póluspárszámmal osztott és szűrt értéke:
 
@@ -514,7 +510,7 @@ n_{H,k}=\operatorname{LPF}\left\{\frac{60}{2\pi p}\hat\omega_{H,k}\right\}.
 \tag{7.23}
 $$
 
-Az $\operatorname{LPF}$ elsőrendű aluláteresztő szűrő, $0{,}05$ együtthatóval. A HFI belső szöge a normál követési lépésben nincs visszacsatolva, a kiadott szög viszont a (7.20) szerint igen.
+Az $\operatorname{LPF}$ elsőrendű aluláteresztő szűrő, $0{,}05$ együtthatóval. A HFI belső szöge a normál követési lépésben nincs egyetlen szögperiódusra korlátozva, a kiadott szög viszont a (7.20) szerint ilyen tartományba kerül. Ez a szög ábrázolási tartományának megválasztása, nem a visszacsatolás hiánya.
 
 **Munkaponti hatás.** A detektor meredeksége a munkaponttal változik, ezért ugyanaz a PI-szabályozó más dinamikát ad. Ez egy korlátozás nélküli, folytonos közelítésen látható: a (7.18) szerinti $\varepsilon_H\approx k_H\tilde\theta_H$ mellett a PI-hurok a szöghibára másodrendű lengőrendszert ad, amelynek sajátfrekvenciája ($\omega_n$) és csillapítási tényezője ($\zeta$):
 
@@ -535,7 +531,7 @@ Az $\omega_n$ és $\zeta$ alak csak $k_H>0$ esetén ad stabil másodrendű köze
 
 A $\pi$-periodikus HFI-detektor a mágneses tengelyt megadja, az északi–déli polaritást nem. A polaritás különbségét a mágnes fluxusa teszi mérhetővé: a mágnes északi pólusa felé mutató, pozitív $d$-irányú feszültség a fluxust erősíti, ezért a vasmag telítődik, az induktivitás csökken, és az azonos feszültségimpulzus nagyobb áramnövekményt hoz létre. A negatív impulzus a fluxust gyengíti, ezért kisebb növekményt ad. Ha a becsült tengely a valódi déli pólus felé mutat, a viszony megfordul [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418). Az induláskori teszt ezt a telítődési aszimmetriát használja. A HFI stabilizálása után a vezérlő a becsült FOC $d$-tengely mentén pozitív, majd negatív feszültségimpulzust alkalmaz.
 
-A válasz nem egyetlen áramcsúcsból készül. A $40$ ütemes impulzus utolsó $10$ árammintájának átlaga és az impulzus eleji áram adja a két növekményt:
+A válasz képzése több árammintára épül. A $40$ ütemes impulzus utolsó $10$ árammintájának átlaga és az impulzus eleji áram adja a két növekményt:
 
 $$
 \Delta i^+
@@ -561,13 +557,13 @@ c_P=
 \tag{7.26}
 $$
 
-Az összeg közel zérus értékénél a megvalósítás $c_P=0$ értéket használ. A $c_P$ relatív különbséget mér, nem statisztikai valószínűséget. A döntési előjel a vizsgált motor telítődési válaszának feltételezésére épül.
+Az összeg közel zérus értékénél a megvalósítás $c_P=0$ értéket használ. A $c_P$ relatívkülönbség-mutató, amelyet a statisztikai valószínűségtől külön kell értelmezni. A döntési előjel a vizsgált motor telítődési válaszának feltételezésére épül.
 
 Az állapotgép $20\ \text{ms}$ stabilizálást, $+2\ \text{V}$ amplitúdójú $4\ \text{ms}$ pozitív impulzust, $12\ \text{ms}$ várakozást, $-2\ \text{V}$ amplitúdójú $4\ \text{ms}$ negatív impulzust, majd $12\ \text{ms}$ kiértékelési várakozást használ. A rögzített időablakok összege egy kísérletre $52\ \text{ms}$. Ezt követően a HFI-PLL erősítései $12\ \text{ms}$ alatt állnak vissza. A pozitív és negatív teszt alatt az áram-PI-k alaphelyzetbe állnak.
 
-Ha $c_P<0{,}05$, legfeljebb három ismétlés történik, $\pi/2$ szögeltolással és új stabilizálással. Az ismétlések elfogytával a legnagyobb relatív különbséget adó korábbi jelölt kerül kiválasztásra. Ez akkor sem jelent igazolt polaritást, ha a legjobb kísérlet mutatója a küszöb alatt maradt.
+Ha $c_P<0{,}05$, legfeljebb három ismétlés történik, $\pi/2$ szögeltolással és új stabilizálással. Az ismétlések elfogytával a legnagyobb relatív különbséget adó korábbi jelölt kerül kiválasztásra. Ha a legjobb kísérlet mutatója is a küszöb alatt maradt, a polaritás bizonytalan marad.
 
-A teszt induláskori, illetve letiltás utáni újraengedélyezési eljárás. A már működő SMO-ágból HFI-re visszatérés az átadott polaritást használja, és nem indít új impulzustesztet. A teszt lezárása és a PLL-erősítések visszaállítása nem jelent futás közbeni folyamatos polaritásellenőrzést.
+A teszt induláskori, illetve letiltás utáni újraengedélyezési eljárás. A már működő SMO-ágból HFI-re visszatérés az átadott polaritást használja, új impulzusteszt nélkül. A pólusazonosítás ezekre az eseményekre korlátozódik. A teszt lezárása és a PLL-erősítések visszaállítása után a polaritás folyamatos ellenőrzés nélkül marad.
 
 ## 7.5. A nagy sebességű ág: Super-Twisting csúszómód megfigyelő
 
@@ -592,7 +588,7 @@ A feszültségbemenet az SVM előtti állórészi feszültségparancs, nem a mot
 
 A (7.27) alapja konstans induktivitású felbontás. Differenciális táblaparaméterek behelyettesítése javíthatja a helyi közelítést, de nem teszi ezt az alakot a telített motor egzakt egyenletévé, mert a fluxusfüggésből adódó további tagok nem állnak elő a két skalár érték cseréjével.
 
-Ez a korlát egyben a tudásbővítés kiindulópontja. A konstans induktivitású modell és a munkaponti táblakorrekció közötti különbség megmutatja, hogy a telítődő motor leírásához a teljes fluxustérkép és a differenciális induktivitástenzor szükséges. Ennek megvalósítása, vagyis a skalár paraméterek helyett a fluxusmodellre épülő megfigyelő a fejlesztés alapja, amelyre az új becslő épül.
+Ez a modellkorlát indokolja a teljes fluxustérkép és a differenciális induktivitástenzor használatát. Az új becslőben a munkaponti paraméterek mellett a megfigyelő egyenletének is a teljes fluxusmodellre kell épülnie.
 
 ### 7.5.2. Super-Twisting korrekció és erősítésütemezés
 
@@ -636,7 +632,7 @@ e_{\mathrm{raw},r+1}&=K_1\sqrt{|s_r|}\phi(s_r)+z_{r+1},\\
 \tag{7.31}
 $$
 
-Az $\alpha_E=0{,}5$ szűrési együttható a feszültségbecslést simítja. A frissített, szűrt $\hat{\mathbf e}$ szerepel az árammodell (7.27) visszacsatolásában is, ezért a szűrő nem csupán a PLL előtti zajcsökkentés, hanem belső dinamikát ad a teljes megfigyelőhurokhoz.
+Az $\alpha_E=0{,}5$ szűrési együttható a feszültségbecslést simítja. A frissített, szűrt $\hat{\mathbf e}$ szerepel az árammodell (7.27) visszacsatolásában is, ezért a PLL előtti zajcsökkentés mellett a szűrő a teljes megfigyelőhurok belső dinamikáját is befolyásolja.
 
 A névleges $K_1=10$ mellett a második erősítés a szűrt SMO-fordulatszámmal nő:
 
@@ -806,7 +802,7 @@ $$
 
 A 7-5. ábra az állapotváltás feltételeit és a számláló alapján képzett súlyokat szemlélteti. A megkezdett áttűnés a számláló alapján végigfut, nem a két becslés egyezésének elérése zárja le.
 
-![7-5. ábra: A kiinduló hibrid becslő átváltása és időalapú súlyozása](../outputs/figures/chapter7/fig_7_5_hybrid_transition.png)
+![7-5. ábra: A kiinduló hibrid becslő átváltása és időalapú súlyozása](<abrak/figures/chapter7/fig_7_5_hybrid_transition.png>)
 
 *7-5. ábra: A kiinduló átváltás hiszterézises feltételei és $5\ \text{ms}$-os számlálóalapú súlyváltozása. A jobb tengely a $2\ \text{V}$ célamplitúdóhoz rendelt $V_{\mathrm{inj}}=2w$ értéket mutatja, amelyet a következő injektálási lépés használ. A görbék az állapotgép előírt lefutását, nem szimulációs vagy mérési trajektóriát ábrázolják.*
 
@@ -886,7 +882,7 @@ A korlátok négy csoportba rendezhetők: a modellfeltevések sérülése az azo
 
 A kiinduló HFI-detektor diagonális modellt tételez fel: a nagyfrekvenciás áramválaszt csak az $L_{dd}$ és $L_{qq}$ differenciális induktivitás írja le, kereszttag nélkül. Ez a szakasz azt vizsgálja, mennyire áll meg ez a feltevés az azonosított motoron. A 6. fejezetben a szögátlagolt fluxusfelületek numerikus áramderiváltjából előállt a teljes differenciális induktivitástenzor, amelynek elemei $L_{dd}$, $L_{dq}$, $L_{qd}$ és $L_{qq}$. Az alábbi vizsgálat a II. sorozat $1000\ \text{min}^{-1}$ névleges fordulatszámú ötödik bejárását használja, a négy tenzorelem közös, értelmezhető tartománya $196$ rácspont.
 
-A HF-gerjesztésre adott áramválaszt a tenzor főtengelyei határozzák meg, a legkisebb induktivitású irány mentén a legnagyobb az áramváltozás. Diagonális tenzornál ez az irány a $d$-tengely, kereszttag esetén elfordul. A kereszttagok nem minden pontban reciprokok, ezért a főtengelyek számításához a szimmetrikus részt kell használni, utólagos szemléltetésként, az azonosított adatok átírása nélkül:
+A HF-gerjesztésre adott áramválasz főirányait szimmetrikus, pozitív definit tenzornál annak főtengelyei határozzák meg, a legkisebb induktivitású irány mentén a legnagyobb az áramváltozás. Diagonális tenzornál ez a kisebb diagonális elemhez tartozó tengely, tehát csak kisebb hosszirányú induktivitás mellett a $d$-tengely. Kereszttag esetén a főirány elfordulhat. A kereszttagok nem minden pontban reciprokok, ezért az alábbi főtengely-szemléltetés a szimmetrikus részt használja, az azonosított adatok átírása nélkül:
 
 $$
 \mathbf L_s=\frac12(\mathbf L+\mathbf L^T)
@@ -914,9 +910,9 @@ k_{\mathrm{diag}}=1-\frac{L_{dd}}{L_{qq}}.
 \tag{7.46}
 $$
 
-A $\rho_L$ azt méri, mennyire függ a válasz az iránytól, azaz mennyire kifejezett a szaliencia: $\rho_L=0$ izotróp válasz, amelyből a szög nem olvasható ki. A $k_{\mathrm{diag}}$ a kereszttag nélküli detektor hibajelének meredekségét jellemzi: pozitív értéknél a detektor a $d$-tengelyhez zár, negatívnál a stabil egyensúly a másik főtengelyre kerül. A $\psi_{\min}$ a legkisebb induktivitású főtengely elfordulása a $d$-tengelyhez képest, ez az $L_{dq,s}$ és az $(L_{qq}-L_{dd})/2$ arkusztangensének fele. A közös tartomány szimmetrikus tenzorai pozitív definitek. A $\rho_L$ nem azonos a mérőlánc helyzetbecslési érzékenységével. Közel izotróp pontban a főtengely iránya nagyon érzékeny a paraméterhibára, ezért a 7-6. ábra szögtérképén a $\rho_L<0{,}02$ pontok nem jelennek meg. Ez a határ szemléltetési maszk, nem a kiinduló algoritmus küszöbe.
+A $\rho_L$ azt méri, mennyire függ a válasz az iránytól, azaz mennyire kifejezett a szaliencia: $\rho_L=0$ izotróp válasz, amelyből a szög nem olvasható ki. A $k_{\mathrm{diag}}$ a kereszttag nélküli detektor hibajelének meredekségét jellemzi: pozitív értéknél a detektor a $d$-tengelyhez zár, negatívnál a stabil egyensúly a másik főtengelyre kerül. A $\psi_{\min}$ a legkisebb induktivitású főtengely elfordulása a $d$-tengelyhez képest. A (7.19) előjel-konvenciójával $\psi_{\min}=-\varphi_\Delta=-\tfrac12\operatorname{atan2}(2L_{dq,s},L_{qq}-L_{dd})$, modulo $\pi$. A kétargumentumú arkusztangens a megfelelő síknegyedet is megőrzi. A közös tartomány szimmetrikus tenzorai pozitív definitek. A $\rho_L$ nem azonos a mérőlánc helyzetbecslési érzékenységével. Közel izotróp pontban a főtengely iránya nagyon érzékeny a paraméterhibára, ezért a 7-6. ábra szögtérképén a $\rho_L<0{,}02$ pontok nem jelennek meg. Ez a határ szemléltetési maszk, nem a kiinduló algoritmus küszöbe.
 
-![7-6. ábra: A diagonális szaliencia-modell feltételei az azonosított áramsíkon](../outputs/figures/chapter7/fig_7_6_tensor_assumptions.png)
+![7-6. ábra: A diagonális szaliencia-modell feltételei az azonosított áramsíkon](<abrak/figures/chapter7/fig_7_6_tensor_assumptions.png>)
 
 *7-6. ábra: A 6. fejezet II. sorozatának ötödik, $1000\ \text{min}^{-1}$-es bejárásából számított modelljellemzők. (a) A szimmetrizált tenzor relatív anizotrópiája a $196$ pontos közös tartományon. (b) A legkisebb induktivitású főtengely elfordulása, $\psi_{\min}=-\varphi_\Delta$, a $\rho_L\ge0{,}02$ feltételt teljesítő $192$ ponton. (c) Az $i_d=0$ metszet diagonális elemei és a szimmetrizált kereszttag. A szürke tartomány nem értelmezett vagy maszkolt. Az ábra utólagos numerikus deriváltat mutat, nem mért helyzethibát.*
 
@@ -942,23 +938,23 @@ $$
 
 Az összefüggés az elért főtengelyi zárás mellett igaz. A korrekciós tábla hibája közvetlenül megjelenik a kimenetben, és az egyszerű detektor ezt nem ellenőrzi teljes válaszmodell alapján. A durvább rács, a szögfüggő tagok kikapcsolása és a frekvenciafüggés ezért egyaránt maradó eltérés forrása lehet. A kereszttelítődés terhelésfüggő szöghibát okoz [[23]](https://doi.org/10.1109/TIA.2006.882646), ezért a tábla pontossága a HFI-ág egyik kritikus eleme.
 
-**A normálás nem érzékenységi kapu.** A válasz normájával történő osztás csökkenti a gerjesztési amplitúdó szerepét, de nem biztosít nagy szöghiba-meredekséget, mert közel izotróp motorválasz is lehet nagy amplitúdójú. A kiinduló megvalósítás számított szaliencia-mutatót és erősítéskorrekciót, ezeket a PLL-hibajel azonban nem használta.
+**A normálás és az érzékenységi kapu eltérő szerepe.** A válasz normájával történő osztás csökkenti a gerjesztési amplitúdó szerepét. A szöghiba-meredekség külön vizsgálatot igényel, mert közel izotróp motorválasz is lehet nagy amplitúdójú. A kiinduló megvalósításban a számított szaliencia-mutató és erősítéskorrekció a PLL-hibajel képzésén kívül maradt.
 
 **A polaritás csak időszakosan dől el.** A $\pi$-periodikus PLL futás közben nem érzékeli a mágneses ág felcserélődését. Az induláskori impulzusteszt eredményét később az állapotátadás őrzi tovább, a polaritás meghatározása pedig külön eljárást igényel [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418). A gyenge különbséget adó teszt és az ismétlések utáni jelöltválasztás ezért külön ellenőrzést kíván.
 
-**Az időzítés a hurok része.** A (7.14) csak rövid időablakban lineáris fundamentális áramot olt ki. Az áramtranziens görbülete, a rotor közbeni elfordulása, az inverz transzformáció előretartása és a PWM-frissítés módosíthatja a választ, az inverter nemlinearitása pedig a demodulált jelbe is belekeveredik [[33]](https://doi.org/10.1109/TIA.2005.844411). A (7.17) előjelét az alkalmazott feszültség és a minták összerendelésével kell validálni, ezt a négyszöghullámú gerjesztés és a külön demodulációs szűrő elhagyása nem teszi szükségtelenné.
+**Az időzítés a hurok része.** A (7.14) csak rövid időablakban lineáris fundamentális áramot olt ki. Az áramtranziens görbülete, a rotor közbeni elfordulása, az inverz transzformáció előretartása és a PWM-frissítés módosíthatja a választ, az inverter nemlinearitása pedig a demodulált jelbe is belekeveredik [[33]](https://doi.org/10.1109/TIA.2005.844411). A (7.17) előjelének validálása a négyszöghullámú, külön demodulációs szűrőt mellőző eljárásban is az alkalmazott feszültség és a minták összerendelését igényli.
 
 **A gerjesztés járulékos terhelés.** Az injektálás a szabályozó feszültségkeretéből foglal el tartalékot ($1{,}5V_{\mathrm{inj}}$), és áramhullámosságot hoz létre. A kiinduló eljárás egyetlen, $2{,}5\ \text{kHz}$-es négyszöghullámú hordozót használ. A hallható zaj a gerjesztés spektrumától függ, amelynek módosítására külön injektálási sémák léteznek [[80]](https://doi.org/10.1109/TPEL.2016.2569418), de ilyen a kiinduló eljárásban nincs.
 
 ### 7.7.3. Az SMO-ág módszerszintű korlátai
 
-**A feszültségbemenet nem az alkalmazott feszültség.** Az SVM előtti parancs és a tényleges motorfeszültség közötti eltérést a telítés, a holtidő, a vezetési feszültségesés és a frissítési késleltetés is okozhatja. Az inverter nemlinearitását a csúszómódos megfigyelők irodalma is külön kezeli [[13]](https://doi.org/10.1109/TPEL.2017.2783920). A becslő számára a parancs és a megfelelő időablakhoz tartozó alkalmazott feszültség nem cserélhető fel automatikusan.
+**A parancsolt és az alkalmazott feszültség eltérése.** Az SVM előtti parancs és a tényleges motorfeszültség közötti eltérést a telítés, a holtidő, a vezetési feszültségesés és a frissítési késleltetés is okozhatja. Az inverter nemlinearitását a csúszómódos megfigyelők irodalma is külön kezeli [[13]](https://doi.org/10.1109/TPEL.2017.2783920). A becslő bemenetén a parancs és a megfelelő időablakhoz tartozó alkalmazott feszültség összerendelése e hatások figyelembevételét igényli.
 
-**Az ellenállás állandó.** A $3{,}75\ \text{m}\Omega$ kiinduló konstans nem követi a 6. fejezetben azonosított $R_\Sigma(T)$ változását. Az indukált feszültségen alapuló megfigyelőknél ezért az ellenállás online becslése is külön kutatási irány [[89]](https://doi.org/10.1109/ICEMS59686.2023.10345366). A megfigyelő ellenállásának és a feszültségmodell további vezetési tagjainak ugyanahhoz a konvencióhoz kell tartozniuk, ezért a paramétert nem lehet pusztán névleges motoradat alapján helyesnek tekinteni.
+**Az ellenállás állandó.** A $3{,}75\ \text{m}\Omega$ kiinduló konstans a 6. fejezetben azonosított $R_\Sigma(T)$ változása mellett is rögzített marad. Az indukált feszültségen alapuló megfigyelőknél ezért az ellenállás online becslése is külön kutatási irány [[89]](https://doi.org/10.1109/ICEMS59686.2023.10345366). A paraméter értékeléséhez a névleges motoradat mellett a megfigyelő ellenállásának és a feszültségmodell további vezetési tagjainak közös konvencióját is figyelembe kell venni.
 
 **A mágneses modell részleges.** A (7.27) a két diagonális differenciális induktivitást a konstans induktivitású EEMF-felbontásba helyettesíti, a kereszttagokat és a fluxus szögfüggését nem tartalmazza. A külön fluxusszög-korrekció sem állítja elő a hiányzó áram- és sebességi feszültségtagokat, ezért áramtranziensnél nem indokolt a megfigyelt EEMF és az aktív fluxus deriváltjának feltétel nélküli azonosítása (lásd 7.5.1 és 7.5.4).
 
-**A simított korrekció nem az ideális előjelfüggvényes algoritmus.** Kis $|k_s s|$ mellett $\phi(s)\approx k_s s$, tehát a kapcsolófüggvény közel lineáris, a korrekció gyökös tagja viszont megmarad. A hibadinamika ezért nem azonos az ideális Super-Twisting algoritmuséval [[77]](https://doi.org/10.1109/TAC.2012.2186179), és a véges idejű konvergencia, illetve a rezgésmentesség nem jelenthető ki pusztán az algoritmus neve alapján. A határréteg csökkenti a kapcsolgatásból adódó rezgést [[75]](https://doi.org/10.1109/41.184818), de az $\alpha_E=0{,}5$ szűréssel együtt további dinamikát visz a hurokba. Ezt az erősítéshangolásnál és a diszkrét stabilitás vizsgálatánál figyelembe kell venni, a késleltetés hatásával együtt [[14]](https://doi.org/10.1109/TIE.2019.2952824).
+**A simított korrekció saját hibadinamikája.** Kis $|k_s s|$ mellett $\phi(s)\approx k_s s$, tehát a kapcsolófüggvény közel lineáris, a korrekció gyökös tagja viszont megmarad. Az ideális Super-Twisting algoritmushoz [[77]](https://doi.org/10.1109/TAC.2012.2186179) képest módosult hibadinamika véges idejű konvergenciája és rezgésmentessége külön igazolást igényel. A határréteg csökkenti a kapcsolgatásból adódó rezgést [[75]](https://doi.org/10.1109/41.184818), de az $\alpha_E=0{,}5$ szűréssel együtt további dinamikát visz a hurokba. Ezt az erősítéshangolásnál és a diszkrét stabilitás vizsgálatánál figyelembe kell venni, a késleltetés hatásával együtt [[14]](https://doi.org/10.1109/TIE.2019.2952824).
 
 A nem modellezett feszültség- és ellenállástagok a megfigyelőben ekvivalens korrekciós feszültségként jelennek meg. Ha egy nem zérus becsült indukált feszültség $\mathbf e$ vektorához $\Delta\mathbf e$ hiba társul, az irányhiba elsőrendű közelítése:
 
@@ -977,11 +973,11 @@ Végül a (7.33) detektor **polaritásvak**. Az indukált feszültség előjelé
 
 **A váltás csak a sebességre épül.** A hiszterézis és az $5\ \text{ms}$-os áttűnés a merev szögkapcsoláshoz képest rendezettebb átmenetet ad. Nincs azonban olyan feltétel, amely a két becslés eltérését, a HFI érzékenységét vagy az SMO feszültségmodelljének megbízhatóságát igazolná.
 
-**Az áttűnés a becslés minőségétől függetlenül lezárul.** A számláló a megkezdés után végigfut, akkor is, ha az új ág az adott idő alatt nem ad megfelelő becslést. A rögzített időablak ezért nem tekinthető minden munkapontra igazolt konvergenciaidőnek.
+**Az áttűnés a becslés minőségétől függetlenül lezárul.** A számláló a megkezdés után végigfut, az új ág hibás becslése esetén is. A rögzített időablak konvergenciaidőként történő értelmezése ezért munkapontonkénti igazolást igényel.
 
 **A HFI-jel gyengül az átadás közben.** HFI-ből SMO-ra váltáskor az amplitúdó csökken, miközben a HFI-szög még nem zérus súllyal szerepel. A normalizált detektorban az amplitúdó ideálisan kiesik, a jel–zaj viszonyból azonban nem, ezért a gyengülő áramválasz akkor is rontja a megbízhatóságot, ha a hibajel névleges alakja változatlan.
 
-**A keverés nem polaritásvizsgálat.** Két eltérő mágneses ághoz tartozó szög közé képzett átmeneti szögnek nincs szükségszerű fizikai jelentése, a (7.44) szerint pedig a maradó szögkülönbség a kevert szögből képzett sebességben is megjelenik.
+**A keverés és a polaritásvizsgálat eltérő szerepe.** Két eltérő mágneses ághoz tartozó szög keverése fizikailag értelmezhetetlen átmeneti szöget is eredményezhet, a (7.44) szerint pedig a maradó szögkülönbség a kevert szögből képzett sebességben is megjelenik.
 
 **Az állapotátadás elfedi a közös hibát.** Az inaktív ág követése csökkenti a kezdeti eltérést, de részben megszünteti a két becslés függetlenségét. Egy közösen örökölt hibás állapotot az egyszerű szögkülönbség-figyelés sem feltétlenül fedne fel. A kiinduló megoldásban a diagnosztikai szögkülönbség nem vezérelte az átváltást, és nem volt becslőminőség-alapú visszatérési döntés. A sebességfüggő súlyozású HFI–SMO keverésre van irodalmi példa [[86]](https://doi.org/10.3390/electronics11223747), de a súlyfüggvény önmagában nem ad minőségi kaput.
 
@@ -993,7 +989,7 @@ A kiinduló megvalósításban a HFI és az összegzés ciklusonként egyszer, a
 
 A kiinduló becslő két, egymást kiegészítő fizikai információforrásra épül: kis sebességen a mágneses szalienciára, nagyobb sebességen az indukált feszültségre. A feltárt korlátok elsősorban abból származnak, hogy a visszacsatolt detektorok részleges mágneses modellre, a megbízhatósági döntések pedig többnyire sebességre és numerikus minimumokra épülnek.
 
-A 7-3. táblázat ezért minden feltárt korláthoz annak okát és a következő fejezet tervezési követelményét rendeli. A jobb oldali oszlop a 8. fejezetben kifejtendő megoldási irányt jelöli. Nem állítja, hogy annak teljes megvalósítása vagy kísérleti igazolása már megtörtént.
+A 7-3. táblázat ezért minden feltárt korláthoz annak okát és a következő fejezet tervezési követelményét rendeli. A jobb oldali oszlop a 8. fejezetben kifejtendő megoldási irányt jelöli. Teljes megvalósításának és kísérleti igazolásának értékelése a következő fejezetek feladata.
 
 **7-3. táblázat: A kiinduló eljárás korlátai és az új architektúrával szembeni követelmények.**
 
@@ -1012,7 +1008,7 @@ A 7-3. táblázat ezért minden feltárt korláthoz annak okát és a következ�
 | Átváltás | A kevert $\hat\theta_e$ és $\hat\omega_e$ nem konzisztens | A szögkülönbség és a $w$ súly változásának külön hatása | Egységes szög- és sebességkonvenció | Közös szög–sebesség interfész, körszöghelyes keverés |
 | Végrehajtás | Az injektált jel előjelének és az állapotfrissítésnek időzítési kétértelműsége | Nem egységes jel- és hívástulajdonlás | Minden állapot a megfelelő mintával, meghatározott ütemben frissüljön | Eredmény kiolvasása → FOC → injektálás → becslés |
 
-A következő fejezet ennek megfelelően nem a két fizikai információforrást cseréli le, hanem a motoroldali predikciót, a fázishibaképzést, a polaritáskezelést és a végrehajtási szerkezetet fogalmazza újra. Az 5. fejezet teljes fluxusmodellje és a 6. fejezet azonosított térképei így közvetlenül a becslőbe kerülhetnek, nem csupán utólagos szögkorrekciót szolgáltatnak. Az előnyöket és a megmaradó korlátokat a 9. fejezet szimulációs és a 10. fejezet próbapadi vizsgálatai alapján kell értékelni.
+A következő fejezet a két fizikai információforrás megtartásával a motoroldali predikciót, a fázishibaképzést, a polaritáskezelést és a végrehajtási szerkezetet fogalmazza újra. Az 5. fejezet teljes fluxusmodellje és a 6. fejezet azonosított térképei így az utólagos szögkorrekción túl közvetlenül a becslőben is felhasználhatók. Az előnyöket és a megmaradó korlátokat a 9. fejezet szimulációs és a 10. fejezet próbapadi vizsgálatai alapján kell értékelni.
 
 ## Irodalomjegyzék
 
