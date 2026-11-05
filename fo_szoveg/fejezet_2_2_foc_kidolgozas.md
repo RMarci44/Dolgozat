@@ -12,7 +12,7 @@ A szabályozás két időléptékű felépítését az 5-3. ábra foglalja össz
 
 *5-3. ábra: A duális háromfázisú EPS-hajtás referencia-generáló és gyors áramszabályozó szintje. A mezőgyengítés a lassabb szint feladata.*
 
-Az áramszabályozó és a szenzor nélküli becslő kapcsolatát az 5-4. ábra mutatja. A $\mathbf i^*_{dq}$ áramreferenciát (MTPA vagy mezőgyengítés) a dq PI-szabályozó követi, kimenetét az inverz Park-transzformáció és a térvektoros PWM (SVPWM) alakítja kapcsolójelekké. A hibrid HFI+SMO helyzetbecslő a feszültségparancsból és a fázisáramból adja a $\hat\theta$ és $\hat\omega$ értéket, a HFI-injektálás pedig a feszültségparancsra szuperponálódik.
+Az áramszabályozó és a szenzor nélküli becslő kapcsolatát az 5-4. ábra mutatja. Az $\mathbf i^*_{dq}$ áramreferenciát (MTPA vagy mezőgyengítés) a dq PI-szabályozó követi, kimenetét az inverz Park-transzformáció és a térvektoros PWM (SVPWM) alakítja kapcsolójelekké. A hibrid HFI+SMO helyzetbecslő a feszültségparancsból és a fázisáramból adja a $\hat\theta$ és $\hat\omega$ értéket, a HFI-injektálás pedig a feszültségparancsra szuperponálódik.
 
 ![5-4. ábra: A mezőorientált és szenzor nélküli szabályozás blokkvázlata](<../abrak/figures/chapter2/fig_5_16_foc_sensorless_block_diagram.png>)
 

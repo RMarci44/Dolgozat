@@ -137,7 +137,7 @@ $$
 
 Az áramhiba csökkenése ezért a választott feszültségmodellhez illeszkedő fluxust jelent, nem feltétlenül torzítatlan mágneses karakterisztikát.
 
-**Mérési bizonytalanság.** A B típusú becslés a mérőlánc ismert korlátaiból készül, egyenletes eloszlást feltételezve ($u=a/\sqrt3$, kiterjesztve $U=2u$), és nem azonos az ismételhetőségi szórással (6.2. alfejezet). A 6-3. táblázat csak ismert bemenetekkel számol, ezért az eredmény alsó becslés. Az áramhiba a (6.17) szerint $\Delta\boldsymbol\lambda\approx\mathbf S^{-1}\delta\mathbf i$ módon, az ellenállás hibája a (6.19) szerint épül be a fluxusba. Az $\mathbf S$ mért értékei nem állnak rendelkezésre, ezért az $\|\mathbf S^{-1}\|\approx0{,}11\ \text{mH}$ nagyságrendi közelítés (a differenciális induktivitás legnagyobb értéke $108\ \mu\text{H}$).
+**Mérési bizonytalanság.** A B típusú becslés a mérőlánc ismert korlátaiból készül, egyenletes eloszlást feltételezve ($u=a/\sqrt3$, kiterjesztve $U=2u$), és nem azonos az ismételhetőségi szórással (6.2. alfejezet). A 6-3. táblázat csak ismert bemenetekkel számol, ezért az eredmény alsó becslés. Az áramhiba a (6.17) szerint $\Delta\boldsymbol\lambda\approx\mathbf S^{-1}\delta\mathbf i$ módon, az ellenállás hibája a (6.19) szerint épül be a fluxusba. A (6.10) feszültségegyensúlyból $\mathbf S^{-1}\approx\mathbf L_{dq}-(R_\Sigma/\omega_e)\mathbf J$, így $1000\ \text{min}^{-1}$-en ($L_{qq,\max}=108\ \mu\text{H}$, $R_\Sigma/\omega_e\approx19\ \mu\text{H}$) az $\|\mathbf S^{-1}\|\approx0{,}11\ \text{mH}$ közelítés adódik.
 
 **6-3. táblázat: Az $R_s$ és a fluxuslépés B típusú bemenetei ($1000\ \text{min}^{-1}$, $i=260\ \text{A}$).**
 

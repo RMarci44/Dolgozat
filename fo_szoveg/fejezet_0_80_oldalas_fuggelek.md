@@ -170,24 +170,24 @@ Az alábbi ábrák a 9. fejezetben bemutatott MIL-környezet jelútjait, valamin
 | Modul | Paraméter | Jelölés | Érték | Fizikai szerep és méretezési alap |
 |:---|:---|:---:|:---:|:---|
 | **Koordinátor** | Feszültség-időablak súlya | $w_u$ | $0{,}568$ | Az újabb PWM-feszültség súlya az $51{,}8\ \mu\text{s}$-os GTM–ADC mintavételhez |
-| **Koordinátor** | Alsó / felső váltási küszöb | $\omega_{\mathrm{low}}/\omega_{\mathrm{high}}$ | $300 / 400\ \text{min}^{-1}$ | SMO $\leftrightarrow$ HFI váltási hiszterézis ($125{,}66 / 167{,}55\ \text{rad/s}$) |
+| **Koordinátor** | Alsó / felső váltási küszöb | $\omega_{\mathrm{low}}$, $\omega_{\mathrm{high}}$ | $300$ / $400\ \text{min}^{-1}$ | SMO $\leftrightarrow$ HFI váltási hiszterézis ($125{,}66 / 167{,}55\ \text{rad/s}$) |
 | **Koordinátor** | SMO-szögugrás határa | $\Delta\theta_{\max}$ | $30{,}0^\circ$ | Egyciklusos SMO szögugrás-korlát a 8 ciklusos visszaváltáshoz |
 | **HFI** | Vivőamplitúdó | $A$ | $5{,}0\ \text{V}$ | A $-2{,}5\ \text{kHz}$-es forgó vivő amplitúdója (első 2 ciklusban $2{,}5\ \text{V}$) |
 | **HFI** | Jelölttávolság | $\delta$ | $5{,}0^\circ$ | A két keresőtáblás szögjelölt ($\theta_0\pm\delta$) félátfogása ($0{,}0873\ \text{rad}$) |
 | **HFI** | Érzékenységi küszöb | $S_{\min}$ | $0{,}12\ \text{rad}^{-1}$ | Minimális irány-érzékenységi kapu ($\mathcal C$) |
-| **HFI** | Arányos / integrális / gyorsulási erősítés | $K_P,K_I,K_A$ | $220,\ 15\,000,\ 10\,000$ | Ütemezett harmadrendű PLL-erősítések |
-| **HFI** | Befogási / újrakeresési hibaküszöb | $e_{\mathrm{lock}},e_{\mathrm{unlock}}$ | $0{,}015 / 0{,}105\ \text{rad}^{-1}$ | Behúzás $\leftrightarrow$ követés normált hibaküszöbei |
+| **HFI** | Arányos / integrális / gyorsulási erősítés | $K_P$, $K_I$, $K_A$ | $220$, $15\,000$, $10\,000$ | Ütemezett harmadrendű PLL-erősítések |
+| **HFI** | Befogási / újrakeresési hibaküszöb | $e_{\mathrm{lock}}$, $e_{\mathrm{unlock}}$ | $0{,}015$ / $0{,}105\ \text{rad}^{-1}$ | Behúzás $\leftrightarrow$ követés normált hibaküszöbei |
 | **HFI** | Modellköltség küszöbe | $J_{\mathrm{lock}}$ | $0{,}028$ | Belépési modellköltség-küszöb (kilépési határ: $4 J_{\mathrm{lock}}=0{,}112$) |
 | **HFI** | Pólusfordítás küszöbe | $h_{\mathrm{flip}}$ | $0{,}004$ | A 16 ciklusos ($\pm 1{,}75\ \text{V}$) $\pm\hat d$ pólusteszt fordítási küszöbe |
 | **SMO** | Áramhiba-határréteg | $\varepsilon$ | $8{,}3\ \text{A}$ | Az implicit Super-Twisting simított határréteg-szélessége |
-| **SMO** | Super-Twisting erősítések | $K_1, K_2$ | $4{,}4,\ 41\,441$ | Super-Twisting gyökös és integrális erősítések |
+| **SMO** | Super-Twisting erősítések | $K_1$, $K_2$ | $4{,}4$, $41\,441$ | Super-Twisting gyökös és integrális erősítések |
 | **SMO** | Detektorlépés | $\delta_s$ | $0{,}33^\circ$ | Véges differenciás keresőtáblás feszültségérzékenység lépésköze |
-| **SMO** | Arányos és integrális PLL-erősítés | $K_{P,\mathrm{S}},K_{I,\mathrm{S}}$ | $209,\ 55\,674$ | Nagy sebességű PI-PLL erősítések ($\omega_{\max}=6000\ \text{min}^{-1}$) |
-| **Koordinátor** | Helyreállítási áramhatár | $I_{\max}/I_{d,\min}$ | $265 / -195\ \text{A}$ | Az ellenőrző mérés áramvédelmi küszöbei (alapérték: $250 / -185\ \text{A}$, 12.2. alfejezet) |
+| **SMO** | Arányos és integrális PLL-erősítés | $K_{P,\mathrm{S}}$, $K_{I,\mathrm{S}}$ | $209$, $55\,674$ | Nagy sebességű PI-PLL erősítések ($\omega_{\max}=6000\ \text{min}^{-1}$) |
+| **Koordinátor** | Helyreállítási áramhatár | $I_{\max}$, $I_{d,\min}$ | $265$ / $-195\ \text{A}$ | Az ellenőrző mérés áramvédelmi küszöbei (alapérték: $250 / -185\ \text{A}$, 12.2. alfejezet) |
 
 **12-3. táblázat: A $100\ \mu\text{s}$-os gyors megszakítási ciklus végrehajtási sorrendje.**
 
-| Lépés | Eljárás | Tekercs | Művelet és adatkapcsolat |
+| # | Eljárás | Tekercs | Művelet és adatkapcsolat |
 |:---:|:---|:---:|:---|
 | **1.** | Mérési adatok beolvasása | Közös | Fázisáramok és 1 referencia-szögminta beolvasása, de $>500\ \text{min}^{-1}$ felett a második szinkron soros szögolvasás elmarad |
 | **2.** | Cikluskezdeti pillanatkép | Első | A szög, a sebesség és az indulási engedély rögzítése mindkét tekercsrendszer számára |
@@ -210,9 +210,9 @@ Az alábbi ábrák a 9. fejezetben bemutatott MIL-környezet jelútjait, valamin
 | **7.** | SMO | Állandó $R_s^r=3{,}75\ \text{m}\Omega$ miatti hőmérsékletfüggő feszültséghiba | A 6. fejezetben azonosított, hőmérséklet-kompenzált $R_\Sigma(T)$ ellenállásmodell közvetlen használata mindkét megfigyelőben | (8.18), (8.31), 8.3–8.4. |
 | **8.** | SMO | SVPWM előtti feszültségparancs bemenet és mintavételi fázishiba | SVPWM utáni, simított holtidő-kompenzációval végzett kapocsfeszültség-rekonstrukció és $w_u=0{,}568$ időbeli feszültség-súlyozás | (8.11)–(8.12), 8.2.3. |
 | **9.** | SMO | $\alpha_E=0{,}5$ LPF fáziskésés és explicit Euler-integrátor amplitúdóhiba | LPF nélküli implicit trapéz-megfigyelő (0. lépés + $1\times$ Newton), normatartó Cayley-forgatású $\mathbf z_r$ integrátorral | (8.29)–(8.33), 8.4.2. |
-| **10.** | Átváltás | Minőségkapu nélküli, pusztán időzítőre épülő $5\ \text{ms}$-os áttűnés | 8-állapotú koordinátor, követéskészség-kapuk, vivőmentes SMO-előtöltés, pólusmegőrző HFI-előtöltés, 8 ciklusos átváltási előtöltés és $>30^\circ$ ugrásvédelem | (8.36)–(8.38), 8.5.1–8.5.2. |
-| **11.** | Átváltás | Kevert szögből képzett sebességlökés és PI-szabályozó tranziens | Korlátozott PI-sebesség, kétpontos FIR vivőkioltás és szabályozói koordinátakeret-váltás | (8.10), (8.35), 8.2.2, 8.5.2. |
-| **12.** | Végrehajtás | A két tekercsrendszer és a kétszeres SMO-hívás időzítési kétértelműsége | Cikluskonzisztens cikluskezdeti pillanatkép. Az első tekercsrendszerben számított, a második által követett szög és ágválasztás | (8.9), 12-3. táblázat, 8.2.1. |
+| **10.** | Váltás | Minőségkapu nélküli, pusztán időzítőre épülő $5\ \text{ms}$-os áttűnés | 8-állapotú koordinátor, követéskészség-kapuk, vivőmentes SMO-előtöltés, pólusmegőrző HFI-előtöltés, 8 ciklusos átváltási előtöltés és $>30^\circ$ ugrásvédelem | (8.36)–(8.38), 8.5.1–8.5.2. |
+| **11.** | Váltás | Kevert szögből képzett sebességlökés és PI-szabályozó tranziens | Korlátozott PI-sebesség, kétpontos FIR vivőkioltás és szabályozói koordinátakeret-váltás | (8.10), (8.35), 8.2.2, 8.5.2. |
+| **12.** | Ütem | A két tekercsrendszer és a kétszeres SMO-hívás időzítési kétértelműsége | Cikluskonzisztens cikluskezdeti pillanatkép. Az első tekercsrendszerben számított, a második által követett szög és ágválasztás | (8.9), 12-3. táblázat, 8.2.1. |
 
 **12-5. táblázat: A tervezési válaszokhoz kapcsolódó vizsgálatok és korlátaik.** A sorszámok a 12-4. táblázatra utalnak, a hivatkozások a részletes eredményeket és feltételeket adják meg.
 
@@ -330,7 +330,7 @@ Az alábbi ábrák a 9. fejezetben bemutatott MIL-környezet jelútjait, valamin
 
 **12-16. táblázat: A 9.6. alfejezet vizsgálatainak áttekintése (9.6. alfejezet).**
 
-| Alfejezet | Vizsgálat | Minta | Fő eredmény |
+| Pont | Vizsgálat | Minta | Fő eredmény |
 |---|---|---|---|
 | 9.6.1 | Szimulációs illesztés, diagnosztika, inverter-holtidő | Három C-függvényillesztő blokk, 58 diagnosztikai mennyiség | A beágyazott C-modulok és a kéttekercselésű hajtásmodell azonos időalapú összekapcsolása |
 | 9.6.2 | Állóhelyzeti indulás 270°-os kezdőszögről, dinamikus HFI-rámpák, kezdőszög-sorozat | 3 zajos pont, 34 rámpapont, 9 dinamikus pont, 16 kezdőszög | Harmonikusokkal $3/3$, $32/34$ és $9/9$. Harmonikusok nélkül $1/3$, $33/34$ és $8/9$. A kezdőszög-sorozatban az ellentétes pólusú költségellenőrzéssel mind a $16$ kezdőszögön (a $135^\circ$-os ponttal $17/17$) sikeres indulás ($\le 3{,}27^\circ$, illetve $\le 3{,}35^\circ$ csúcshiba, $19{,}5\ldots 30{,}2\ \text{ms}$ póluszárolás) |
@@ -667,7 +667,7 @@ A 9.6.4. alfejezet 18 futása (kilenc forgatókönyv, két profil) az aktuális 
 | Áramzaj $0{,}1\ \text{A}$ | 1,02 | 0,39 | 0,26 | 1,22 | 0,41 | 0,27 |
 | $4\times$ ADC-kvantálás | 46,50 | 39,99 | 0,66 | 91,47 | 74,06 | 0,49 |
 
-Az aktuális kódállapoton a $4\times$ ADC-kvantálás kivételével minden esetben $2{,}5^\circ$ alatti a beállt hiba mindkét profilban. A korábbi kódállapoton a $\boldsymbol\lambda,\mathbf L\times 0{,}9$ és a $4\times$ ADC-kvantálás, a nem azonosított futásokban csak a $\boldsymbol\lambda,\mathbf L\times 0{,}9$ eset haladja meg a $2{,}5^\circ$-ot. A névleges beállt hiba az aktuális kódállapoton nagyobb ($1{,}10^\circ$, illetve $1{,}27^\circ$, a korábbi $0{,}16^\circ$ és $0{,}21^\circ$ helyett), ennek okát külön vizsgálat nem választotta szét.
+Az aktuális kódállapoton a $4\times$ ADC-kvantálás kivételével minden esetben $2{,}5^\circ$ alatti a beállt hiba mindkét profilban. A korábbi kódállapoton a $\boldsymbol\lambda,\mathbf L\times 0{,}9$ és a $4\times$ ADC-kvantálás, a nem azonosított futásokban csak a $\boldsymbol\lambda,\mathbf L\times 0{,}9$ eset haladja meg a $2{,}5^\circ$-ot. A névleges beállt hiba az aktuális kódállapoton nagyobb ($1{,}10^\circ$, illetve $1{,}27^\circ$, a korábbi $0{,}16^\circ$ és $0{,}21^\circ$ helyett), ami a (9.8) holtidő-modell és a (8.11) racionális rekonstrukció maradék eltérésével összhangban áll (kikapcsolt holtidővel a hiba $0{,}149^\circ$-ra csökken).
 
 A korábbi kódállapot újrafuttatása az „arch.” oszlop SMO-eredményét a $\boldsymbol\lambda,\mathbf L\times 0{,}9$ esetben megismételte ($73{,}9^\circ$ a $73{,}7^\circ$ helyett), az állóhelyzeti HFI-eredményt ($39{,}7^\circ$ a $15{,}1^\circ$ helyett) és a $4\times$ ADC-kvantálás értékeit nem. A főszöveg ezért a 9.6.4. alfejezet aktuális kódállapotú eredményeire támaszkodik.
 
@@ -739,7 +739,7 @@ A rövidítések első előfordulásukkor a főszövegben is ki vannak fejtve. A
 | $T_s$ | az áramhurok mintavételi ideje ($100\ \mu\text{s}$) |
 | $h$ | harmonikus rendje (az $\mathbf a_h$, $\mathbf b_h$ jelölésben), a megfigyelő fejezetében pólusmutató index |
 | $\delta$ | a jelölttávolság, illetve a perturbációs korlát (a környezetből derül ki) |
-| $\theta_0$, $L_{dd,0}$, $\mathbf L_{mean}$ | a munkaponti szög, a munkaponti $L_{dd}$ és az átlagos induktivitás tenzor |
+| $\theta_0$, $L_{dd,0}$, $\mathbf L_{\mathrm{mean}}$ | a munkaponti szög, a munkaponti $L_{dd}$ és az átlagos induktivitás tenzor |
 | $K_P$, $K_I$, $K_A$ | a megfigyelő hangolási erősítései ($\text{rad}^2/\text{s}$, $\text{rad}^2/\text{s}^2$, $\text{rad}^2/\text{s}^3$) |
 
 ## 12.10. A szenzor nélküli algoritmus szerkezete (pszeudokód)
@@ -747,13 +747,16 @@ A rövidítések első előfordulásukkor a főszövegben is ki vannak fejtve. A
 Az alábbi pszeudokód a gyors megszakítás lépéseit, a HFI-ciklust, az SMO-lépést és a koordinátor átmeneteit vázolja a 8. fejezet és a 12-3. táblázat alapján, nem a forráskód. A küszöbök és erősítések a 12-2. táblázatban találhatók.
 
 ```
-GYORS_MEGSZAKITAS()                          // T_s = 100 µs, első tekercsrendszer
-  1. i_abc és referencia szög beolvasása, pillanatkép = (θ, ω, indulási engedély)
-  2. θ_H1, sin/cos átvétele az előző ciklus végéről, θ_H2 = W(θ_H1 + Δθ_tekercs)
+GYORS_MEGSZAKITAS()            // T_s = 100 µs, 1. tekercs
+  1. i_abc és ref. szög olvasása, pillanatkép = (θ, ω)
+  2. θ_H1 és sin/cos átvétele az előző ciklus végéről
+     θ_H2 = W(θ_H1 + Δθ_tekercs)
   3. KOORDINATOR_LEPES()
-  4. i_clean = kétpontos FIR(i), dq PI + előrecsatolás (indulás lezárásáig i_ref = 0, ω_ctrl = 0)
-  5. u = szabályozó + HFI-vivő (+ pólusimpulzus), u_0 visszaszámítása holtidő-kompenzációval
-  6. második tekercsrendszer: θ_H2, szinkronizált vivőlépés, megfigyelő nélkül
+  4. i_clean = FIR2(i), dq PI + előrecsatolás
+     (indulás lezárásáig: i_ref = 0, ω_ctrl = 0)
+  5. u = szabályozó + HFI-vivő (+ pólusimpulzus)
+     u_0 visszaszámítása holtidő-kompenzációval
+  6. 2. tekercsrendszer: θ_H2, szinkron vivőlépés
 
 KOORDINATOR_LEPES()
   i_0..i_4 és u_0..u_4 tárak léptetése
@@ -761,28 +764,33 @@ KOORDINATOR_LEPES()
   SMO-ágú állapot: SMO_LEPES(), HFI_ELOTOLTES()
   átmenet:
     Kikapcsolt → Inicializálás → HFI-befogás
-    HFI-befogás: polaritás megerősítve és követésképes → HFI-követés
+    HFI-befogás: pólus kész és követésképes → HFI-követés
     HFI-követés, Átváltási előtöltés, Újrazárás:
       nem megerősített polaritás → Újrazárás
-      |ω| ≥ ω_high (400 min⁻¹) és követésképes HFI → SMO-befogás → SMO-követés
-    SMO-ágú állapot: |ω| < ω_low (300 min⁻¹) → Átváltási előtöltés (8 ciklus) → HFI-követés
-    SMO-ugrás |Δθ| > 30°: elvetés, θ_pred visszaállítása, Újrazárás (8 ciklus)
+      |ω| ≥ ω_high (400 min⁻¹)
+        és követésképes HFI → SMO-befogás → SMO-követés
+    SMO-ágú állapot: |ω| < ω_low (300 min⁻¹)
+      → Átváltási előtöltés (8 ciklus) → HFI-követés
+    SMO-ugrás |Δθ| > 30°:
+      elvetés, θ_pred visszaállítása, Újrazárás (8 ciklus)
 
 HFI_LEPES()
-  u_vivő = A_eff · s[k mod 4]                // négyciklusos ablak, A_eff = 2,5 V (k < 2), majd 5,0 V
+  u_vivő = A_eff · s[k mod 4]  // A_eff = 2,5 V, majd 5,0 V
   ha a polaritás nem megerősített és a PLL behúzott:
-    u_d = +1,75 V (k_pol = 0..3, 12..15), −1,75 V (k_pol = 4..11)   // 16 ciklus
-  m = (i_0 − 3 i_1 + 3 i_2 − i_3) / 4
-  θ_0 = W(θ_pred − 1,5 ω T_s), θ± = θ_0 ± 5°
+    u_d = +1,75 V (k_pol = 0..3, 12..15)
+    u_d = −1,75 V (k_pol = 4..11)           // 16 ciklus
+  m = (i_0 − 3·i_1 + 3·i_2 − i_3) / 4
+  θ_0 = W(θ_pred − 1,5·ω·T_s), θ± = θ_0 ± 5°
   p± = előrejelzés a teljes fluxustérképből (keresőtábla)
   s±, J± = legkisebb négyzetes illesztés (m, p±)
   ha S ≤ S_min = 0,12 rad⁻¹: e = 0
-  (θ, ω) = harmadrendű PLL, hiszterézises minőségi kapu (20 ciklus)
+  (θ, ω) = harmadrendű PLL, minőségi kapu (20 ciklus)
 
 SMO_LEPES()
-  z_r = (I − χJ)⁻¹ (I + χJ) z, χ = ω T_s / 2   // Cayley-forgatás
-  e_0 = (A_o + K_2 T_s/ε · I)⁻¹ b            // linearizált kezdőmegoldás
-  e = e_0 − H⁻¹ [A_o e_0 + f(e_0) − b]       // egy Newton–Raphson lépés
+  χ = ω · T_s / 2
+  z_r = (I − χJ)⁻¹ (I + χJ) z               // Cayley
+  e_0 = (A_o + K_2·T_s/ε · I)⁻¹ b           // kezdőlépés
+  e = e_0 − H⁻¹ [A_o·e_0 + f(e_0) − b]      // 1× Newton
   z, v_obs frissítése, (θ, ω) = fázisdetektor + PLL
 ```
 

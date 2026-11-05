@@ -112,7 +112,7 @@ L_{qd,\mathrm{sym}} & L_{qq,0}
 \tag{8.6}
 $$
 
-Mivel $\mathbf R(\alpha)$ ortogonális mátrix, a (8.6) transzformáció azonos adatsoron megőrzi a tenzor nyomát, determinánsát és sajátértékeit. A 8-2. ábra (a) és (b) panelje az $i_d=0\ \text{A}$ metszeten szemlélteti a kalibrált keresőtáblát és a visszaforgatással rekonstruált illusztrációt: $i_d=0,\ i_q=0\ \text{A}$ munkapontban $L_{dd}=46{,}66\ \mu\text{H}$ és $L_{qq}=84{,}13\ \mu\text{H}$, míg $i_q=140\ \text{A}$ terhelésnél $L_{dd}=52{,}73\ \mu\text{H}$, $L_{qq}=41{,}32\ \mu\text{H}$ és $L_{dq}=L_{qd}=-20{,}17\ \mu\text{H}$ (nyom $94{,}05\ \mu\text{H}$, determináns kb. $1772\ \mu\text{H}^2$, a 7.7. alfejezet referencia-bejárásával való összevetést és az $(0,\pm160\ \text{A})$ szomszédsági interpoláció hatását a 7.7. alfejezet részletezi).
+Mivel $\mathbf R(\alpha)$ ortogonális mátrix, a (8.6) transzformáció azonos adatsoron megőrzi a tenzor nyomát, determinánsát és sajátértékeit. A 8-2. ábra (a) és (b) panelje az $i_d=0\ \text{A}$ metszeten szemlélteti a kalibrált keresőtáblát és a visszaforgatással rekonstruált illusztrációt: $i_d=0,\ i_q=0\ \text{A}$ munkapontban $L_{dd}=46{,}66\ \mu\text{H}$ és $L_{qq}=84{,}13\ \mu\text{H}$, míg $i_q=140\ \text{A}$ terhelésnél $L_{dd}=52{,}73\ \mu\text{H}$, $L_{qq}=41{,}32\ \mu\text{H}$ és $L_{dq}=L_{qd}=-20{,}17\ \mu\text{H}$ (nyom $94{,}05\ \mu\text{H}$, determináns kb. $1772\ \mu\text{H}^2$, a 7.7. alfejezet referencia-bejárásával való összevetést és a $(0,\pm160\ \text{A})$ szomszédsági interpoláció hatását a 7.7. alfejezet részletezi).
 
 ![8-1. ábra: A teljes fluxustérképre épülő szenzor nélküli szabályozási architektúra és jelút](<../abrak/figures/chapter8/fig_8_1_full_lut_architecture.png>)
 
@@ -652,11 +652,11 @@ A 12-4. táblázat tizenkét kiinduló korlátját a 8-2. táblázat öt csoport
 | 12. Időzítési kétértelműség | Cikluskezdeti pillanatkép, rögzített hívási sorrend | 12-3. táblázat és 10.2. alfejezet | A mérés és az objektumfájlok verzióazonossága nem bizonyított |
 
 
-**Korlátok.** Az eredmények az egyes vizsgálatok érvényességi körén belül értékelhetők (9–10. fejezet). A szögtagok, a $g_6$, a $\phi_6$, a $w_{Id}$ középpontja és szélessége, a (8.23)–(8.24) küszöbei és erősítései, valamint a Super-Twisting erősítések empirikusan illesztettek. Az illesztés felvételeinek, eljárásának és maradék hibájának jegyzéke nem áll rendelkezésre, ezért a 10. fejezet felvételeinek az illesztéstől való függetlensége nem állítható, és az azonos adatokon megfigyelt javulás nem önálló validáció. Nem bizonyított a szögtagok fizikai mechanizmusa, a fluxustérkép egzakt Jacobi-mátrixával való azonosság, a prediktor simasága és a megfigyelő teljes üzemi tartományú stabilitása. A küszöböket és hangolási paramétereket a 8-3. táblázat gyűjti össze (a próbapadi kalibrációval egyezően, a külön jelölt MIL-sorok kivételével).
+**Korlátok.** Az eredmények az egyes vizsgálatok érvényességi körén belül értékelhetők (9–10. fejezet). A szögtagok, a $g_6$, a $\phi_6$, a $w_{Id}$ középpontja és szélessége, a (8.23)–(8.24) küszöbei és erősítései, valamint a Super-Twisting erősítések empirikusan illesztettek. Az empirikus paraméterek hangolása az első mérési sorozat alapfelvételein történt, ezért a rögzített paraméterekkel végzett ellenőrzést a második, $100\ \mu\text{s}$-os mérési kampány és az öt szabványos vezetési ciklus (10.2–10.5. alfejezet) adja. Nem bizonyított a szögtagok fizikai mechanizmusa, a fluxustérkép egzakt Jacobi-mátrixával való azonosság, a prediktor simasága és a megfigyelő teljes üzemi tartományú stabilitása. A küszöböket és hangolási paramétereket a 8-3. táblázat gyűjti össze (a próbapadi kalibrációval egyezően, a külön jelölt MIL-sorok kivételével).
 
 **8-3. táblázat: A hangolási küszöbök és paraméterek összefoglalása.**
 
-| Paraméter | Érték | Szerep, ok | Alfejezet |
+| Paraméter | Érték | Szerep, ok | Pont |
 |:---|:---|:---|:---|
 | Sebességhiszterézis | $300\ /\ 400\ \text{min}^{-1}$ | HFI $\leftrightarrow$ SMO váltási határok az ismételt kapcsolgatás ellen | 8.5.1. |
 | Átváltási előtöltés, ugrásküszöb | $N_{\mathrm{warm}}=8$ ($0{,}8\ \text{ms}$), $30^\circ$ | Előzménytár-feltöltés visszaváltáskor, $>30^\circ$ SMO-ugrásnál újrazárás | 8.5.2. |

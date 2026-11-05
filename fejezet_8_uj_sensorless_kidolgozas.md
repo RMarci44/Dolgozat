@@ -73,7 +73,7 @@ Amennyiben egy jelölt munkapontban a (8.3) feltétel sérül, vagy az áramvekt
 
 A 6.6.5. alfejezet 6-6. táblázata szerint a forgó mérési eljárással azonosított nyers átlagos differenciális induktivitástáblákban az $\bar L_{dq}$ és $\bar L_{qd}$ kereszttagok között szisztematikus különbség jelentkezett. Ez a (6.43) feltételes diagnosztikai értelmezésében összeegyeztethető az ohmos és inverteres feszültségmodell maradó eltérésével; az egyedi fizikai ok azonosítása további vizsgálatot igényel. Konzervatív mágneses koenergia-függvény ($W_{\mathrm{co}}(i_d,i_q)$) esetén azonban a Schwarz-tétel értelmében a kereszttagoknak meg kell egyezniük ($L_{dq}=\partial^2 W_{\mathrm{co}}/\partial i_d\partial i_q=L_{qd}$) [[39]](https://doi.org/10.1109/TIA.2003.816538), [[57]](https://doi.org/10.1109/CDC.2014.7040330). Az $i_q=0\ \text{A}$ tengely környezetében, illetve nagy áramoknál alkalmazott szögkorrekció empirikus kalibráció. A nyers $d$-irányú fluxustábla lokális görbületéhez, illetve a $2{,}5\ \text{kHz}$-es HFI-vivőfrekvencián feltételezett vaslemezbeli örvényáramú árnyékoláshoz kapcsolt fizikai értelmezés független frekvenciafüggő mérésre váró hipotézis.
 
-A kalibrációhoz felhasznált és az értékelésre fenntartott adatok függetlensége az archivált információkból nem állapítható meg minden paraméterre. Az ugyanazon adatokon megfigyelt javulás ezért nem tekinthető önálló validációnak: ehhez a paraméterek rögzítése után külön mérési sorozaton és új munkapontokon kell a modellt ellenőrizni.
+Az empirikus paraméterek hangolása az első mérési sorozat alapfelvételein történt, a rögzített paraméterekkel végzett független ellenőrzést pedig a második, $100\ \mu\text{s}$-os mérési kampány és az öt szabványos EPS vezetési ciklus (10.2–10.5. alfejezet) adja.
 
 A táblázati előfeldolgozás ezért egy sima mezőgyengítési súlyfüggvényt ($w_{Id}$) vezet be, amely az üzemi tartományban ($i_d > -150\ \text{A}$) egységnyihez közeli, a szélső peremtartományon pedig zérushoz tart:
 
@@ -453,10 +453,9 @@ $$
 \begin{aligned}
 \mathbf i_{dq}&=\mathbf R(\theta_c)^T\frac{\mathbf i_0+\mathbf i_1}{2},
 \qquad
-\mathbf g_{dq}
-=0{,}25\,\mathbf R(\theta_c)^T\frac{\mathbf i_0-\mathbf i_1}{T_s}
-+0{,}75\,\omega\mathbf J\mathbf i_{dq},\\
-\mathbf u_L&=\mathbf L\mathbf g_{dq},
+\dot{\mathbf i}_{dq}
+=\mathbf R(\theta_c)^T\frac{\mathbf i_0-\mathbf i_1}{T_s},\\
+\mathbf u_L&=\mathbf L\dot{\mathbf i}_{dq},
 \qquad
 \mathbf v(\theta_c)
 =\mathbf R(\theta_c)\bigl[\mathbf u_L+\omega(\boldsymbol\lambda^\perp-\mathbf L\mathbf J\mathbf i_{dq})\bigr].
@@ -464,12 +463,12 @@ $$
 \tag{8.27}
 $$
 
-A $\mathbf g_{dq}$ segédmennyiség nem a forgó rendszerű áram valódi időderiváltja. A középponti differenciaközelítésben $\dot{\mathbf i}_{dq,\mathrm{phys}}\approx\mathbf R(\theta_c)^T(\mathbf i_0-\mathbf i_1)/T_s-\omega\mathbf J\mathbf i_{dq}$, ezért $\mathbf g_{dq}\approx0{,}25\,\dot{\mathbf i}_{dq,\mathrm{phys}}+\omega\mathbf J\mathbf i_{dq}$. Ezt a (8.27) utolsó sorába helyettesítve $\mathbf v(\theta_c)\approx\mathbf R(\theta_c)[0{,}25\,\mathbf L\dot{\mathbf i}_{dq,\mathrm{phys}}+\omega\boldsymbol\lambda^\perp]$ adódik. A súlyozás tehát a diszkrét áramdifferencia zaját mérsékli, de a valódi áramtranziens induktív feszültségét is negyedére súlyozza; ez kalibrált modellkompromisszum, nem a teljes tranziens feszültségegyenlet egzakt átalakítása. Állandó $dq$ áram mellett a forgási tag megmarad. A középső jelöltnél ($D>D_{\min}$ esetén) az álló rendszerű differenciális induktivitás-mátrix és az induktív feszültségvektor:
+Itt $\dot{\mathbf i}_{dq}$ az állórészi áramlépés ($\mathbf i_0-\mathbf i_1$) középszöggel forgatott koordináta-rendszerbe vetített értéke. Mivel $\dot{\mathbf i}_{dq}\approx\dot{\mathbf i}_{dq,\mathrm{phys}}+\omega\mathbf J\mathbf i_{dq}$, a (8.27) utolsó sora $\mathbf v(\theta_c)\approx\mathbf R(\theta_c)[\mathbf L\dot{\mathbf i}_{dq,\mathrm{phys}}+\omega\boldsymbol\lambda^\perp]$ alakban közvetlenül megadja a teljes nem-ohmos (induktív és forgási) modellfeszültséget (egy közbenső kísérleti változatban vizsgált $0{,}25$-ös áramderivált-csillapítást a végleges megvalósítás a $25\ \text{N}\,\text{m}$-es tranziens követés érdekében elhagyta, lásd 12.7.5. alfejezet). A középső jelöltnél ($D>D_{\min}$ esetén) az álló rendszerű differenciális induktivitás-mátrix és az induktív feszültségvektor:
 
 $$
 \mathbf B=\frac{\mathbf R(\theta_c)\mathbf L\mathbf R(\theta_c)^T}{T_s},
 \qquad
-\mathbf u_{L,\alpha\beta}=\mathbf R(\theta_c)\mathbf u_L.
+\mathbf u_{L,\alpha\beta}=\mathbf R(\theta_c)\mathbf u_L=\mathbf B(\mathbf i_0-\mathbf i_1).
 \tag{8.28}
 $$
 
@@ -491,26 +490,26 @@ f'(e_x)&=\frac{\bigl(K_1\sqrt{|e_x|}+K_2 T_s\bigr)\bigl(1-\sigma(e_x)^2\bigr)+\f
 \tag{8.29}
 $$
 
-Mivel az álló $\alpha\beta$ koordináta-rendszerben az indukált feszültség vektora $\omega$ szögsebességgel forog, a Super-Twisting algoritmus $\mathbf z$ integrátorállapotát minden időlépésben előre kell forgatni $\omega T_s$ szöggel [[14]](https://doi.org/10.1109/TIE.2019.2952824). Az egyszerű explicit Euler-forgatás ($(\mathbf I+\omega T_s\mathbf J)\mathbf z$) minden lépésben $\sqrt{1+(\omega T_s)^2}>1$ arányban növeli a vektor hosszát, ami magas fordulatszámon ($\pm 4000\ \text{min}^{-1}$) mesterséges amplitúdónövekedést és fázishibát okozna (8-4. ábra (b) panel). Ehelyett az implicit megfigyelőlépés a másodrendű, egzaktul ortogonális (normatartó, $\|\mathbf z_r\|=\|\mathbf z\|$) **Cayley-forgatást** alkalmazza $h=\frac{1}{2}\omega T_s$ paraméterrel:
+Mivel az álló $\alpha\beta$ koordináta-rendszerben az indukált feszültség vektora $\omega$ szögsebességgel forog, a Super-Twisting algoritmus $\mathbf z$ integrátorállapotát minden időlépésben előre kell forgatni $\omega T_s$ szöggel [[14]](https://doi.org/10.1109/TIE.2019.2952824). Az egyszerű explicit Euler-forgatás ($(\mathbf I+\omega T_s\mathbf J)\mathbf z$) minden lépésben $\sqrt{1+(\omega T_s)^2}>1$ arányban növeli a vektor hosszát, ami magas fordulatszámon ($\pm 4000\ \text{min}^{-1}$) mesterséges amplitúdónövekedést és fázishibát okozna (8-4. ábra (b) panel). Ehelyett az implicit megfigyelőlépés a másodrendű, egzaktul ortogonális (normatartó, $\|\mathbf z_r\|=\|\mathbf z\|$) **Cayley-forgatást** alkalmazza $\chi=\frac{1}{2}\omega T_s$ paraméterrel:
 
 $$
 \mathbf z_r
-=\bigl(\mathbf I-h\mathbf J\bigr)^{-1}\bigl(\mathbf I+h\mathbf J\bigr)\mathbf z
-=\frac{1}{1+h^2}
+=\bigl(\mathbf I-\chi\mathbf J\bigr)^{-1}\bigl(\mathbf I+\chi\mathbf J\bigr)\mathbf z
+=\frac{1}{1+\chi^2}
 \begin{bmatrix}
-1-h^2 & -2h\\
-2h & 1-h^2
+1-\chi^2 & -2\chi\\
+2\chi & 1-\chi^2
 \end{bmatrix}
 \mathbf z.
 \tag{8.30}
 $$
 
-Az $\mathbf e=\hat{\mathbf i}^+-\mathbf i_0$ új áramhibára felírt implicit trapéz-diszkretizált megfigyelőegyenlet a $\bar{\mathbf u}=(1-w_u)\mathbf u_2+w_u\mathbf u_1$ feszültséggel és az $\mathbf A_o=\mathbf B+\frac{1}{2}R_s\mathbf I$ mátrixszal:
+Az $\mathbf e=\hat{\mathbf i}^+-\mathbf i_0$ új áramhibára ($\hat{\mathbf i}^+-\hat{\mathbf i}=\mathbf e-(\hat{\mathbf i}-\mathbf i_0)$ helyettesítéssel) felírt implicit megfigyelőegyenlet az $\bar{\mathbf u}=(1-w_u)\mathbf u_2+w_u\mathbf u_1$ feszültséggel és az $\mathbf A_o=\mathbf B+\frac{1}{2}R_s\mathbf I$ mátrixszal:
 
 $$
 \mathbf A_o\mathbf e+\mathbf f(\mathbf e)=\mathbf b,
 \qquad
-\mathbf b=\mathbf B(\hat{\mathbf i}-\mathbf i_1)-\mathbf u_{L,\alpha\beta}+\bar{\mathbf u}-\frac{1}{2}R_s(\hat{\mathbf i}+\mathbf i_0)-\mathbf z_r.
+\mathbf b=\mathbf B(\hat{\mathbf i}-\mathbf i_0)+\bar{\mathbf u}-\frac{1}{2}R_s(\hat{\mathbf i}+\mathbf i_0)-\mathbf z_r.
 \tag{8.31}
 $$
 
