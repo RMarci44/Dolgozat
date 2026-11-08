@@ -1,12 +1,10 @@
 # 6. Automatikus motorparaméter- és fluxusazonosítás
 
-A fluxusalapú motorleírás kísérleti meghatározásának célja az ohmos feszültségesés, a permanensmágneses alapfluxus és a terhelésfüggő fluxuskapcsolódás elkülönítése. A kisáramú paraméterek önmagukban nem írják le a telítődő motor nagyáramú viselkedését, ezért az azonosítás a szögátlagolt fluxusfelületekre és a 2., 4. és 6. villamos szögrend együtthatóira is kiterjed.
+A kezdeti szenzor nélküli helyzetbecslési kísérletek (7. fejezet) egyik legfőbb korlátja a pontos motorparaméterek hiánya volt: az adatlapi, kisáramú állandók nem írták le a szervokormány-motor nagyáramú mágneses telítődését és kereszttelítődését. Az automatikus azonosítás kidolgozásának elsődleges célja ezért egy olyan kísérleti adatbázis létrehozása volt, amelyre a pontos feszültség-előrecsatolású mezőorientált szabályozás (5.2.3. alfejezet) és a továbbfejlesztett szenzor nélküli helyzetbecslő (8. fejezet) közös paramétertáblaként épülhet.
 
 ## 6.1. Mérési elv és feltételek
 
-A vizsgálat az egyik háromfázisú tekercsrendszer amplitúdóinvariáns $dq$ mennyiségeit használja. Az ellenállásmérést klímakamrában, az alapfluxus meghatározását külső hajtással forgatott motor üresjárási feszültségéből, a terhelt fluxusazonosítást pedig fordulatszámot tartó próbapadon végezték.
-
-A mágneses leírásban a szögátlagolt fluxus és a térbeli felharmonikusok egyaránt az árammunkaponttól függenek:
+Az 5.1.3. alfejezetben bevezetett motorleírásban a forgórészhez kötött fluxuskapcsolódás a szögátlagolt alapfelületből és a $\mathcal H=\{2,4,6\}$ rendű térbeli felharmonikusokból épül fel:
 
 $$
 \boldsymbol\lambda_{dq}(\mathbf i_{dq},\theta_e)
@@ -16,11 +14,11 @@ $$
 \mathbf a_h(\mathbf i_{dq})\cos(h\theta_e)
 +\mathbf b_h(\mathbf i_{dq})\sin(h\theta_e)
 \right],
-\qquad \mathcal H=\{2,4,6\}.
+\qquad \mathcal H=\{2,4,6\},
 \tag{6.1}
 $$
 
-A kisjelű áramválaszt a fluxuskapcsolódás áram szerinti Jacobi-mátrixa határozza meg:
+amelyből a kisjelű áramválaszt meghatározó differenciális induktivitásmátrix a fluxustérkép áram szerinti Jacobi-mátrixaként adódik:
 
 $$
 \mathbf L_{dq}
@@ -30,50 +28,54 @@ $$
 \tag{6.2}
 $$
 
-A fluxustérképes kísérleti módszerekben a munkapont-előállítás és a kiértékelés feszültségmodellje egyaránt meghatározó [[60]](https://doi.org/10.1109/TPEL.2018.2856589). Az inverter nemlinearitása és az ellenállás bizonytalansága közvetlenül torzítja az azonosított fluxustérképet [[65]](https://doi.org/10.1109/TII.2017.2722470), a dinamikus modellazonosítás pedig a térképet az állandósult munkapontos méréstől eltérő gerjesztéssel is előállíthatja [[64]](https://doi.org/10.1109/TEC.2017.2704114). Beágyazott mágneses szinkronmotorhoz (IPMSM) a feszültségegyenletből kiinduló eljárás is ismert, amely a telítődést és a térbeli felharmonikusokat figyelembe veszi, az inverter nemlinearitását pedig felvett keresőtáblával kompenzálja [[98]](https://doi.org/10.1109/TPEL.2021.3084558).
+Egy adott $(i_d,i_q)$ munkapontban tehát két átlagfluxus-komponenst ($\bar\lambda_d,\bar\lambda_q$) és rendenként négy (összesen tizenkét) felharmonikus Fourier-együtthatót kell kísérletileg meghatározni. Mivel a (6.1) fluxus a kapocsfeszültségből csak az ohmos feszültségesés levonása után számítható ki, az azonosítás három egymásra épülő lépésből áll: először klímakamrás mérés határozza meg a fázisellenállást és annak hőmérsékletfüggését, majd külső hajtással forgatott motor üresjárási feszültségéből ellenőrizhető a zérus áramú $\Psi_{PM}$ alapfluxus (6.2. alfejezet), végül fordulatszámot tartó próbapadon történik a terhelésfüggő átlagos és harmonikus fluxustáblák azonosítása (6.3–6.4. alfejezet).
 
-Szabadon forgatható tengelynél a táblák külön mérőpad nélkül, váltakozó gyorsítási és lassítási sorozattal is azonosíthatók, az állórészfluxus és az ellenállás futás közbeni adaptálásával [[97]](https://doi.org/10.1109/TIA.2022.3151039). Az inverter feszültséghibája és a gép nemlineáris modellje rögzített forgórésznél, helyzetérzékelő nélkül, a mért fázisáramokból és a feszültségparancsokból együtt azonosítható [[99]](https://doi.org/10.1109/TEC.2023.3263353).
+A fluxustérképes kísérleti módszerekben a munkapont-előállítás és a kiértékelés feszültségmodellje egyaránt meghatározó [[60]](https://doi.org/10.1109/TPEL.2018.2856589). Az állórész-ellenállás bizonytalansága és az inverter nemlinearitása közvetlenül torzítja a visszaszámított fluxust [[65]](https://doi.org/10.1109/TII.2017.2722470), ezért az IPMSM-azonosítási eljárások a telítődés és a térbeli felharmonikusok mellett az inverter feszültséghibáját is kompenzálják [[98]](https://doi.org/10.1109/TPEL.2021.3084558), vagy a géppel együtt azonosítják [[99]](https://doi.org/10.1109/TEC.2023.3263353). Szabadon forgó tengelynél a térkép gyorsítási–fékezési sorozattal is felvehető [[64]](https://doi.org/10.1109/TEC.2017.2704114), [[97]](https://doi.org/10.1109/TIA.2022.3151039), próbapadon azonban a külső terhelőgéppel állandó fordulatszámon tartott mérés [[63]](https://doi.org/10.1109/TIA.2013.2258876) lehetővé teszi az egyes $(i_d^*,i_q^*)$ rácspontok stacionárius kiértékelését.
 
-Az elrendezés Armando és munkatársai állandó fordulatszámú méréséhez áll közel [[63]](https://doi.org/10.1109/TIA.2013.2258876), de az áramot nem szabályozó állítja be: a becsült fluxusból képzett feszültségparancs hozza létre a munkapontot, az előírt és mért áram különbsége pedig módosítja a fluxusbecslést.
+A dolgozatban alkalmazott automatikus eljárás mérési elrendezése Armando és munkatársai állandó fordulatszámú módszeréhez [[63]](https://doi.org/10.1109/TIA.2013.2258876) áll közel, a munkapont beállítása azonban fordított (inverz) elven működik. Zárt hurkú PI-áramszabályozó helyett közvetlenül a keresett fluxustábla aktuális becsléséből ($\hat{\boldsymbol\lambda}_{dq}$) áll elő az előrecsatolt feszültségparancs: ha a becsült fluxus még pontatlan, a motorban kialakuló $\mathbf i_{dq}$ áram eltér az előírt $\mathbf i_{dq}^*$ céláramtól. Az algoritmus ebből az $\mathbf e_I=\mathbf i_{dq}^*-\mathbf i_{dq}$ áramhibából módosítja iteratívan az átlagos fluxusbecslést (majd a periodikus áramhibából a felharmonikus együtthatókat) mindaddig, amíg a tisztán előrecsatolt feszültségparancs létre nem hozza a kívánt árammunkapontot.
 
-A tárolórács $18\times27$ pontos, tartományai $i_d=-260\ldots80\ \text{A}$ és $i_q=-260\ldots260\ \text{A}$, lépésköze $20\ \text{A}$. A fő mérési tartomány $246$ kijelölt pontból áll. Minden pontnál áramrámpa, beállás, átlagfluxus-, majd harmonikus azonosítás következik, szükség esetén hűtési szakasszal. A harmonikus szakasz $15\ \text{A}$-nél nagyobb céláramvektornál fut, ezen a rácson csak a zérus áramú pontot zárja ki.
-
-A mintavételi ciklus $100\ \mu\text{s}$, négy póluspár és $1000\ \text{min}^{-1}$ mellett a három villamos periódust átfogó harmonikus ablak közel $45\ \text{ms}$.
+A tárolórács az egyik háromfázisú tekercsrendszer amplitúdóinvariáns $dq$ koordinátáiban $18\times27$ ($486$) rácspontból áll ($i_d=-260\ldots80\ \text{A}$ és $i_q=-260\ldots260\ \text{A}$, $20\ \text{A}$ lépésközzel), amelyből az áramkorláton belülre eső üzemi tartomány $246$ mért munkapontot tartalmaz. Minden kijelölt rácspontban áramrámpa, állandósult beállás, átlagfluxus-korrekció, majd a $(0\ \text{A},0\ \text{A})$ zérus áramú pont kivételével a térbeli felharmonikusok azonosítása fut le, nagy áramoknál közbeiktatott hűtési szakaszokkal. A $T_s=100\ \mu\text{s}$-os mintavételi periódus és $1000\ \text{min}^{-1}$ fordulatszám ($p=4$) mellett a három villamos periódust átfogó harmonikus kiértékelési ablak hossza $45\ \text{ms}$ ($450$ minta).
 
 ## 6.2. Ellenállás és permanensmágneses alapfluxus
 
-Két motor mindkét tekercsrendszerén, termikus beállás után három vonali ellenállást mértek négyvezetékes (Kelvin) elrendezésben, Gossen Metrawatt METRAHIT IM XTRA milliohmos műszerrel, $200\ \text{mA}$ mérőárammal ($30\ \text{m}\Omega$-os méréshatár, 6-1. ábra). Csillagkapcsolásnál például $R_A=(R_{AB}+R_{CA}-R_{BC})/2$, a három fázis átlaga pedig $(R_{AB}+R_{BC}+R_{CA})/6$.
+**Klímakamrás ellenállásmérés és hőmérsékletfüggés.**
 
-![6-1. ábra: A vonali ellenállás mérése](<../abrak/figures/chapter6/fig_6_2a_resistance_measurement_photograph.png>)
+Mivel a vizsgált motor fázisellenállása mindössze néhány milliohm, a mérővezetékek és a csatlakozások átmeneti ellenállásának kiküszöbölése négyvezetékes (Kelvin) elrendezést igényel, amelyhez Gossen Metrawatt METRAHIT IM XTRA milliohmos műszer szolgált ($200\ \text{mA}$ mérőáram, $30\ \text{m}\Omega$-os méréshatár, 6-1. ábra) [[60]](https://doi.org/10.1109/TPEL.2018.2856589). A klímakamrás vizsgálat két motor mindkét háromfázisú tekercsrendszerén, azaz hőmérsékletenként összesen $12$ fázison, teljes termikus beállás után rögzítette a kivezetések közötti vonali ellenállásokat $-40\,{}^\circ\text{C}$, $22\,{}^\circ\text{C}$ és $85\,{}^\circ\text{C}$ hőmérsékleten. Mivel a tekercsrendszerek csillagpontja kívülről nem hozzáférhető, a mért $R_{AB}=R_A+R_B$, $R_{BC}=R_B+R_C$ és $R_{CA}=R_C+R_A$ vonali értékekből az egyes fázisellenállások $R_A=(R_{AB}+R_{CA}-R_{BC})/2$ alakban, a három fázis átlaga pedig $\bar R_s=(R_{AB}+R_{BC}+R_{CA})/6$ szerint számítható [[15]](https://doi.org/10.1002/9781118524336).
 
-*6-1. ábra: A vonali ellenállás négyvezetékes (Kelvin) mérése: a két szervokormány-motor és a műszer, kijelzőjén $13{,}03\ \text{m}\Omega$ vonali ellenállással.*
+![6-1. ábra: A vonali ellenállás négyvezetékes mérésének sematikus elrendezése](<../abrak/figures/chapter6/fig_6_1_kelvin_measurement_schematic.png>)
+
+*6-1. ábra: A vonali ellenállás négyvezetékes (Kelvin) mérésének sematikus elrendezése.*
 
 **6-1. táblázat: A klímakamrás mérés összevont fázisellenállásai és szórása.**
 
 | Hőmérséklet | Fázisértékek száma | Átlag | Szórás (12 fázisérték) |
 |:---:|:---:|:---:|:---:|
-| $-40\,{}^\circ\text{C}$ | 12 | $4{,}966\ \text{m}\Omega$ | $0{,}067\ \text{m}\Omega$ |
-| $22\,{}^\circ\text{C}$ | 12 | $6{,}467\ \text{m}\Omega$ | $0{,}038\ \text{m}\Omega$ |
-| $85\,{}^\circ\text{C}$ | 12 | $7{,}799\ \text{m}\Omega$ | $0{,}060\ \text{m}\Omega$ |
+| $-40\,{}^\circ\text{C}$ | 12 | $4{,}966\ \text{m}\Omega$ | $0{,}072\ \text{m}\Omega$ |
+| $22\,{}^\circ\text{C}$ | 12 | $6{,}467\ \text{m}\Omega$ | $0{,}045\ \text{m}\Omega$ |
+| $85\,{}^\circ\text{C}$ | 12 | $7{,}799\ \text{m}\Omega$ | $0{,}075\ \text{m}\Omega$ |
 
-A 6-1. táblázat három átlagára illesztett egyenes $22\,{}^\circ\text{C}$-on $6{,}403\ \text{m}\Omega$ értéket és $22{,}66\ \mu\Omega/\text{K}$ meredekséget ad ($R^2=0{,}9985$). Az azonosítóban alkalmazott $6{,}43\ \text{m}\Omega$ referencia és $22{,}4\ \mu\Omega/\text{K}$ meredekség a korábbi, kerekített regresszióból ($R_s(T)=0{,}0224\,T+5{,}94\ \text{m}\Omega$) származik ($0{,}4\%$ és $1{,}1\%$ eltérés). A gyártói adatlap $20\,{}^\circ\text{C}$-ra $6{,}19\ \text{m}\Omega$ fázisellenállást és $0{,}393\ \%/\text{K}$ hőfoktényezőt ad meg ($22\,{}^\circ\text{C}$-on $6{,}239\ \text{m}\Omega$, a mért átlagtól $3{,}7\%$, az illesztéstől $2{,}6\%$ eltéréssel). A szakaszonkénti meredekség $-40\ldots22\,{}^\circ\text{C}$ között $24{,}2$, $22\ldots85\,{}^\circ\text{C}$ között $21{,}1\ \mu\Omega/\text{K}$ ($-13\%$), szemben az adatlapi $24{,}3\ \mu\Omega/\text{K}$-nel (B típusú bizonytalanság: 6.3. alfejezet).
+A 6-1. táblázat három hőmérsékleti pontjára illesztett lineáris modell alapján a motor fázisellenállása a szoftverben ($R^2=0{,}9985$, 6-2. ábra):
+
+$$
+R_s(T)=R_{s,22}+\beta_s(T-22\,{}^\circ\text{C}),
+\qquad
+R_{s,22}=6{,}43\ \text{m}\Omega,
+\qquad
+\beta_s=22{,}4\ \mu\Omega/\text{K}.
+\tag{6.5}
+$$
+
+A fázisellenállás $-40\,{}^\circ\text{C}$ és $85\,{}^\circ\text{C}$ között mintegy $57\%$-kal nő, ezért az állandó szobahőmérsékleti ellenállással számoló feszültségmodell a teljes üzemi hőmérséklet-tartományban nem elegendő.
 
 ![6-2. ábra: Az állórész-ellenállás hőmérsékletfüggése a klímakamrás mérésből](<../abrak/figures/chapter6/fig_6_resistance_temperature.png>)
 
-*6-2. ábra: Az állórész-ellenállás hőmérsékletfüggése a klímakamrás mérésből. A színes pontok az egyes motorok és tekercsrendszerek fázisátlagait jelölik (a jelmagyarázat sorszámmal azonosítja őket). A hibasáv a fázisértékek szórása, az egyenes a három összevont hőmérsékleti átlagra illesztett modell, a rombusz az azonosító $22\,{}^\circ\text{C}$-os referenciája.*
+*6-2. ábra: Az állórész-ellenállás hőmérsékletfüggése a klímakamrás mérésből. A pontok hőmérsékletenként 12 fázisérték átlagát, a hibasávok ezek mintaszórását jelölik. Az egyenes a három hőmérsékleti átlagra illesztett modell.*
 
-Az azonosító teljes ohmos modellje $R_\Sigma=R_s+R_{\mathrm{csatl}}+R_{\mathrm{FET}}$: a csatlakozási tag $0{,}60\ \text{m}\Omega$ ($22\,{}^\circ\text{C}$), a félvezető-tag $0{,}80\ \text{m}\Omega$ ($25\,{}^\circ\text{C}$, adatlapi maximum), az eredő $22\,{}^\circ\text{C}$-on $7{,}821\ \text{m}\Omega$. A két tag meredeksége ($0{,}78$ és $3{,}0\ \mu\Omega/\text{K}$) a kezdeti $0{,}20\ \text{m}\Omega$ csatlakozási ellenállásból ($0{,}39\ \%/\text{K}$-nel) és a tipikus $0{,}60\ \text{m}\Omega$ félvezető-ellenállásból ($0{,}50\ \%/\text{K}$-nel) származik (az emelt alapértékekhez tartozó $2{,}34$ és $4{,}0\ \mu\Omega/\text{K}$-hez képest $85\,{}^\circ\text{C}$-on $0{,}16\ \text{m}\Omega$ az eltérés). Az üzemi kompenzáció a két kártyahőmérséklet-jel maximumát $0{,}125$ szűrőegyütthatóval használja. A négy fázisellenállás-értéket a 6-2. táblázat különíti el.
+A próbapadi azonosítás és a szabályozás során az inverter kapocsfeszültsége és a motor belső indukált feszültsége között a tekercsellenálláson ($R_s$) túl a kábelcsatlakozások ($R_{\mathrm{csatl}}=0{,}60\ \text{m}\Omega$, $0{,}78\ \mu\Omega/\text{K}$) és a félvezető-híd ($R_{\mathrm{FET}}=0{,}80\ \text{m}\Omega$, $3{,}0\ \mu\Omega/\text{K}$) vezetési ellenállása is feszültségesést okoz. A feszültségmodell ezért a három tag hőmérsékletfüggő összegét, az $R_\Sigma(T)=R_s(T)+R_{\mathrm{csatl}}(T)+R_{\mathrm{FET}}(T)$ eredő ellenállást használja (a két végfok-hőmérsékletjel szűrt maximumával számítva), amelynek $22\,{}^\circ\text{C}$-os értéke $7{,}82\ \text{m}\Omega$.
 
-**6-2. táblázat: A dolgozatban használt fázisellenállás-értékek ($22\,{}^\circ\text{C}$-on).**
+**Üresjárási feszültségmérés és permanensmágneses alapfluxus.**
 
-| Érték | Jelentés | Hol szerepel |
-|:---:|:---|:---|
-| $6{,}467\ \text{m}\Omega$ | A klímakamrás mért átlag (12 fázisérték) | 6-1. táblázat |
-| $6{,}43\ \text{m}\Omega$ | Az azonosító állórészmodelljének referenciája | 6.2. alfejezet, 5.1.1. alfejezet |
-| $7{,}64\ \text{m}\Omega$ | A szabályozóváltozat kalibrált fázisellenállása (csatlakozásokkal és félvezető-híddal) | 5.1.1. alfejezet, szimulációs modell |
-| $7{,}821\ \text{m}\Omega$ | Az azonosító teljes ohmos modellje, $R_\Sigma=R_s+R_{\mathrm{csatl}}+R_{\mathrm{FET}}$ | 6.2. alfejezet |
-
-Üresjárásban az alapfluxus a feszültség alapkomponenséből számítható:
+Nyitott kapcsú ($i_d=i_q=0$), külső hajtással forgatott motor esetén a (5.36) feszültségegyenlet alapharmonikus összetevője $u_{q,1}=\omega_e\Psi_{\mathrm{PM}}$ alakra egyszerűsödik, így az állandómágneses alapfluxus az üresjárási vonali feszültség alapharmonikus csúcsértékéből ($E_{1,\mathrm{LL,pk}}$) vagy effektív értékéből ($E_{1,\mathrm{LL,rms}}$) közvetlenül számítható [[15]](https://doi.org/10.1002/9781118524336), [[60]](https://doi.org/10.1109/TPEL.2018.2856589):
 
 $$
 \Psi_{\mathrm{PM}}
@@ -137,9 +139,9 @@ $$
 
 Az áramhiba csökkenése ezért a választott feszültségmodellhez illeszkedő fluxust jelent, nem feltétlenül torzítatlan mágneses karakterisztikát.
 
-**Mérési bizonytalanság.** A B típusú becslés a mérőlánc ismert korlátaiból készül, egyenletes eloszlást feltételezve ($u=a/\sqrt3$, kiterjesztve $U=2u$), és nem azonos az ismételhetőségi szórással (6.2. alfejezet). A 6-3. táblázat csak ismert bemenetekkel számol, ezért az eredmény alsó becslés. Az áramhiba a (6.17) szerint $\Delta\boldsymbol\lambda\approx\mathbf S^{-1}\delta\mathbf i$ módon, az ellenállás hibája a (6.19) szerint épül be a fluxusba. A (6.10) feszültségegyensúlyból $\mathbf S^{-1}\approx\mathbf L_{dq}-(R_\Sigma/\omega_e)\mathbf J$, így $1000\ \text{min}^{-1}$-en ($L_{qq,\max}=108\ \mu\text{H}$, $R_\Sigma/\omega_e\approx19\ \mu\text{H}$) az $\|\mathbf S^{-1}\|\approx0{,}11\ \text{mH}$ közelítés adódik.
+**Mérési bizonytalanság.** A B típusú becslés a mérőlánc ismert korlátaiból készül, egyenletes eloszlást feltételezve ($u=a/\sqrt3$, kiterjesztve $U=2u$), és nem azonos az ismételhetőségi szórással (6.2. alfejezet). A 6-2. táblázat csak ismert bemenetekkel számol, ezért az eredmény alsó becslés. Az áramhiba a (6.17) szerint $\Delta\boldsymbol\lambda\approx\mathbf S^{-1}\delta\mathbf i$ módon, az ellenállás hibája a (6.19) szerint épül be a fluxusba. A (6.10) feszültségegyensúlyból $\mathbf S^{-1}\approx\mathbf L_{dq}-(R_\Sigma/\omega_e)\mathbf J$, így $1000\ \text{min}^{-1}$-en ($L_{qq,\max}=108\ \mu\text{H}$, $R_\Sigma/\omega_e\approx19\ \mu\text{H}$) az $\|\mathbf S^{-1}\|\approx0{,}11\ \text{mH}$ közelítés adódik.
 
-**6-3. táblázat: Az $R_s$ és a fluxuslépés B típusú bemenetei ($1000\ \text{min}^{-1}$, $i=260\ \text{A}$).**
+**6-2. táblázat: Az $R_s$ és a fluxuslépés B típusú bemenetei ($1000\ \text{min}^{-1}$, $i=260\ \text{A}$).**
 
 | Bemenet | Korlát $a$ | $u$ | Hatás, érzékenység |
 |:---|:---:|:---:|:---:|
@@ -206,7 +208,7 @@ E táblaváltozás nem az optimalizáló áramhibája, az ablakolt árammaradék
 
 A $d$ és $q$ komponens effektív eltérése a referencia-komponens közös pontokon számított effektív értékéhez ($8{,}7$, illetve $8{,}1\ \text{mWb}$) viszonyítva az I. sorozat $\pm1000\ \text{min}^{-1}$ iránypárjában $1{,}63\%$ és $1{,}79\%$, a II. sorozat negyedik bejárásának $1500$ és $1000\ \text{min}^{-1}$ párjában $1{,}73\%$ és $2{,}37\%$. Az eltérések a teljes mérési elrendezés érzékenységét jellemzik, az ellenállás, az inverter, a hőállapot és a kezdőérték hatását nem választják szét.
 
-A kereszttagok referencia-bejárásbeli átlagos különbsége $5{,}6\ \mu\text{H}$. Az egyenértékű ellenállás-eltérés a (6.19)-ből vezethető le. Az azonosított fluxus $\hat{\boldsymbol\lambda}=\boldsymbol\lambda-(\delta R/\omega_e)\mathbf J\mathbf i$, a számított tenzor ezért $\hat{\mathbf L}=\mathbf L-(\delta R/\omega_e)\mathbf J$, és $\hat L_{dq}-\hat L_{qd}=(L_{dq}-L_{qd})+2\delta R/\omega_e$. Reciprok tenzornál az első tag zérus, így domináns áramarányos feszültséghibát feltételezve:
+A kereszttagok referencia-bejárásbeli átlagos különbsége $5{,}6\ \mu\text{H}$. Az egyenértékű ellenállás-eltérés a (6.19)-ből vezethető le. Az azonosított fluxus $\hat{\boldsymbol\lambda}=\boldsymbol\lambda-(\delta R/\omega_e)\mathbf J\mathbf i$, a számított induktivitásmátrix ezért $\hat{\mathbf L}=\mathbf L-(\delta R/\omega_e)\mathbf J$, és $\hat L_{dq}-\hat L_{qd}=(L_{dq}-L_{qd})+2\delta R/\omega_e$. Reciprok mátrixnál az első tag zérus, így domináns áramarányos feszültséghibát feltételezve:
 
 $$
 \delta R_{\mathrm{eq}}
@@ -217,10 +219,11 @@ $$
 \tag{6.43}
 $$
 
-Az $\mathcal M$ a négy tenzorelem közös pontkészlete. A (6.19) szerinti $\delta R=R_{\mathrm{valós}}-R_{\mathrm{modell}}$ értelmezésben a kapott $+1{,}18\ \text{m}\Omega$ ($\omega_e=419\ \text{rad/s}$) azt jelenti, hogy a modell ellenállása kisebb a valósnál, vagyis a feszültségesés alulbecsült. Ez diagnosztikai jel, nem független ellenállásmérés. A II. sorozat másik sebességéhez képest közel $30\%$-os eltérés egyetlen állandó korrekció elégtelenségére utalhat, deriválási és mérési hiba is hozzájárulhat. Az azonosított térképek a munkapontfüggő viselkedés bemutatására alkalmasak, abszolút pontosságuk és harmonikus hiányaik külön kísérleti ellenőrzést igényelnek.
+Az $\mathcal M$ a négy mátrixelem közös pontkészlete. A (6.19) szerinti $\delta R=R_{\mathrm{valós}}-R_{\mathrm{modell}}$ értelmezésben a kapott $+1{,}18\ \text{m}\Omega$ ($\omega_e=419\ \text{rad/s}$) azt jelenti, hogy a modell ellenállása kisebb a valósnál, vagyis a feszültségesés alulbecsült. Ez diagnosztikai jel, nem független ellenállásmérés. A II. sorozat másik sebességéhez képest közel $30\%$-os eltérés egyetlen állandó korrekció elégtelenségére utalhat, deriválási és mérési hiba is hozzájárulhat. Az azonosított térképek a munkapontfüggő viselkedés bemutatására alkalmasak, abszolút pontosságuk és harmonikus hiányaik külön kísérleti ellenőrzést igényelnek.
 
 ## Irodalomjegyzék
 
+* **[[15]](https://doi.org/10.1002/9781118524336)** P. C. Krause, O. Wasynczuk, S. D. Sudhoff és S. Pekarek: *Analysis of Electric Machinery and Drive Systems*. 3. kiadás, IEEE Press / Wiley, 2013, doi: [10.1002/9781118524336](https://doi.org/10.1002/9781118524336).
 * **[[60]](https://doi.org/10.1109/TPEL.2018.2856589)** S. A. Odhano, P. Pescetto, H. A. A. Awan, M. Hinkkanen, G. Pellegrino és R. Bojoi: „Parameter Identification and Self-Commissioning in AC Motor Drives: A Technology Status Review”. *IEEE Transactions on Power Electronics*, 34(4), 3603–3614, 2019, doi: [10.1109/TPEL.2018.2856589](https://doi.org/10.1109/TPEL.2018.2856589).
 * **[[63]](https://doi.org/10.1109/TIA.2013.2258876)** E. Armando, R. I. Bojoi, P. Guglielmi, G. Pellegrino és M. Pastorelli: „Experimental Identification of the Magnetic Model of Synchronous Machines”. *IEEE Transactions on Industry Applications*, 49(5), 2116–2125, 2013, doi: [10.1109/TIA.2013.2258876](https://doi.org/10.1109/TIA.2013.2258876).
 * **[[64]](https://doi.org/10.1109/TEC.2017.2704114)** S. Hall, F. J. Márquez-Fernández és M. Alaküla: „Dynamic Magnetic Model Identification of Permanent Magnet Synchronous Machines”. *IEEE Transactions on Energy Conversion*, 32(4), 1367–1375, 2017.

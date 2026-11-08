@@ -228,7 +228,7 @@ $$
 
 ---
 
-## 8.3. A kis sebességű ág: teljes fluxus-LUT alapú nagyfrekvenciás injektálás
+## 8.3. A kis sebességű ág: teljes fluxustérképes nagyfrekvenciás injektálás
 
 ### 8.3.1. Forgó vivőinjektálás, bipoláris pólusimpulzus és harmadik differencia demoduláció
 
@@ -363,7 +363,7 @@ $$
 
 Amennyiben $S\le S_{\min}$, a hibajel és a gyorsulásállapot nullázódik ($e=0,\ a=0$), így a PLL nyílt hurkú sebességtartással halad át a lokális izotróp zónán ahelyett, hogy mérési zajra zárna rá.
 
-A HFI-szögkövetés egy harmadrendű (Type-3), gyorsulásbecslővel kiegészített fáziszárt hurkot valósít meg. Az $\alpha_q=0{,}05$ szűrési együtthatóval szűrt érzékenységből ($S_f$) és a $S_{\mathrm{lim}}=0{,}70\ \text{rad}^{-1}$, $S_{\mathrm{ref}}=0{,}45\ \text{rad}^{-1}$ referenciaértékekből a normált hibajelek és minőségi mutatók:
+A HFI-szögkövetés egy harmadrendű, gyorsulásbecslővel kiegészített fáziszárt hurkot valósít meg. Az $\alpha_q=0{,}05$ szűrési együtthatóval szűrt érzékenységből ($S_f$) és a $S_{\mathrm{lim}}=0{,}70\ \text{rad}^{-1}$, $S_{\mathrm{ref}}=0{,}45\ \text{rad}^{-1}$ referenciaértékekből a normált hibajelek és minőségi mutatók:
 
 $$
 \begin{aligned}
@@ -413,7 +413,7 @@ c^*&=v^*+K_Pe,\qquad
 \tag{8.24}
 $$
 
-A sebességintegrátor jelöltje az előző $a$ gyorsulásállapotot használja; a két integrátort a feltételes antiwindup együtt fogadja el vagy tartja meg. A Type-3 hurok pólusai a detektorérzékenységtől és az erősítésütemezéstől is függenek: a $K_P,K_I$ értékek mellett ezek ismerete is szükséges a sajátfrekvencia és a csillapítás meghatározásához.
+A sebességintegrátor jelöltje az előző $a$ gyorsulásállapotot használja; a két integrátort a feltételes antiwindup együtt fogadja el vagy tartja meg. A harmadrendű hurok pólusai a detektorérzékenységtől és az erősítésütemezéstől is függenek: a $K_P,K_I$ értékek mellett ezek ismerete is szükséges a sajátfrekvencia és a csillapítás meghatározásához.
 
 ### 8.3.4. Fésűszűrős energiaarányon alapuló pólusmegerősítés
 
@@ -441,7 +441,7 @@ A pólusazonosítás lezárulta után a rendszer megerősítettnek tekinti a pol
 
 ---
 
-## 8.4. A nagy sebességű ág: implicit teljes fluxus-LUT Super-Twisting megfigyelő
+## 8.4. A nagy sebességű ág: implicit teljes fluxustérképes Super-Twisting megfigyelő
 
 ### 8.4.1. Középponti nem-ohmos LUT feszültségmodell
 

@@ -1,6 +1,6 @@
 # 9. Szimulációs modellezés és MIL vizsgálatok
 
-Az 5–6. fejezet a motor mágneses leírását és a mezőorientált szabályozást (FOC), a 7–8. fejezet pedig a kiinduló és a teljes fluxustérképes hibrid helyzetbecslőt vezette le. A becslő nagyfrekvenciás jelinjektálásos (HFI) és csúszómódú megfigyelős (SMO) ágat kombinál. E fejezet azt vizsgálja, hogyan működik együtt a motor, a szabályozás és a becslő a többsebességű modell a hurokban (MIL) szimulációban.
+Az 5–6. fejezet a motor mágneses leírását és a mezőorientált szabályozást (FOC), a 7–8. fejezet pedig a kiinduló és a teljes fluxustérképes hibrid helyzetbecslőt vezette le. A becslő nagyfrekvenciás feszültséginjektálásos (HFI) és csúszómód megfigyelős (SMO) ágat kombinál. E fejezet azt vizsgálja, hogyan működik együtt a motor, a szabályozás és a becslő a többsebességű modell a hurokban (MIL) szimulációban.
 
 ## 9.1. A szimuláció szerepe és a teljes hajtáskörnyezet
 
@@ -57,11 +57,11 @@ i_q=\frac{\lambda_q}{L_q}.
 \tag{9.2}
 $$
 
-Az állandó paraméteres leírás csak az ideális alapdinamikát adja vissza, a főfluxus-telítődés, a kereszttelítődés és a tenzorelfordulás vizsgálatához mérési felületekre épülő motormodell szükséges.
+Az állandó paraméteres leírás csak az ideális alapdinamikát adja vissza, a főfluxus-telítődés, a kereszttelítődés és a főtengely-elfordulás vizsgálatához mérési felületekre épülő motormodell szükséges.
 
 ### 9.2.2. Külön kis- és nagyfrekvenciás modellág
 
-A második motorreprezentáció az alapharmonikus (LF) viselkedést és a nagyfrekvenciás (HF) injektálási választ két párhuzamos ágra bontja (9-2. ábra, részletesebben 12-1. ábra). Az $\mathbf u_{dq}$ kapocsfeszültséget egy $\omega_c=2\pi\cdot 500\ \text{rad/s}$ sarokfrekvenciájú elsőrendű szűrőpár választja szét $\mathbf u_{dq}^{\mathrm{LF}}$ és $\mathbf u_{dq}^{\mathrm{HF}}=\mathbf u_{dq}-\mathbf u_{dq}^{\mathrm{LF}}$ összetevőre. Az LF-ág a fluxusállapotból kétdimenziós inverz táblákkal ($\mathbf g_{\mathrm{LF}}$) számítja az alapharmonikus áramot, a HF-ág pedig az $1850\ \text{Hz}$-en mért szimmetrikus $\mathbf L_{dq}^{\mathrm{HF}}(\mathbf i_{dq}^{\mathrm{LF}})$ differenciális induktivitástenzorból a nagyfrekvenciás áramválaszt (a mérési frekvencia eltér a $2{,}5\ \text{kHz}$-es injektálási frekvenciától, a frekvenciafüggést a MIL nem vizsgálja):
+A második motorreprezentáció az alapharmonikus (LF) viselkedést és a nagyfrekvenciás (HF) injektálási választ két párhuzamos ágra bontja (9-2. ábra, részletesebben 12-1. ábra). Az $\mathbf u_{dq}$ kapocsfeszültséget egy $\omega_c=2\pi\cdot 500\ \text{rad/s}$ sarokfrekvenciájú elsőrendű szűrőpár választja szét $\mathbf u_{dq}^{\mathrm{LF}}$ és $\mathbf u_{dq}^{\mathrm{HF}}=\mathbf u_{dq}-\mathbf u_{dq}^{\mathrm{LF}}$ összetevőre. Az LF-ág a fluxusállapotból kétdimenziós inverz táblákkal ($\mathbf g_{\mathrm{LF}}$) számítja az alapharmonikus áramot, a HF-ág pedig az $1850\ \text{Hz}$-en mért szimmetrikus $\mathbf L_{dq}^{\mathrm{HF}}(\mathbf i_{dq}^{\mathrm{LF}})$ differenciális induktivitásmátrixból a nagyfrekvenciás áramválaszt (a mérési frekvencia eltér a $2{,}5\ \text{kHz}$-es injektálási frekvenciától, a frekvenciafüggést a MIL nem vizsgálja):
 
 $$
 \begin{aligned}
@@ -291,7 +291,7 @@ A két eljárás mutatóit a 9-2. táblázat, a kiinduló becslő egyes mutatói
 | **Vizsgálati mátrix** | $111$ munkaponti és átváltási próbapár ($45$ HFI, $54$ SMO, $12$ átváltás) és $8$ profil ($119$ eset), ebből $95$ végigfutott zárt hurkú állandósult pont ($84$ terhelt) | $3$ zajos pont, $9$ dinamikus pont, $34$ HFI-rámpa, $15$ zavarelhárítási munkapont ($18$ tekercsrendszer-esemény), $18$ perturbációs futás | Külön kísérletek, eltérő trajektóriák és pontkészletek |
 | **HFI $180^\circ$-os polaritáshiba** | $18 / 45$ nyílt hurkú pont | Állóhelyzeti kezdőszög-sorozat ($16$ szög, $+135^\circ$): **$16/16$ ($17/17$ a $135^\circ$-kal) sikeres** ($\le 3{,}27^\circ$, illetve $\le 3{,}35^\circ$ csúcshiba, $19{,}5\ldots 30{,}2\ \text{ms}$ póluszárolás). Zajos terhelési sorozat három felharmonikussal: $3/3$ pont teljesült | MIL: $24$ jelöltes pásztázás + $C_\mathrm{o}<0{,}5\,C_\mathrm{p}$ költségellenőrzés (javítási jelölt). ECU: $16$ ciklusos $\pm\hat d$ impulzus, indulási nyomatékzár és $h$ energiaarány, a MIL-ben nincs |
 | **Zárt hurkú ellentétes nyomatékirány** | $29 / 84$ terhelt pont, $29 / 95$ a $11$ db $0\ \text{N}\,\text{m}$-es ponttal együtt | A 84 pontos mátrix nem futott, a vizsgált terhelt futásokon ($0/16$ kezdőszög $20\ \text{N}\,\text{m}$-en, $0/34$ rámpa, $0/9$ dinamikus pont, $0/16$ nem-ADC perturbáció) $0$ esetben fordult elő. Rácsfüggő, nem párosított darabszámok, felső korlát nem adható | A kiinduló nevező és a teljes fluxustérképes vizsgálatsorozatok pontkészlete eltér |
-| **HFI-rámpa elfogadás (34 pont)** | — | $33/34$ felharmonikusok nélkül, $32/34$ három felharmonikussal. Medián szöghiba rendre $0{,}51^\circ$ és $0{,}68^\circ$ | Teljes $\mathbf L(\mathbf i_{dq})$ tenzor + skálafüggetlen $s_\pm$ illesztés |
+| **HFI-rámpa elfogadás (34 pont)** | — | $33/34$ felharmonikusok nélkül, $32/34$ három felharmonikussal. Medián szöghiba rendre $0{,}51^\circ$ és $0{,}68^\circ$ | Teljes $\mathbf L(\mathbf i_{dq})$ induktivitásmátrix + skálafüggetlen $s_\pm$ illesztés |
 | **Álló/kis sebességű terhelt HFI szöghiba** | medián RMS $2{,}66^\circ$ (a $40$ terhelt HFI-mátrixfutás mediánja) | kilencpontos dinamikus profil: medián $0{,}34^\circ$, max. $1{,}48^\circ$ | Kereszttelítődés ($L_{dq}$) és közös középszögű hatodik harmonikus korrekció a prediktorban |
 | **Nagy sebességű SMO RMS-szöghiba** | $0{,}383^\circ\ldots 13{,}838^\circ$ (nyílt hurkú, teljes SMO-rács, több sebesség) | $0{,}979^\circ\ldots 2{,}437^\circ$ (a perturbációs vizsgálat nyolc, nem ADC-kvantálásos esete, csak $600\ \text{min}^{-1}$), a két tartomány eltérő alapú | Középponti keresőtábla $\mathbf v(\theta_c)$, aluláteresztő szűrő elhagyása, Cayley-forgatás |
 | **Zavarelhárítás: szöglökés és vivőkimaradás** | Nem futtatva (a kiinduló becslő nem támogatja) | Három felharmonikussal $15/15$ munkapont, $9/9$ esemény, $18/18$ tekercsrendszer-esemény, $15{,}6\ldots127{,}4\ \text{ms}$ újrazárás. Felharmonikusok nélkül $3/15$ munkapont | $>30^\circ$ ugrásvédelem + szabályozói koordinátakeret-váltás |
@@ -299,6 +299,17 @@ A két eljárás mutatóit a 9-2. táblázat, a kiinduló becslő egyes mutatói
 | **$120\ ^\circ/\text{s}$-os parkolási profil** | Zárt hurkú RMS-szöghiba $4{,}561^\circ$, nyomatékkövetési RMS-hiba $1{,}439\ \text{N}\,\text{m}$ (9.5.5. alfejezet) | RMS-szöghiba $1{,}017^\circ$, átlagos abszolút nyomatékhiba $0{,}482\ \text{N}\,\text{m}$ (9.6.6. alfejezet) | Eltérő motormodell, ablak és nyomatékmutató, csak tájékoztató összevetés |
 
 ---
+
+**Azonos kért munkapontú ellenőrzés.** A kiinduló terhelt mátrix és a párosított kontrollok között egy közös, $0\ \text{min}^{-1}$, $+20\ \text{N}\,\text{m}$ HFI-munkapont azonosítható (9-5. táblázat). A kiinduló futásban a nyomaték iránya végig ellentétes volt a kéréssel, az új profil beállt ablakában az átlagos nyomaték előjele helyes. Az új HFI- és hibrid profil azonos kezdeti szakasza ugyanazokat az értékeket adta, ez nem két független ismétlés.
+
+**9-5. táblázat: Leíró összevetés azonos kért munkaponton. A szög-RMS az első tekercsrendszer villamos szöghibája, a nyomaték a teljes hajtás átlaga.**
+
+| Változat | Kiértékelési ablak [s] | Szög-RMS [°] | Átlagos össznyomaték [N m] | Az átlagos nyomaték iránya |
+|---|---|---:|---:|---|
+| Kiinduló, zárt hurkú HFI | 0,40–0,50 | 106,287 | -13,879 | Ellentétes |
+| Fejlesztett, a HFI- és hibrid profil közös szakasza | 1,45–1,60 | 0,592 | 20,148 | Helyes |
+
+A kiinduló futás állandó munkapontja $0{,}5\ \text{s}$ hosszú, az új profil $0{,}8\ \text{s}$-os lépcsőhöz $0{,}25\ \text{s}$ felfutást használ. A gerjesztéstörténet, az értékelési ablak és a szoftver-/modellsorozat eltér, ezért a táblázat azonos kért munkapontú, leíró ellenőrzés, nem kontrollált javulási becslés. A nyomaték négyzetes hibájának eltérő mintavételezésű mutatóiból nem képezhető közvetlen összehasonlítás. Az egyetlen közös pont eredménye nem általánosítható a teljes $84$ pontos terhelt mátrixra.
 
 ### 9.6.6. A mágneses modell és a becslő részfolyamatainak párosított vizsgálata
 
@@ -339,8 +350,8 @@ A MIL-vizsgálat fő eredményei:
 
 1. **A kiinduló eljárás korlátai (9.4–9.5. alfejezet):** a $45$ nyílt hurkú HFI-próbából $18$-ban közel félfordulatos polaritáshiba, a $95$ végigfutott zárt hurkú pontból ($84$ terhelt) $29$-ben ellentétes előjelű átlagnyomaték alakult ki (rögzített rácson számolt darabszámok), $4$ HFI-pont pedig a diagonális induktivitás-feltevés, a sebességtranziensre érzékeny impulzusteszt és az LF-inverztábla határtúllépése miatt leállt (9.5.6. alfejezet).
 2. **A teljes fluxustérképes eljárás zárt hurkú eredményei (9.6. alfejezet):** a közös harmonikus fluxusmodellen a becslő a zajos terhelési sorozat ($3/3$), a kilencpontos dinamikus profil ($9/9$) és a $34$ HFI-rámpa ($32/34$) próbáin teljesített, az állóhelyzeti indulás pedig a $24$ jelöltes pásztázással és a $C_\mathrm{o}<0{,}5\,C_\mathrm{p}$ költségellenőrzéssel mind a $16$ kezdőszögön ($16/16$, nélküle $9/16$, 9.6.2. alfejezet és 12.6. függelék) sikeres volt.
-3. **Zavarelhárítás, paraméter-érzékenység és párosított kontrollok:** három felharmonikussal mind a $15$ zavarelhárítási pont teljesült, a $18$ perturbációs futásból $16$ maradt $2{,}5^\circ$ RMS alatt. A $4\times$ ADC-kvantálás követésvesztést okozott, a $\times 1{,}1$ HFI-eset nyomatékhibája $2{,}343\ \text{N}\,\text{m}$, a $\times 0{,}9$ eset régebbi szoftververzión $39{,}7^\circ$ és $73{,}9^\circ$ RMS-t adott, ezért a robusztusság szoftververzió-függő (12.8. függelék). A $0{,}90$-es motorskála $1{,}769\ \text{N}\,\text{m}$ nyomatékhibát adott a HFI-esetben pólusvesztés nélkül, a hatodik harmonikus korrekciója pedig $79{,}26\%$-kal és $83{,}03\%$-kal csökkentette a szöghiba hatodik harmonikusát.
-4. **Korlátok:** a MIL zajmentes, nem a próbapad előrejelzése. Hiányzik az új becslő futtatása a kiinduló $84$ pontos mátrixon, a komponensablációk, a zajmag-ismétlés és a kombinált perturbáció.
+3. **Zavarelhárítás és paraméter-érzékenység:** három felharmonikussal a becslő mind a $15$ zavarelhárítási munkapontban helyreállította a követést, $15{,}6\ldots127{,}4\ \text{ms}$ újrazárási idővel. A $18$ paraméter-eltérítési futásból $16$-ban a beállt szöghiba $2{,}5^\circ$ RMS alatt maradt. A négyszer durvább ADC-kvantálás viszont mindkét vizsgált üzemmódban követésvesztést okozott (9.6.4. alfejezet). A párosított kontrollokban a motor fluxustáblájának $0{,}90$-es skálázása mellett a HFI szögkövetése megmaradt, de az átlagos abszolút nyomatékhiba $1{,}769\ \text{N}\,\text{m}$ lett. A hatodik harmonikus korrekciója $800$ és $1400\ \text{min}^{-1}$ fordulatszámon rendre $79{,}26\%$-kal és $83{,}03\%$-kal csökkentette a szöghiba hatodik harmonikusának amplitúdóját (9.6.6. alfejezet).
+4. **A vizsgálatok terjedelme és folytatása:** a párosított kontrollok hozzáadott áramzaj nélkül készültek, a zaj hatását a külön, háromfutásos terhelési sorozat vizsgálta. A további szimulációk feladata az új becslő ellenőrzése a kiinduló $84$ terhelt munkaponton, az egyes algoritmuselemek hatásának külön vizsgálata, valamint a zajos próbák ismétlése több zajsorozattal és együttes paramétereltérésekkel.
 
 A 10. fejezet az eljárás kéttekercselésű próbapadi és Infineon AURIX TriCore TC36x mikrokontrolleres validációját mutatja be.
 

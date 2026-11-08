@@ -2,15 +2,15 @@
 
 A 7. fejezet szerint a kiinduló szenzor nélküli becslő mindkét sebességtartományban egyszerűsített mágneses motorleírásra támaszkodott. A kis sebességű nagyfrekvenciás feszültséginjektálás (HFI) a kereszttelítődést elhanyagoló diagonális induktivitás-feltevéssel képezte a fázishibát, a főtengely elfordulását pedig utólagos, nyílt hurkú szögkorrekcióval vette figyelembe. A nagy sebességű Super-Twisting csúszómód megfigyelő (SMO) a kiterjesztett indukált feszültség (EEMF) egyenletébe munkaponti skalár induktivitásokat helyettesített, a térvektoros impulzusszélesség-moduláció (SVPWM) előtti feszültségparanccsal és fáziskésést okozó belső szűrővel. Ez a detektormeredekség munkapontfüggő előjelváltását, izotróp tartománybeli téves zárást, maradó szöghibát, polaritás-kétértelműséget, valamint átváltási és mintavételi inkonzisztenciát okozott.
 
-A továbbfejlesztett architektúra az 5. fejezet motorleírására és a 6. fejezetben azonosított keresőtáblákra épül [[23]](https://doi.org/10.1109/TIA.2006.882646), [[62]](https://doi.org/10.1109/TMAG.2008.2001419), [[63]](https://doi.org/10.1109/TIA.2013.2258876). A HFI prediktor kalibrált induktivitástenzort és közös középszögű hatodik harmonikus korrekciót használ, míg az SMO az átlagos keresőtáblás értékekkel dolgozik. A két ágat közös koordinátor, holtidő-kompenzált feszültség-rekonstrukció és vivőkioltó szűrő kapcsolja össze.
+A továbbfejlesztett architektúra az 5. fejezet motorleírására és a 6. fejezetben azonosított keresőtáblákra épül [[23]](https://doi.org/10.1109/TIA.2006.882646), [[62]](https://doi.org/10.1109/TMAG.2008.2001419), [[63]](https://doi.org/10.1109/TIA.2013.2258876). A HFI prediktor kalibrált induktivitásmátrixot és közös középszögű hatodik harmonikus korrekciót használ, míg az SMO az átlagos keresőtáblás értékekkel dolgozik. A két ágat közös koordinátor, holtidő-kompenzált feszültség-rekonstrukció és vivőkioltó szűrő kapcsolja össze.
 
-**Saját hozzájárulás és ciklusfelépítés.** A kiinduló becslőt a 7. fejezet írja le. A jelen fejezetben bemutatott teljes fluxustérképes HFI- és SMO-modell, az indulási pólusazonosítás, a nyolcállapotú hibrid koordinátor, az inaktív ági előtöltés, a holtidő-kompenzált feszültségrekonstrukció és a ciklusszintű időzítés a szerző saját kidolgozása (a szakirodalmi elemeket hivatkozások jelölik). A szoftveres modell a hurokban (MIL) szimulációs modell és az elektronikus vezérlőegység (ECU) kódja közötti eltéréseket a 12-6. táblázat adja, a 9. fejezet MIL-eredményei csak az ott vizsgált változatra vonatkoznak. A $100\ \mu\text{s}$-os megszakítási ciklus lépéseit (az áramok és a referencia-szögminta beolvasása, cikluskezdeti pillanatkép, az aktív becslő és az inaktív ág előtöltésének frissítése, vivőkioltás, szabályozás, a vivő és a pólusimpulzus hozzáadása, a kapocsfeszültség visszaszámítása) a 12-3. táblázat adja.
+**Saját hozzájárulás és ciklusfelépítés.** A kiinduló becslőt a 7. fejezet írja le. A jelen fejezetben bemutatott teljes fluxustérképes HFI- és SMO-modell, az indulási pólusazonosítás, a nyolcállapotú hibrid koordinátor, az inaktív ági előtöltés, a holtidő-kompenzált feszültségrekonstrukció és a ciklusszintű időzítés a szerző saját kidolgozása (a szakirodalmi elemeket hivatkozások jelölik). A szoftveres modell a hurokban (MIL) szimulációs modell és az elektronikus vezérlőegység (ECU) kódja közötti eltéréseket a 12-6. táblázat adja, a 9. fejezet eredményei az ott vizsgált MIL-változatra vonatkoznak. A $100\ \mu\text{s}$-os megszakítás cikluslépéseit a 12-3. táblázat részletezi.
 
 ---
 
 ## 8.1. A teljes fluxustérképre épülő közös motorleírás és keresőtábla-konvenció
 
-### 8.1.1. Koordináták, forgási fluxusvektor és differenciális induktivitás tenzor
+### 8.1.1. Koordináták, forgási fluxusvektor és differenciális induktivitásmátrix
 
 Az álló $\alpha\beta$ és a szinkron forgó $dq$ koordináta-rendszerek közötti kapcsolatot az (5.17) összefüggéssel megegyező ortogonális forgatómátrix és a $\pi/2$ szögű elforgatás mátrixa írja le. Bármely $\theta$ villamos szögjelöltre:
 
@@ -83,7 +83,7 @@ L_{dq,\mathrm{sym}}=L_{qd,\mathrm{sym}}
 \tag{8.4}
 $$
 
-A szimmetrizált tenzor főtengelyének nagyfrekvenciás korrekcióját két empirikus kompenzációs szögtag összege írja le: az $i_q=0\ \text{A}$ környezetére lokalizált $\alpha_{\mathrm{bump}}(i_d,i_q)$, valamint a nagyáramú tartományban alkalmazott $\alpha_{\mathrm{eddy}}(i_d,i_q)$ szögforgatás. A két tag, a $g_6$, a $\phi_6$ és a (8.23)–(8.24) küszöbei empirikusan illesztettek:
+A szimmetrizált induktivitásmátrix főtengelyének nagyfrekvenciás korrekcióját két empirikus kompenzációs szögtag összege írja le: az $i_q=0\ \text{A}$ környezetére lokalizált $\alpha_{\mathrm{bump}}(i_d,i_q)$, valamint a nagyáramú tartományban alkalmazott $\alpha_{\mathrm{eddy}}(i_d,i_q)$ szögforgatás. A két tag, a $g_6$, a $\phi_6$ és a (8.23)–(8.24) küszöbei empirikusan illesztettek:
 
 $$
 \begin{aligned}
@@ -99,7 +99,7 @@ $$
 \tag{8.5}
 $$
 
-Az átlagos differenciális induktivitás tenzor kalibrált alakját az $\alpha(i_d,i_q)$ szöggel végrehajtott ortogonális hasonlósági transzformáció állítja elő:
+Az átlagos differenciális induktivitásmátrix kalibrált alakját az $\alpha(i_d,i_q)$ szöggel végrehajtott ortogonális hasonlósági transzformáció állítja elő:
 
 $$
 \mathbf L_{\mathrm{mean}}(\mathbf i_{dq})
@@ -112,7 +112,7 @@ L_{qd,\mathrm{sym}} & L_{qq,0}
 \tag{8.6}
 $$
 
-Mivel $\mathbf R(\alpha)$ ortogonális mátrix, a (8.6) transzformáció azonos adatsoron megőrzi a tenzor nyomát, determinánsát és sajátértékeit. A 8-2. ábra (a) és (b) panelje az $i_d=0\ \text{A}$ metszeten szemlélteti a kalibrált keresőtáblát és a visszaforgatással rekonstruált illusztrációt: $i_d=0,\ i_q=0\ \text{A}$ munkapontban $L_{dd}=46{,}66\ \mu\text{H}$ és $L_{qq}=84{,}13\ \mu\text{H}$, míg $i_q=140\ \text{A}$ terhelésnél $L_{dd}=52{,}73\ \mu\text{H}$, $L_{qq}=41{,}32\ \mu\text{H}$ és $L_{dq}=L_{qd}=-20{,}17\ \mu\text{H}$ (nyom $94{,}05\ \mu\text{H}$, determináns kb. $1772\ \mu\text{H}^2$, a 7.7. alfejezet referencia-bejárásával való összevetést és a $(0,\pm160\ \text{A})$ szomszédsági interpoláció hatását a 7.7. alfejezet részletezi).
+Mivel $\mathbf R(\alpha)$ ortogonális mátrix, a (8.6) transzformáció azonos adatsoron megőrzi az induktivitásmátrix nyomát, determinánsát és sajátértékeit. A 8-2. ábra (a) és (b) panelje az $i_d=0\ \text{A}$ metszeten szemlélteti a kalibrált keresőtáblát és a visszaforgatással rekonstruált illusztrációt: $i_d=0,\ i_q=0\ \text{A}$ munkapontban $L_{dd}=46{,}66\ \mu\text{H}$ és $L_{qq}=84{,}13\ \mu\text{H}$, míg $i_q=140\ \text{A}$ terhelésnél $L_{dd}=52{,}73\ \mu\text{H}$, $L_{qq}=41{,}32\ \mu\text{H}$ és $L_{dq}=L_{qd}=-20{,}17\ \mu\text{H}$ (nyom $94{,}05\ \mu\text{H}$, determináns kb. $1772\ \mu\text{H}^2$). A referencia-bejárással való összevetést és a $(0,\pm160\ \text{A})$ szomszédsági interpoláció hatását a 7.7. alfejezet részletezi.
 
 ![8-1. ábra: A teljes fluxustérképre épülő szenzor nélküli szabályozási architektúra és jelút](<../abrak/figures/chapter8/fig_8_1_full_lut_architecture.png>)
 
@@ -120,7 +120,9 @@ Mivel $\mathbf R(\alpha)$ ortogonális mátrix, a (8.6) transzformáció azonos 
 
 ### 8.1.3. Közös középszögű hatodik térbeli felharmonikus kompenzáció
 
-A 6.4. alfejezetben a $h\in\{2,4,6\}$ térbeli felharmonikus rendek együtthatói is azonosításra kerültek. Szimmetrikus, csillagba kötött háromfázisú állandómágneses szinkronmotorban az állórész ötödik és hetedik térbeli mezőfelharmonikusa a szinkron forgó $dq$ koordináta-rendszerben hatodik rendű ($6\theta_e$) fluxus- és induktivitás-ingadozásként jelenik meg. A 12 állórészhoronnyal (24 tekercsoldallal) és 8 pólussal ($p=4$, a 12 és 8 legkisebb közös többszörösének $p$-ed része $6$ horonyperiódus/villamos periódus) rendelkező vizsgált gépben ez adja a mágneses anizotrópia domináns szögfüggő összetevőjét (a próbapadi szöghiba-hullámzás energiájának $88\ldots96\%$-át). A hatodik rendű differenciális induktivitás-járulékok ($\mathbf H_{A6},\mathbf H_{B6}$) szimmetrizálása és az átlagos tenzorral azonos $\alpha(i_d,i_q)$ szöggel történő elforgatása után a nagyfrekvenciás fázis ($\phi_6$) és telítési skálatényező ($g_6$) illesztése a következő alakot ölti:
+A 6.4. alfejezetben a $h\in\{2,4,6\}$ térbeli felharmonikus rendek együtthatói is azonosításra kerültek. Szimmetrikus, csillagba kötött háromfázisú állandómágneses szinkronmotorban az állórész ötödik és hetedik térbeli mezőfelharmonikusa a szinkron forgó $dq$ koordináta-rendszerben hatodik rendű ($6\theta_e$) fluxus- és induktivitás-ingadozásként jelenik meg. A 12 állórészhoronnyal (24 tekercsoldallal) és 8 pólussal ($p=4$, a 12 és 8 legkisebb közös többszörösének $p$-ed része $6$ horonyperiódus/villamos periódus) rendelkező vizsgált gépben ez indokolja a hatodik rend külön kezelését. A megőrzött próbapadi amplitúdóösszesítésben a hatodik rend a második és negyedik rendnél nagyobb. A három közölt rendre korlátozott négyzetes amplitúdóarányt és értelmezési feltételeit a 12.11. függelék adja meg, ez nem a teljes szöghibajel energiájának részaránya.
+
+A hatodik rendű differenciális induktivitás-járulékok ($\mathbf H_{A6},\mathbf H_{B6}$) szimmetrizálása és az átlagos induktivitásmátrixszal azonos $\alpha(i_d,i_q)$ szöggel történő elforgatása után a nagyfrekvenciás fázis ($\phi_6$) és telítési skálatényező ($g_6$) illesztése a következő alakot ölti:
 
 $$
 \begin{aligned}
@@ -149,11 +151,11 @@ $$
 
 A 8-2. ábra (c) panelje rögzített alapérzékenységű, zárt képletű szemléltetést mutat, nem mérést és nem keresőtáblás predikciót.
 
-![8-2. ábra: A differenciális induktivitás tenzor szimmetrizálása, 2,5 kHz-es forgatása és a közös középszögű H6 korrekció](<../abrak/figures/chapter8/fig_8_2_lut_symmetrization_and_h6.png>)
+![8-2. ábra: A differenciális induktivitásmátrix szimmetrizálása, 2,5 kHz-es forgatása és a közös középszögű H6 korrekció](<../abrak/figures/chapter8/fig_8_2_lut_symmetrization_and_h6.png>)
 
 *8-2. ábra: (a) A kalibrált keresőtábla és a visszaforgatással rekonstruált illusztráció. (b) A kalibráció forgatási szögei. (c) Zárt képletű szemléltetés külön és közös harmonikuskiértékeléshez, rögzített alapérzékenységgel ($0{,}544$). Nem mért görbe és nem a keresőtáblás prediktor számított karakterisztikája, csak a hatodik harmonikus aránya származik a keresőtáblából.*
 
-A tárolt átlagos és felharmonikus differenciális induktivitástáblák bilineáris interpolációjának numerikus ellenőrzése $35\times53$ árampáron és $5^\circ$-os lépéssel $72$ villamos szögön összesen $133\,560$ tenzort értékelt ki: a legkisebb szinguláris érték $8{,}47\ \mu\text{H}$, a legnagyobb kettes normájú kondíciószám $7{,}53$, a szimmetrikus rész legkisebb sajátértéke $8{,}46\ \mu\text{H}$ volt, nempozitív érték nélkül. Ez a konkrét táblaváltozat véges mintájú ellenőrzése (12.2. függelék), nem folytonos tartománybeli pozitívdefinitség- vagy integrálhatóság-bizonyítás.
+A tárolt átlagos és felharmonikus differenciális induktivitástáblák bilineáris interpolációjának numerikus ellenőrzése $35\times53$ árampáron és $5^\circ$-os lépéssel $72$ villamos szögön összesen $133\,560$ induktivitásmátrixot értékelt ki. A legkisebb szinguláris érték $8{,}47\ \mu\text{H}$, a legnagyobb kettes normájú kondíciószám $7{,}53$, a szimmetrikus rész legkisebb sajátértéke $8{,}46\ \mu\text{H}$ volt, nempozitív érték nélkül. Ez a konkrét táblaváltozat véges mintájú ellenőrzése (12.2. függelék), nem folytonos tartománybeli pozitívdefinitség- vagy integrálhatóság-bizonyítás.
 
 ---
 
@@ -253,7 +255,9 @@ u_{d,\mathrm{pol}}[k_{\mathrm{pol}}]=
 \tag{8.15}
 $$
 
-A $+4\ /\ -8\ /\ +4$ ciklusos feszültségterület zérus, jóllehet telítődés és veszteségek mellett maradó áram lehetséges. A 9.6.2. alfejezet MIL-prototípusa az induláshoz 24 szögjelöltes ($15^\circ$-os lépésközű) kezdeti pásztázást és ellentétes pólusú költségellenőrzést (8.3.4. alfejezet) alkalmazott, míg a beágyazott megvalósítás a (8.15) szerinti aktív, 16 ciklusos impulzust használja (10.5. alfejezet, 12-6. táblázat). Időigény szempontjából a HFI-ág megfigyelői többletideje két jelöltnél kb. $15{,}5\ \mu\text{s}$ hívásonként (10.4. alfejezet), ami 24 jelölt egyciklusú kiértékelésénél meghaladná a $100\ \mu\text{s}$-os periódusból megmaradó $52\ldots 61\ \mu\text{s}$ tartalékot, ezért a vezérlő ciklusonként csak a $\theta_0\pm 5^\circ$ jelöltpárt számítja. A $\pm 1{,}75\ \text{V}$-os impulzus áramcsúcsa ellenállás és telítődés nélkül $1{,}75\ \text{V}\cdot400\ \mu\text{s}/50\ \mu\text{H}\approx14\ \text{A}$, amely $\Delta\theta$ szöghibánál kb. $14\ \text{A}\cdot\sin\Delta\theta$ keresztirányú áramkomponenst ad.
+A $+4\ /\ -8\ /\ +4$ ciklusos feszültségterület zérus, jóllehet telítődés és veszteségek mellett maradó áram lehetséges. Az indulás két megvalósítása eltér: a MIL-prototípus 24, $15^\circ$-onkénti szögjelöltet pásztázott és ellentétes pólusú költséget ellenőrzött. Az ECU a (8.15) szerinti aktív, 16 ciklusos impulzust használja. Részletek a 12-6. táblázatban.
+
+A kétjelöltes HFI-ág megfigyelői többletideje kb. $15{,}5\ \mu\text{s}$ hívásonként (10.4. alfejezet). A 24 jelölt egyciklusú kiértékelése meghaladná a $100\ \mu\text{s}$-os periódusból megmaradó $52\ldots61\ \mu\text{s}$ tartalékot, ezért a vezérlő ciklusonként csak a $\theta_0\pm5^\circ$ jelöltpárt számítja. A $\pm1{,}75\ \text{V}$-os impulzus áramcsúcsa ellenállás és telítődés nélkül $1{,}75\ \text{V}\cdot400\ \mu\text{s}/50\ \mu\text{H}\approx14\ \text{A}$. $\Delta\theta$ szöghibánál a keresztirányú áramkomponens kb. $14\ \text{A}\cdot\sin\Delta\theta$.
 
 A nagyfrekvenciás áramválasz a legutóbbi négy mért árammintából ($\mathbf i_0,\mathbf i_1,\mathbf i_2,\mathbf i_3$), harmadik rendű véges differenciaszűrővel (binom-szűrővel) állítható elő:
 
@@ -343,7 +347,7 @@ J_\pm=\frac{1}{2M}\sum_{n=0}^3\bigl\|\mathbf m_n-s_\pm\mathbf p_{\pm,n}\bigr\|^2
 \tag{8.20}
 $$
 
-A (8.20) illesztés négymintás csúszó gyűrűpufferen ($n=0\ldots3$) dolgozik: minden $T_s=100\ \mu\text{s}$-os ciklusban a legfrissebb válasz felülírja a legrégebbi elemet, és az első négy érvényes minta összegyűlése után az illesztés és a PLL-frissítés ciklusonként ($100\ \mu\text{s}$-onként) lefut. Az $s_\pm>0$ skálatényező kiküszöböli a mért és prediktált válasz közös amplitúdóeltérését, és kizárja az ellentétes irányú illesztést. A két jelölt normált iránykülönbségéből a lokális irányérzékenység ($S$) és a költséggradiens hibajele ($e_0$):
+A (8.20) illesztés négymintás csúszó gyűrűpuffert használ ($n=0\ldots3$). Minden $T_s=100\ \mu\text{s}$-os ciklusban a legfrissebb válasz felülírja a legrégebbi elemet. Az első négy érvényes minta után az illesztés és a PLL-frissítés ciklusonként lefut. Az $s_\pm>0$ skálatényező kezeli a mért és prediktált válasz közös amplitúdóeltérését, és kizárja az ellentétes irányú illesztést. A két jelölt normált iránykülönbségéből a lokális irányérzékenység ($S$) és a költséggradiens hibajele ($e_0$):
 
 $$
 S=\frac{1}{2\delta}\sqrt{\frac{\sum_{n=0}^3\bigl\|s_+\mathbf p_{+,n}-s_-\mathbf p_{-,n}\bigr\|^2}{M}},
@@ -387,6 +391,8 @@ $$
 A befogó és a követő üzemmód közötti váltást hiszterézises minőségi kapu vezérli (20 egymást követő ciklus, azaz $2{,}0\ \text{ms}$ megerősítési idővel):
 * **Befogás $\to$ követés:** ha $\mathcal C$ igaz, $m q^2 b^2 < (0{,}015)^2$ és $\bar J^+ < 0{,}028$.
 * **Követés $\to$ befogás:** ha $\neg\mathcal C$, vagy $m > (0{,}105)^2$, vagy $\bar J^+ > 4\cdot 0{,}028 = 0{,}112$.
+
+A befogási feltétel az $m$-ben szereplő $q^2$ mellett további $q^2b^2$ súlyt alkalmaz, a feloldási feltétel pedig csak $m$-et vizsgál.
 
 A $w\in[0;1]$ átmeneti súly $10\ \text{ms}$ alatt változik a két mód között ($w=0$ a követő, $w=1$ a befogó mód). Az érzékenységgel skálázott erősítések és a harmadrendű PLL állapotfrissítése ($\omega_{\max}=3\omega_{\mathrm{high}}=502{,}65\ \text{rad/s}$, $a_{\max}=2000\ \text{rad/s}^2$):
 
@@ -522,7 +528,13 @@ $$
 \tag{8.32}
 $$
 
-Az egyetlen Newton-lépés nem garantálja a nemlineáris maradék pontos eltűnését, de mivel $f'(e_x)>0$ minden $e_x$-re ($1-\sigma^2>0$, $\varepsilon>0$), a tengelyenkénti nemlineáris tag szigorúan monoton és nem okoz többértelműséget. A $K_1$ és $K_2$ erősítések hangolt, a működési tartományban állandó értékek (nincs ütemezés). A Super-Twisting algoritmus stabilitásának elégséges feltétele [[77]](https://doi.org/10.1109/TAC.2012.2186179) szerint a perturbáció deriváltjára egyenletes, ismert korlát áll fenn ($|\rho|\le\delta$). A megfigyelő tengelyenként skalárisra egyszerűsített, folytonos idejű alakjában $x_1=e$, $x_2=(E-z)/L$, $k_1=K_1/L$, $k_2=K_2/L$, ahol $E$ az indukált feszültség egy tengelyen vett összetevője, $L$ az eredő induktivitás, a Cayley-előforgatás után pedig $\rho=(\dot{\mathbf E}-\omega\mathbf J\mathbf E)/L$. A $\zeta=\bigl(\sqrt{|x_1|}\operatorname{sign}x_1,\,x_2\bigr)$ koordinátájú, [[77]](https://doi.org/10.1109/TAC.2012.2186179)-ben használt alakú, $\mathbf P=\frac{1}{2}\begin{bmatrix}4k_2+k_1^2&-k_1\\-k_1&2\end{bmatrix}$ mátrixú Lyapunov-függvény deriváltja a szerző levezetése és numerikus ellenőrzése szerint negatív, ha $\delta<\delta_{\max}=\frac{k_1}{4}\bigl(\sqrt{k_1^2+8k_2}-k_1\bigr)$. Az $L=41\ldots85\ \mu\text{H}$ tartományban ez $\delta_{\max}=3{,}8\cdot10^{8}\ldots8{,}8\cdot10^{8}\ \text{A/s}^2$, azaz $\delta_{\max}L=32{,}3\ldots36{,}0\ \text{kV/s}$, a $K_2$ $78\ldots87\,\%$-a. A perturbáció deriváltját a $|\boldsymbol\lambda|\dot\omega+\omega|\boldsymbol\lambda|\Delta\omega+\omega U_{\mathrm{sl}}$ felső korlát becsli ($|\boldsymbol\lambda|\le21{,}3\ \text{mWb}$ a 6. fejezet fluxustérképéből, $\Delta\omega/\omega=5\,\%$ sebességhiba-tartalék, $U_{\mathrm{sl}}=18{,}0\ \text{V}$ pedig a $28\ \text{V}$-os közbenső körből hajtott áramtranziens induktív feszültségkorlátja). Következtetés: a feltétel $\dot\omega\le2\cdot10^{4}\ \text{rad/s}^2$ mellett kb. $3900\ \text{min}^{-1}$-ig teljesül, a kísérleti vizsgálatok $4000\ \text{min}^{-1}$-ig terjedtek (10. fejezet), míg a $6000\ \text{min}^{-1}$ (az SMO-PLL $\omega_{\max}$ telítési határa) tervezési felső korlát, ahol a becsült igény a határ $1{,}6$-szerese. A levezetés folytonos idejű, ideális előjelfüggvényes, skaláris modellre szól, ezért a diszkrét megoldóra és a Cayley-integrátorra csak irányadó, a határréteg belsejét, a tengelycsatolást, az $R_s/L$ csillapítást, a forgatótagot és a perturbáció lépcsőit nem fedi. A Cayley-forgatás normatartása algebrai tulajdonság. Az így kapott $\mathbf e$ közelítő áramhibából fáziskésést okozó aluláteresztő szűrő ($\alpha_E$) nélkül adódnak a frissített állapotok és a megfigyelt nem-ohmos feszültségvektor ($\mathbf v_{\mathrm{obs}}$):
+Az egyetlen Newton-lépés nem garantálja a nemlineáris maradék pontos eltűnését, de mivel $f'(e_x)>0$ minden $e_x$-re ($1-\sigma^2>0$, $\varepsilon>0$), a tengelyenkénti nemlineáris tag szigorúan monoton és nem okoz többértelműséget. A $K_1$ és $K_2$ erősítések hangolt, a működési tartományban állandó értékek (nincs ütemezés).
+
+**Folytonos idejű elméleti feltétel.** A Super-Twisting algoritmus stabilitásának elégséges feltétele [[77]](https://doi.org/10.1109/TAC.2012.2186179) szerint a perturbáció deriváltjára egyenletes, ismert korlát áll fenn ($|\rho|\le\delta$). A megfigyelő tengelyenként skalárisra egyszerűsített alakjában $x_1=e$, $x_2=(E-z)/L$, $k_1=K_1/L$, $k_2=K_2/L$, ahol $E$ az indukált feszültség egy tengelyen vett összetevője, $L$ az eredő induktivitás, a Cayley-előforgatás után pedig $\rho=(\dot{\mathbf E}-\omega\mathbf J\mathbf E)/L$. A $\zeta=\bigl(\sqrt{|x_1|}\operatorname{sign}x_1,\,x_2\bigr)$ koordinátájú, [[77]](https://doi.org/10.1109/TAC.2012.2186179)-ben használt alakú, $\mathbf P=\frac{1}{2}\begin{bmatrix}4k_2+k_1^2&-k_1\\-k_1&2\end{bmatrix}$ mátrixú Lyapunov-függvény deriváltja a szerző levezetése és numerikus ellenőrzése szerint negatív, ha $\delta<\delta_{\max}=\frac{k_1}{4}\bigl(\sqrt{k_1^2+8k_2}-k_1\bigr)$.
+
+**Számszerű becslés.** Az $L=41\ldots85\ \mu\text{H}$ tartományban ez $\delta_{\max}=3{,}8\cdot10^{8}\ldots8{,}8\cdot10^{8}\ \text{A/s}^2$, azaz $\delta_{\max}L=32{,}3\ldots36{,}0\ \text{kV/s}$, a $K_2$ $78\ldots87\,\%$-a. A perturbáció deriváltját a $|\boldsymbol\lambda|\dot\omega+\omega|\boldsymbol\lambda|\Delta\omega+\omega U_{\mathrm{sl}}$ felső korlát becsli ($|\boldsymbol\lambda|\le21{,}3\ \text{mWb}$ a 6. fejezet fluxustérképéből, $\Delta\omega/\omega=5\,\%$ sebességhiba-tartalék, $U_{\mathrm{sl}}=18{,}0\ \text{V}$ pedig a $28\ \text{V}$-os közbenső körből hajtott áramtranziens induktív feszültségkorlátja). A feltétel $\dot\omega\le2\cdot10^{4}\ \text{rad/s}^2$ mellett kb. $3900\ \text{min}^{-1}$-ig teljesül. A kísérleti vizsgálatok $4000\ \text{min}^{-1}$-ig terjedtek (10. fejezet). A $6000\ \text{min}^{-1}$ az SMO-PLL $\omega_{\max}$ telítési határa és tervezési felső korlát, ahol a becsült igény a határ $1{,}6$-szerese.
+
+**Alkalmazási határ.** A levezetés folytonos idejű, ideális előjelfüggvényes, skaláris modellre szól, ezért a diszkrét megoldóra és a Cayley-integrátorra csak irányadó: nem fedi a határréteg belsejét, a tengelycsatolást, az $R_s/L$ csillapítást, a forgatótagot és a perturbáció lépcsőit. A Cayley-forgatás normatartása algebrai tulajdonság. Az így kapott $\mathbf e$ közelítő áramhibából fáziskésést okozó aluláteresztő szűrő ($\alpha_E$) nélkül adódnak a frissített állapotok és a megfigyelt nem-ohmos feszültségvektor ($\mathbf v_{\mathrm{obs}}$):
 
 $$
 \hat{\mathbf i}^+=\mathbf i_0+\mathbf e,
@@ -639,20 +651,20 @@ A megfigyelő a már tárolt feszültség- és áramelőzményeket használja, a
 
 ## 8.6. Tervezési válaszok a kiinduló korlátokra
 
-A 12-4. táblázat tizenkét kiinduló korlátját a 8-2. táblázat öt csoportba foglalva, a bizonyítékkal és az igazolás határával adja meg, az egyenkénti hivatkozásokat a 12-4. és 12-5. táblázat tartalmazza.
+A 12-4. táblázat tizenkét kiinduló korlátot öt csoportba rendez. Az egyenkénti hivatkozásokat a 12-4. és 12-5. táblázat tartalmazza.
 
 **8-2. táblázat: A kiinduló korlátok, a rájuk adott válasz és a bizonyíték összevetése.**
 
 | Korlát (12-4. táblázat sorszáma) | Válasz | Bizonyíték | Az igazolás határa |
 |:---|:---|:---|:---|
-| 1–3. A HFI-fázishiba diagonális modellje, izotróp zárás, kereszttelítődés | Teljes $2\times2$-es induktivitástenzor, érzékenységi kapu, közös középszögű hatodik harmonikus | 9.6.2., 9.6.4. és 9.6.6. alfejezet: mért táblák, párosított perturbáció | Véges mintájú ellenőrzés, a költségkülönbség egyes munkapontokon nem egyértelmű |
+| 1–3. A HFI-fázishiba diagonális modellje, izotróp zárás, kereszttelítődés | Teljes $2\times2$-es induktivitásmátrix, érzékenységi kapu, közös középszögű hatodik harmonikus | 9.6.2., 9.6.4. és 9.6.6. alfejezet: mért táblák, párosított perturbáció | Véges mintájú ellenőrzés, a költségkülönbség egyes munkapontokon nem egyértelmű |
 | 4. Pólus-kétértelműség | ECU: 16 ciklusos $\pm\hat d$ impulzus, fésűszűrt energiaarány. MIL: 24 jelöltes pásztázás, költségellenőrzés | 10.5. alfejezet (próbapad, 48/48 indítás az impulzusra) és 9.6.2. alfejezet (MIL, 16/16 kezdőszög a költségellenőrzésre) | Rögzített kezdőszög-rács, a két eredmény különböző módszerre vonatkozik |
-| 5–9. Az SMO modellje, ellenállása, feszültségbemenete és integrátora | Teljes fluxustérképes feszültségmodell, $R_\Sigma(T)$, kapocsfeszültség-rekonstrukció, implicit megfigyelő | 9.6.3–9.6.4. és 10.4. alfejezet: átváltási és rögzített SMO-futások | Az egyes modellösszetevők hatása nincs szétválasztva |
+| 5–9. Az SMO modellje, ellenállása, feszültségbemenete és integrátora | Átlagos áramfüggő fluxus- és induktivitástáblák, $R_\Sigma(T)$, kapocsfeszültség-rekonstrukció, implicit megfigyelő | 9.6.3–9.6.4. és 10.4. alfejezet: átváltási és rögzített SMO-futások | Az egyes modellösszetevők hatása nincs szétválasztva |
 | 10–11. Az átváltás időzítőre épülő kialakítása | Nyolcállapotú koordinátor, előtöltések, ugrásvédelem | 9.6.3. és 10.2–10.4. alfejezet: zavarpróbák és próbapadi trajektóriák | Teljes megszakítás legrosszabb futásideje nincs meghatározva |
 | 12. Időzítési kétértelműség | Cikluskezdeti pillanatkép, rögzített hívási sorrend | 12-3. táblázat és 10.2. alfejezet | A mérés és az objektumfájlok verzióazonossága nem bizonyított |
 
 
-**Korlátok.** Az eredmények az egyes vizsgálatok érvényességi körén belül értékelhetők (9–10. fejezet). A szögtagok, a $g_6$, a $\phi_6$, a $w_{Id}$ középpontja és szélessége, a (8.23)–(8.24) küszöbei és erősítései, valamint a Super-Twisting erősítések empirikusan illesztettek. Az empirikus paraméterek hangolása az első mérési sorozat alapfelvételein történt, ezért a rögzített paraméterekkel végzett ellenőrzést a második, $100\ \mu\text{s}$-os mérési kampány és az öt szabványos vezetési ciklus (10.2–10.5. alfejezet) adja. Nem bizonyított a szögtagok fizikai mechanizmusa, a fluxustérkép egzakt Jacobi-mátrixával való azonosság, a prediktor simasága és a megfigyelő teljes üzemi tartományú stabilitása. A küszöböket és hangolási paramétereket a 8-3. táblázat gyűjti össze (a próbapadi kalibrációval egyezően, a külön jelölt MIL-sorok kivételével).
+**Korlátok.** Az eredmények az egyes vizsgálatok érvényességi körén belül értékelhetők (9–10. fejezet). A kalibrált szögtagok, a $g_6$, a $\phi_6$, a $w_{Id}$ tartományparaméterei, a küszöbök és az erősítések empirikus illesztésűek. Teljes értékkészletüket a 8-3. táblázat, illetve a 12.2. függelék közli. A hangolás az első mérési sorozat alapfelvételein történt, a rögzített paraméterek ellenőrzését a második, $100\ \mu\text{s}$-os mérési kampány és az öt szabványos vezetési ciklus (10.2–10.5. alfejezet) adja. Nem bizonyított a szögtagok fizikai mechanizmusa, a fluxustérkép egzakt Jacobi-mátrixával való azonosság, a prediktor simasága és a megfigyelő teljes üzemi tartományú stabilitása.
 
 **8-3. táblázat: A hangolási küszöbök és paraméterek összefoglalása.**
 

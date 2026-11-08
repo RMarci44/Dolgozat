@@ -1,24 +1,24 @@
 # 2. Összefoglaló
 
-A villamos szervokormány (EPS) hajtásának mezőorientált szabályozásához szükséges a forgórész helyzetének ismerete. A mechanikai helyzetérzékelőtől független becslés megvalósítását kis fordulatszámon a gyenge indukált feszültség, nagy terhelésnél pedig a mágneses telítődés és a kereszttelítődés nehezíti. A dolgozat célja egy két háromfázisú tekercsrendszerrel rendelkező, belső állandómágneses szinkronmotor hibrid szenzor nélküli helyzetbecslőjének fejlesztése és vizsgálata, a motor nemlineáris mágneses viselkedésének figyelembevételével.
+A villamos szervokormány (EPS) mezőorientált szabályozásához ismerni kell a forgórész helyzetét. Szenzor nélküli becslését kis fordulatszámon a gyenge indukált feszültség, nagy terhelésnél a mágneses telítődés és a kereszttelítődés nehezíti. A dolgozat egy két háromfázisú tekercsrendszerű, belső állandómágneses szinkronmotor hibrid helyzetbecslőjének fejlesztését és vizsgálatát mutatja be.
 
-A munka a motor modellezésétől és a mezőorientált szabályozás alapjaitól a motorparaméterek és fluxustérképek mérési azonosításán át vezet a becslő kialakításáig. A kiinduló eljárás korlátainak elemzése alapján a fejlesztett megoldás kis fordulatszámon nagyfrekvenciás feszültséginjektálást (HFI) alkalmaz, és a mért áramválaszt a teljes fluxustérképből számított válaszokkal hasonlítja össze. Nagyobb fordulatszámon csúszómód megfigyelő (SMO) becsüli a helyzetet. A két eljárást közös koordinátor kapcsolja össze, amely az indulást, az átváltást és a követés helyreállítását is kezeli.
+A motorparaméterek és fluxustérképek mérési azonosítására épülő megoldás kis fordulatszámon nagyfrekvenciás feszültséginjektálást (HFI) alkalmaz. A mért áramválaszt a kalibrált induktivitásmátrixból, hatodik harmonikus korrekcióval számított válaszokkal hasonlítja össze. Nagyobb fordulatszámon az átlagos, áramfüggő fluxustáblákat használó csúszómód megfigyelő (SMO) becsüli a helyzetet. Közös koordinátor kezeli az indulást, az átváltást és a követés helyreállítását.
 
-A becslő vizsgálata beágyazott algoritmust futtató szimulációs környezetben és motorpróbapadon történt. A szimulációban az állóhelyzeti indulás mind a 16 vizsgált kezdőszögön sikeres volt ($16/16$). A $100\ \mu\text{s}$-os gyors telemetriájú próbapadi mérésen a 48 állóhelyzeti HFI hidegindítás mindegyike sikeres volt (48/48, rögzített kezdőszög-rácson), és mind az öt szabványos EPS vezetési ciklus hibajelzés nélkül teljesült, $3{,}81\ldots 5{,}15^\circ$ szöghiba RMS-sel. Az első tekercsrendszer gyors megszakítási hívásának mért futásideje $39\ldots 42\ \mu\text{s}$ volt a $100\ \mu\text{s}$-os periódusból ($\approx 15{,}5\ \mu\text{s}$ HFI és $\approx 9{,}8\ \mu\text{s}$ SMO megfigyelői többletidővel), a két tekercsrendszer együttes motorvezérlő futásideje pedig átlagosan $48\ldots 54\ \mu\text{s}$ (99,9. percentilisben $57\ldots 63\ \mu\text{s}$).
+A beágyazott algoritmust futtató szimulációban az állóhelyzeti indulás mind a 16 vizsgált kezdőszögön sikeres volt. A próbapadi ellenőrző kampányban 24 kezdőszögön, két ismétléssel végzett mind a 48 állóhelyzeti indítás sikerült. Az öt EPS vezetési ciklus hibajelzés nélkül teljesült, $3{,}81\ldots5{,}15^\circ$ szöghiba RMS-értékkel. Az első tekercsrendszer megszakítási rutinjának mért futásideje $39\ldots42\ \mu\text{s}$ volt a $100\ \mu\text{s}$-os maximum megengedett szabályozási periódus mellett.
 
-A vizsgálatok az érvényességi határokat is kijelölték. A fluxus- és induktivitástáblák $\pm 10\%$-os eltérítése pólusvesztés nélkül is nyomatékhibát okozott, ezért a helyzetbecslési és a nyomatékképzési pontosságot külön kell értékelni. A mért hosszú hibrid profil szimulációs visszajátszása az átváltások időzítését, a régiók időtartamát és az eltolással korrigált dinamikus szórást ($0{,}56\ldots 0{,}67^\circ$ a próbapadon, $0{,}23\ldots 0{,}41^\circ$ a szimulációban az $5\ \text{N}\,\text{m}$-es szakaszon) visszaadta, a terhelésfüggő statikus eltolást tartalmazó teljes szöghiba-RMS-t viszont nem ($1{,}96^\circ$ HFI és $1{,}33^\circ$ SMO szimulált, $3{,}22^\circ$ és $3{,}11^\circ$ mért RMS a $20\ \text{N}\,\text{m}$-es tartományban). Az eredmények egyetlen motorra és próbapadra, a vizsgált munkapontokra érvényesek, a funkcionális biztonsági megfelelőség és a formális statikus legrosszabb esetű futásidő (WCET) igazolása további feladat. A feladatkiírás mind a nyolc pontja a vizsgált tartományra és mérési keretre vonatkozó korlátokkal teljesült.
+A szimuláció jól követte a két becslési módszer közötti átváltásokat, a próbapadon mért szöghibát azonban nem adta vissza pontosan. A vizsgálatok azt is megmutatták, hogy a pontos helyzetbecslés önmagában nem elég a kívánt nyomaték előállításához: ehhez a motor mágneses tulajdonságait is pontosan kell ismerni. Az eredmények egyetlen motor vizsgálatán alapulnak, ezért más motorokon és üzemi körülmények között további ellenőrzés szükséges.
 
 ---
 
 # 3. Abstract
 
-Field-oriented control of an electric power steering (EPS) drive requires knowledge of the rotor position. Estimation independent of a mechanical position sensor is hampered by the weak induced voltage at low speed and by magnetic saturation and cross-saturation under high load. This thesis aims to develop and evaluate a hybrid sensorless rotor-position observer for a dual three-phase interior permanent-magnet synchronous motor, accounting for its nonlinear magnetic behaviour.
+Field-oriented control of an electric power steering (EPS) drive requires knowledge of rotor position. Sensorless estimation is limited by weak induced voltage at low speed and by magnetic saturation and cross-saturation under high load. This thesis presents the development and evaluation of a hybrid rotor-position observer for a dual three-phase interior permanent-magnet synchronous motor.
 
-The work proceeds from motor modelling and the principles of field-oriented control through experimental identification of motor parameters and flux maps to observer design. Based on an analysis of the baseline method's limitations, the developed approach uses high-frequency voltage injection (HFI) at low speed and compares the measured current response with responses predicted from full flux maps. At higher speed, a sliding-mode observer (SMO) estimates the rotor position. A shared coordinator manages startup, transitions between the two methods and tracking recovery.
+The approach builds on experimentally identified motor parameters and flux maps. At low speed, high-frequency voltage injection (HFI) compares the measured current response with responses predicted from a calibrated inductance matrix with sixth-harmonic correction. At higher speed, a sliding-mode observer (SMO) uses mean, current-dependent flux maps. A shared coordinator manages startup, transitions between the two methods and tracking recovery.
 
-The observer was evaluated in a simulation environment running the embedded algorithm and on a motor test bench. In simulation, standstill startup succeeded at all 16 initial rotor angles tested ($16/16$). In the $100\ \mu\text{s}$ fast-telemetry test-bench campaign, all 48 standstill HFI cold starts succeeded (48/48, on a fixed initial-angle grid), and all five standard EPS driving cycles completed without error flags, with an angle-error root-mean-square (RMS) of $3.81\ldots 5.15^\circ$. The measured fast-call execution time of the first winding system was $39\ldots 42\ \mu\text{s}$ of the $100\ \mu\text{s}$ period ($\approx 15.5\ \mu\text{s}$ HFI and $\approx 9.8\ \mu\text{s}$ SMO observer overhead), while the combined two-winding motor-control runtime was $48\ldots 54\ \mu\text{s}$ on average ($57\ldots 63\ \mu\text{s}$ at the 99.9th percentile).
+In simulation running the embedded algorithm, standstill startup succeeded at all 16 initial rotor angles tested. On the test bench, all 48 standstill starts succeeded, comprising two repetitions at each of 24 initial angles. All five EPS driving cycles completed without error flags, with an RMS angle error of $3.81\ldots5.15^\circ$. The measured execution time of the first winding system's fast call was $39\ldots42\ \mu\text{s}$ within the $100\ \mu\text{s}$ control period.
 
-The evaluation also established the validity boundaries. Scaling the flux and inductance tables by $\pm 10\%$ caused a torque error even without polarity loss, so position-estimation accuracy and torque-generation accuracy must be assessed separately. Replaying the measured long hybrid profile in simulation reproduced the handover instants, region durations, and offset-corrected dynamic standard deviation ($0.56\ldots 0.67^\circ$ on the test bench versus $0.23\ldots 0.41^\circ$ in simulation in the $5\ \text{N}\,\text{m}$ segment), but not the total RMS angle error containing the load-dependent static offset ($1.96^\circ$ HFI and $1.33^\circ$ SMO simulated versus $3.22^\circ$ and $3.11^\circ$ measured RMS in the $20\ \text{N}\,\text{m}$ range). The results hold for a single motor and test bench and for the operating points evaluated, while functional-safety compliance and formal static worst-case execution time (WCET) verification remain future work. All eight items of the task description were fulfilled within the evaluated scope and measurement framework.
+The simulation reproduced the transitions between the two estimation methods well, but did not accurately reproduce the angle error measured on the test bench. The tests also showed that accurate position estimation alone is not enough to produce the required torque: the motor's magnetic properties must also be known accurately. The results are based on tests of a single motor, so further verification is needed for other motors and operating conditions.
 
 ---
 
@@ -32,25 +32,25 @@ The evaluation also established the validity boundaries. Scaling the flux and in
 
 | Felhasználási módok | Generatív MI eszköz(ök) neve | Érintett részek (fejezet, oldalszám, hivatkozás) | Használat becsült aránya (felhasználási módonként) |
 |---|---|---|---|
-| Irodalomkutatás | GitHub Copilot | 4. fejezet (4.1–4.2. alfejezet, 9–10. o.), 7. fejezet (7.1–7.2. alfejezet, 7-1. táblázat, 30–32. o.), irodalomjegyzék (83–87. o., [1]–[63] hivatkozás) | 20% |
+| Irodalomkutatás | GitHub Copilot, OpenAI Codex | 4. fejezet (4.1–4.2. alfejezet), 7. fejezet (7.1–7.2. alfejezet, 7-1. táblázat), irodalomjegyzék ([1]–[68] hivatkozás) | 20% |
 | Prompt lényegi része | A források azonosítása, a DOI-k és a bibliográfiai adatok ellenőrzése, a hivatkozott állítások és források egyeztetése. A diplomamunkára vonatkozó formai és terjedelmi követelmények összegyűjtése. | | |
-| Programkód generálása | GitHub Copilot | 6., 9. és 10. fejezet (6.2–6.6., 9.4–9.6., 10.1–10.6. alfejezet, 24–29., 59–80. o.) és a 12.2. függelék (12-1. táblázat, 90–92. o.): kiértékelő, szimulációfuttató, ábra- és táblázatgeneráló programok, tesztek | 25% |
+| Programkód generálása | GitHub Copilot, OpenAI Codex | 6., 9. és 10. fejezet (6.2–6.6., 9.4–9.6., 10.1–10.6. alfejezet) és a 12.2. függelék (12-1. táblázat): kiértékelő, szimulációfuttató, ábra- és táblázatgeneráló programok, tesztek | 25% |
 | Prompt lényegi része | Mérési és szimulációs adatok feldolgozása, a MIL-futtatások automatizálása, az ábrák és táblázatok előállítása és a regressziós tesztek elkészítése a szerző által megadott módszer szerint. | | |
-| Új ötletek, megoldási javaslatok generálása | GitHub Copilot | 9. és 10. fejezet (9.6., 10.5–10.8. alfejezet, 62–69., 77–82. o.) és a 12.4. függelék (12-17. táblázat, 106–108. o.) | 15% |
+| Új ötletek, megoldási javaslatok generálása | GitHub Copilot | 9. és 10. fejezet (9.6., 10.5–10.8. alfejezet) és a 12.4. függelék (12-17. táblázat) | 15% |
 | Prompt lényegi része | Az elkészült fejezetek átnézése, hiányzó ellenvizsgálatok, kontrollszimulációk és érvényességi korlátok javaslata. | | |
-| Vázlat létrehozása (szövegstruktúra, vázlatpontok) | GitHub Copilot | A főszöveg (4–10. fejezet, 9–82. o.) és a 12.1–12.10. függelék (88–127. o.) felosztása a terjedelmi korlát szerint | 20% |
+| Vázlat létrehozása (szövegstruktúra, vázlatpontok) | GitHub Copilot | A főszöveg (4–10. fejezet) és a 12.1–12.11. függelék felosztása a terjedelmi korlát szerint | 20% |
 | Prompt lényegi része | A részletes fejezetvázlat tömörítése a megengedett oldalszámra, a tartalom áthelyezése a függelékbe. | | |
-| Szövegblokkok létrehozása | GitHub Copilot | Nyelvi és formai átdolgozás az egész dolgozatban (Összefoglaló, Abstract, 7–8. o., 4–10. fejezet, 9–82. o., 12.1–12.10. függelék, 88–127. o.) | 20% |
+| Szövegblokkok létrehozása | GitHub Copilot, OpenAI Codex | Nyelvi és formai átdolgozás az egész dolgozatban (Összefoglaló, Abstract, 4–10. fejezet, 12.1–12.11. függelék) | 20% |
 | Prompt lényegi része | A szerző szakmai tartalmának tömörebb, következetes terminológiájú megfogalmazása, a korlátok és az érvényességi kör pontosítása. | | |
-| Képek generálása illusztrációs célból | – | – | – |
-| Adatvizualizáció, grafikonok generálása adatpontok alapján | GitHub Copilot | 5–10. fejezet ábrái (11–82. o.) és a 12.3–12.7. függelék (12-1–12-29. ábra, 93–122. o.) | 25% |
+| Képek generálása illusztrációs célból | OpenAI képgeneráló (Codex) | Érintett illusztráció: a 6-1. ábra szerinti Kelvin-mérés | 100% (egy ábra) |
+| Adatvizualizáció, grafikonok generálása adatpontok alapján | GitHub Copilot | 5–10. fejezet ábrái és a 12.3–12.7. függelék (12-1–12-29. ábra) | 25% |
 | Prompt lényegi része | Mérési és szimulációs adatsorok megjelenítése a szerző által meghatározott jelekkel és időablakokkal. | | |
 | Prezentáció készítése | – | – | – |
 | Egyéb (nevezze meg) | – | – | – |
 | Összesített százalékos érték (a feladat érdemi részére nézve) | | | 20% |
 | Összesített érték rövid, szöveges indoklása | A hibrid szenzor nélküli megfigyelő (teljes fluxustérképes HFI, implicit Super-Twisting SMO, koordinátor) elméleti kidolgozását, beágyazott C-nyelvű megvalósítását, Simulink MIL-integrációját és próbapadi méréseit a szerző önállóan végezte. A generatív MI-eszköz a kiértékelő és ábrageneráló szkriptek automatizálásában, a bibliográfiai ellenőrzésben, valamint a szöveg nyelvi és formai egységesítésében nyújtott támogatást, ami a teljes mérnöki munka mintegy 20%-át teszi ki. A 20% az egyes felhasználási területeken becsült arányok súlyozott összesítése, nem önálló mérés. | | |
 
-Minden matematikai levezetésért, algoritmikus és szabályozástechnikai tervezési döntésért, szimulációs modellért, beágyazott C-kódért, próbapadi mérésért, valamint a dolgozatban szereplő műszaki állítások és eredmények hitelességéért a szerző teljes körű szakmai felelősséget vállal. Az egyetlen használt generatív MI-eszköz a GitHub Copilot. A szerző a javaslatait a rendelkezésre álló forrásokkal és vizsgálatokkal ellenőrizte. Az eredmények korlátait és a további igazolást igénylő állításokat a megfelelő fejezetekben feltünteti.
+Minden matematikai levezetésért, algoritmikus és szabályozástechnikai tervezési döntésért, szimulációs modellért, beágyazott C-kódért, próbapadi mérésért, valamint a dolgozatban szereplő műszaki állítások és eredmények hitelességéért a szerző teljes körű szakmai felelősséget vállal. A használt generatív MI-eszközök a GitHub Copilot, az OpenAI Codex és az OpenAI képgeneráló eszköze voltak. A szerző a javaslatokat a rendelkezésre álló forrásokkal és vizsgálatokkal ellenőrizte. Az eredmények korlátait és a további igazolást igénylő állításokat a megfelelő fejezetekben feltünteti.
 
 ## 12.2. Adatforrások és reprodukciós feltételek
 
@@ -58,8 +58,8 @@ Az alábbi összesítés a modellparamétereket, a gerjesztési profilokat, a ke
 
 | Vizsgálati terület | Értékelt mérés- és szimulációcsoport | Feldolgozási és ellenőrzési eljárás |
 |---|---|---|
-| Motorazonosítás és táblaváltozások (6. fejezet) | Állórész-ellenállás hőmérsékletfüggése, nagyfrekvenciás differenciális induktivitástenzor és kétdimenziós fluxusraszter | Gauss–Newton paraméterillesztés, hőmérséklet-korrekció és a táblaváltozatok konzisztencia-ellenőrzése |
-| A tárolt induktivitástenzor interpolációja és kvázistatikus jelöltköltsége (8. fejezet) | Bilineárisan interpolált $2\times 2$-es differenciális induktivitástenzor és jelöltszög-költséggörbék a teljes $(i_d, i_q)$ tartományban | Tenzor-szimmetrizálás, sajátérték- és irányérzékenység-vizsgálat, kvázistatikus költségfüggvény-kiértékelés |
+| Motorazonosítás és táblaváltozások (6. fejezet) | Állórész-ellenállás hőmérsékletfüggése, nagyfrekvenciás differenciális induktivitásmátrix és kétdimenziós fluxusraszter | Gauss–Newton paraméterillesztés, hőmérséklet-korrekció és a táblaváltozatok konzisztencia-ellenőrzése |
+| A tárolt induktivitásmátrix interpolációja és kvázistatikus jelöltköltsége (8. fejezet) | Bilineárisan interpolált $2\times 2$-es differenciális induktivitásmátrix és jelöltszög-költséggörbék a teljes $(i_d, i_q)$ tartományban | Mátrix-szimmetrizálás, sajátérték- és irányérzékenység-vizsgálat, kvázistatikus költségfüggvény-kiértékelés |
 | Korábban lefutott MIL-kampányok a teljes fluxustérképes becslőről (9.6. alfejezet) | Zárt hurkú MIL-futások: 34 pontos HFI-rámpa, 9 pontos dinamikus profil, 15 zavarelhárítási pont és 9 zavareset | Körszöghelyes szöghiba-, sebességhiba- és nyomatékkövetés-értékelés az állandósult és tranziens időablakokban |
 | A paraméter-perturbációs vizsgálat újrafuttatása szoftverállapotonként (9.6.4. alfejezet, 12.8. függelék) | Kilenc paraméter-eltérítési forgatókönyv két munkaponti profilon, három szoftverállapoton (18–18 szimulációs futás). A harmadik, korábbi és nem azonosított kódállapotú futássorozat csak irányjelző ablációs adat | Párosított szimulációfuttatás izolált modellmásolaton és a beállt időablakbeli szöghiba-RMS összehasonlítása |
 | Állóhelyzeti indulás $90^\circ$ és $180^\circ$ kezdőszögről: tesztkeret-futás és teljes munkaponti ellenőrzés (12.6. függelék) | 16 kezdőszögű állóhelyzeti sorozat, valamint $90^\circ$, $150^\circ$, $180^\circ$ és $270^\circ$ kontrollfutások felharmonikusokkal és azok nélkül | Kezdőszög-pásztázó szimuláció és háromlépcsős ($0\to 5\to 20\ \text{N}\,\text{m}$) nyomatékrámpa-ellenőrzés $0{,}1\ \text{A}$ áramzaj mellett |
@@ -201,11 +201,11 @@ Az alábbi ábrák a 9. fejezetben bemutatott MIL-környezet jelútjait, valamin
 
 | # | Ág | A kiinduló eljárás korlátja | A továbbfejlesztett teljes fluxustérképes architektúra megoldása | Egyenlet / Alfejezet |
 |:---:|:---:|:---|:---|:---:|
-| **1.** | HFI | $k_{\mathrm{diag}}=1-L_{dd}/L_{qq}$ eltűnik vagy előjelet vált nagy terhelésen | Teljes $2\times 2$-es $\mathbf L(\mathbf i_{dq})$ tenzoros 3-intervallumos áramválasz-predikció két szögjelöltre ($\theta_0\pm 5^\circ$) és skálafüggetlen LS-illesztés | (8.18)–(8.21), 8.3.2–8.3.3. |
+| **1.** | HFI | $k_{\mathrm{diag}}=1-L_{dd}/L_{qq}$ eltűnik vagy előjelet vált nagy terhelésen | Teljes $2\times 2$-es $\mathbf L(\mathbf i_{dq})$ mátrixos 3-intervallumos áramválasz-predikció két szögjelöltre ($\theta_0\pm 5^\circ$) és skálafüggetlen LS-illesztés | (8.18)–(8.21), 8.3.2–8.3.3. |
 | **2.** | HFI | Téves zárás izotróp tartományban ($\rho_L\to 0$) | Explicit irány-érzékenységi mérték ($S$) és kapuzás ($S > S_{\min}=0{,}12\ \text{rad}^{-1}$), amely alatt $e=0$ és $a=0$ | (8.21)–(8.22), 8.3.3. |
 | **3.** | HFI | Maradó szöghiba kereszttelítődés és horony-felharmonikusok miatt | Kereszttag-szimmetrizált, $2{,}5\ \text{kHz}$-re forgatott $\mathbf L_{\mathrm{mean}}$ + közös középszögű 6. felharmonikus közvetlenül a prediktorban | (8.4)–(8.8), 8.1.2–8.1.3. |
 | **4.** | HFI | $\hat\theta_H$ és $\hat\theta_H+\pi$ felcserélődése, $52\ \text{ms}$-os zavarérzékeny impulzusteszt | Szinkronizált 16 ciklusos ($1{,}6\ \text{ms}$, $\pm 1{,}75\ \text{V}$) nulla középértékű $\pm\hat d$ impulzus, indulási nyomatékzár és fésűszűrt energiaarány ($h$) | (8.15), (8.25)–(8.26), 8.3.1, 8.3.4. |
-| **5.** | SMO | Differenciális $L_d,L_q$ behelyettesítése konstans induktivitású EEMF-egyenletbe | Középponti, teljes fluxustérképes nem-ohmos feszültségmodell $\mathbf v(\theta_c)$ és $\mathbf B=\mathbf R\mathbf L\mathbf R^T/T_s$ tenzor | (8.27)–(8.28), 8.4.1. |
+| **5.** | SMO | Differenciális $L_d,L_q$ behelyettesítése konstans induktivitású EEMF-egyenletbe | Középponti, teljes fluxustérképes nem-ohmos feszültségmodell $\mathbf v(\theta_c)$ és $\mathbf B=\mathbf R\mathbf L\mathbf R^T/T_s$ mátrix | (8.27)–(8.28), 8.4.1. |
 | **6.** | SMO | Az $\mathbf e$ és az aktív fluxus iránya eltér, külön $\vartheta_{\mathrm{flux}}$ táblakorrekció | A megfigyelt $\mathbf v_{\mathrm{obs}}$ közvetlen összevetése a $\mathbf v(\theta_c\pm 0{,}33^\circ)$ véges differenciás keresőtáblás fázisdetektorral | (8.34), 8.4.3. |
 | **7.** | SMO | Állandó $R_s^r=3{,}75\ \text{m}\Omega$ miatti hőmérsékletfüggő feszültséghiba | A 6. fejezetben azonosított, hőmérséklet-kompenzált $R_\Sigma(T)$ ellenállásmodell közvetlen használata mindkét megfigyelőben | (8.18), (8.31), 8.3–8.4. |
 | **8.** | SMO | SVPWM előtti feszültségparancs bemenet és mintavételi fázishiba | SVPWM utáni, simított holtidő-kompenzációval végzett kapocsfeszültség-rekonstrukció és $w_u=0{,}568$ időbeli feszültség-súlyozás | (8.11)–(8.12), 8.2.3. |
@@ -218,7 +218,7 @@ Az alábbi ábrák a 9. fejezetben bemutatott MIL-környezet jelútjait, valamin
 
 | Tervezési válasz | Rendelkezésre álló bizonyíték | Az igazolás határa |
 |:---|:---|:---|
-| 1–3. HFI-modell, érzékenység és felharmonikusok | 6.6., 8.1., 9.6.2., 9.6.4. és 9.6.6.: mért táblák, interpolált C-tenzor, HFI-pontok és párosított perturbáció | A tenzorellenőrzés véges mintájú. A kvázistatikus jelöltköltség példája nem egyértelmű detektorkarakterisztikát is ad. A szimulációs SMO hatodik harmonikus kontrollja nem az ECU HFI-kompenzációjának független igazolása. |
+| 1–3. HFI-modell, érzékenység és felharmonikusok | 6.6., 8.1., 9.6.2., 9.6.4. és 9.6.6.: mért táblák, interpolált C-mátrix, HFI-pontok és párosított perturbáció | A mátrixellenőrzés véges mintájú. A kvázistatikus jelöltköltség példája nem egyértelmű detektorkarakterisztikát is ad. A szimulációs SMO hatodik harmonikus kontrollja nem az ECU HFI-kompenzációjának független igazolása. |
 | 4. Indulási pólus | 9.6.2. és 10.5.: állóhelyzeti kezdőszög-vizsgálat MIL-ben (16 kezdőszög + $135^\circ$ kontroll az ellentétes pólusú költségellenőrzéssel) és próbapadon (48 indításos kezdőszög-sorozat $0^\circ\ldots 345^\circ$ között) | A MIL-ben **16/16 ($\le 3{,}27^\circ$ csúcshiba, a $135^\circ$-os ponttal $17/17$, $\le 3{,}35^\circ$, $19{,}5\ldots 30{,}2\ \text{ms}$ póluszárolás)**, a próbapadon **48/48 ($12{,}51\ \text{ms}$ medián zárolás)** indulás sikeres volt. |
 | 5–7. SMO és ellenállásmodell | 6.6., 9.6.3–9.6.4. és 10.4.: feltételes ellenállásdiagnosztika, átváltás és rögzített SMO-lefutások | A negatív fluxuseltérítés az aktuális kódállapoton pólusvesztés nélkül futott, a korábbi kódállapoton sikertelen volt (12.8. függelék). Az egyes modellösszetevők önálló hatása nincs szétválasztva. |
 | 8–9. Feszültségrekonstrukció és numerika | 8.2.3–8.4. és 10.1.2.: implementációs levezetés és előzetes időzítési megfigyelés | A fizikai mintavételi apertúra és az önálló összehasonlító mérés még nem igazolt. |
@@ -700,13 +700,14 @@ A rövidítések első előfordulásukkor a főszövegben is ki vannak fejtve. A
 | HF, LF | nagyfrekvenciás, illetve alapharmonikus (low-frequency) összetevő, indexben |
 | HFI | nagyfrekvenciás feszültséginjektálás (high-frequency injection) |
 | HIL | hardver a hurokban (hardware-in-the-loop) szimuláció |
+| IMC | belső modellen alapuló szabályozás (Internal Model Control) |
 | IPMSM | belső állandómágneses szinkronmotor |
 | LPF | aluláteresztő szűrő (low-pass filter) |
 | LS | legkisebb négyzetek módszere (least squares) |
 | LUT | keresőtábla (look-up table) |
 | MDF4 | mérésiadat-formátum (measurement data format, 4. változat) |
 | MI | mesterséges intelligencia |
-| MIL | modell a hurokban (model-in-the-loop) szimuláció |
+| MIL | modellkörnyezetben végzett (Model-in-the-Loop) szimuláció |
 | MOSFET | fém–oxid–félvezető térvezérlésű tranzisztor |
 | MPU | memóriavédelmi egység (memory protection unit) |
 | MTPA, MTPV | maximális nyomaték/áram, illetve maximális nyomaték/feszültség munkapont |
@@ -730,16 +731,15 @@ A rövidítések első előfordulásukkor a főszövegben is ki vannak fejtve. A
 |:---|:---|
 | $\mathbf i_{dq}$, $\mathbf u_{dq}$, $\boldsymbol\lambda_{dq}$ | az áram-, a feszültség- és a fluxusvektor a forgórészhez kötött $dq$ rendszerben |
 | $\theta_e$, $\omega_e$ | villamos szög és villamos körfrekvencia ($\theta_e=p\theta_m$) |
-| $R_s$ | fázisellenállás (értékei a 6-2. táblázatban) |
+| $R_s$, $R_\Sigma$ | állórész-tekercsellenállás ($6{,}43\ \text{m}\Omega$), illetve a csatlakozásokkal és félvezető-híddal vett eredő ellenállás ($7{,}82\ \text{m}\Omega$, $22\,{}^\circ\text{C}$-on) |
 | $\mathbf P(\theta_e)$, $\mathbf J$ | a $dq\to\alpha\beta$ forgatás mátrixa, illetve a negyedfordulat-mátrix |
-| $\mathbf L_{dq}$ | differenciális induktivitás tenzor, elemei $L_{dd}$, $L_{dq}$, $L_{qd}$, $L_{qq}$ |
+| $\mathbf L_{dq}$ | differenciális induktivitásmátrix, elemei $L_{dd}$, $L_{dq}$, $L_{qd}$, $L_{qq}$ |
 | $\mathbf a_h$, $\mathbf b_h$ | a fluxus $h$-adrendű koszinuszos, illetve szinuszos együtthatóvektora |
 | $\mathbf U_{c,h}$, $\mathbf U_{s,h}$ | a fluxuskorrekció feszültségalakjának együtthatói (6. fejezet) |
-| $\mathbf w_{dq}$ | az állórészi áramdinamikában szereplő sebességi vektor |
 | $T_s$ | az áramhurok mintavételi ideje ($100\ \mu\text{s}$) |
-| $h$ | harmonikus rendje (az $\mathbf a_h$, $\mathbf b_h$ jelölésben), a megfigyelő fejezetében pólusmutató index |
-| $\delta$ | a jelölttávolság, illetve a perturbációs korlát (a környezetből derül ki) |
-| $\theta_0$, $L_{dd,0}$, $\mathbf L_{\mathrm{mean}}$ | a munkaponti szög, a munkaponti $L_{dd}$ és az átlagos induktivitás tenzor |
+| $h$ | harmonikus rend az $\mathbf a_h$, $\mathbf b_h$ együtthatókban (6.1. alfejezet), illetve dimenziótlan pólusmegerősítési mutató a HFI energiaarányában (8.3.4. alfejezet) |
+| $\delta$ | a HFI szögjelöltjeinek távolsága (8.3.2. alfejezet), illetve a folytonos Super-Twisting modell normalizált perturbációjának korlátja (8.4.2. alfejezet), külön helyi definícióval |
+| $\theta_0$, $L_{dd,0}$, $\mathbf L_{\mathrm{mean}}$ | a munkaponti szög, a munkaponti $L_{dd}$ és az átlagos induktivitásmátrix |
 | $K_P$, $K_I$, $K_A$ | a megfigyelő hangolási erősítései ($\text{rad}^2/\text{s}$, $\text{rad}^2/\text{s}^2$, $\text{rad}^2/\text{s}^3$) |
 
 ## 12.10. A szenzor nélküli algoritmus szerkezete (pszeudokód)
@@ -764,7 +764,8 @@ KOORDINATOR_LEPES()
   SMO-ágú állapot: SMO_LEPES(), HFI_ELOTOLTES()
   átmenet:
     Kikapcsolt → Inicializálás → HFI-befogás
-    HFI-befogás: pólus kész és követésképes → HFI-követés
+    HFI-befogás:
+      ha pólus kész és követésképes → HFI-követés
     HFI-követés, Átváltási előtöltés, Újrazárás:
       nem megerősített polaritás → Újrazárás
       |ω| ≥ ω_high (400 min⁻¹)
@@ -775,15 +776,18 @@ KOORDINATOR_LEPES()
       elvetés, θ_pred visszaállítása, Újrazárás (8 ciklus)
 
 HFI_LEPES()
-  u_vivő = A_eff · s[k mod 4]  // A_eff = 2,5 V, majd 5,0 V
+  // A_eff = 2,5 V, majd 5,0 V
+  u_vivő = A_eff · s[k mod 4]
   ha a polaritás nem megerősített és a PLL behúzott:
     u_d = +1,75 V (k_pol = 0..3, 12..15)
     u_d = −1,75 V (k_pol = 4..11)           // 16 ciklus
   m = (i_0 − 3·i_1 + 3·i_2 − i_3) / 4
-  θ_0 = W(θ_pred − 1,5·ω·T_s), θ± = θ_0 ± 5°
+  θ_0 = W(θ_pred − 1,5·ω·T_s)
+  θ± = θ_0 ± 5°
   p± = előrejelzés a teljes fluxustérképből (keresőtábla)
   s±, J± = legkisebb négyzetes illesztés (m, p±)
-  ha S ≤ S_min = 0,12 rad⁻¹: e = 0
+  ha S ≤ S_min = 0,12 rad⁻¹:
+    e = 0
   (θ, ω) = harmadrendű PLL, minőségi kapu (20 ciklus)
 
 SMO_LEPES()
@@ -795,3 +799,21 @@ SMO_LEPES()
 ```
 
 A pszeudokód nem tartalmazza a hibakezelést, azt a 8.5.2. alfejezet írja le.
+
+
+## 12.11. A hatodik harmonikus amplitúdóösszesítésének ellenőrzése
+
+A megőrzött próbapadi amplitúdóösszesítés hat munkapontban tartalmazza a diagnosztikai villamos szöghiba második, negyedik és hatodik rendű amplitúdóját ($A_2$, $A_4$, $A_6$, 12-33. táblázat). A közölt értékek fokban megadott harmonikus amplitúdók. A három rendre korlátozott ellenőrző mutató $\eta_{6,\{2,4,6\}}=A_6^2/(A_2^2+A_4^2+A_6^2)$. Egész villamos periódusokon, azonos normalizálású ortogonális harmonikusoknál a $1/2$ középérték-tényező kiesik a hányadosból.
+
+**12-33. táblázat: A közölt harmonikus amplitúdók és a három rendre korlátozott négyzetes részarány. A motor fordulatszáma mechanikai, az amplitúdók villamos szögben értendők.**
+
+| Fordulatszám [min⁻¹] | Nyomaték [N m] | $A_2$ [°] | $A_4$ [°] | $A_6$ [°] | $\eta_{6,\{2,4,6\}}$ [%] |
+|---:|---:|---:|---:|---:|---:|
+| 50 | 0 | 1,46 | 0,43 | 6,09 | 94,12 |
+| 50 | 5 | 0,31 | 0,23 | 7,32 | 99,72 |
+| 50 | 15 | 0,84 | 0,12 | 9,00 | 99,12 |
+| 50 | 20 | 1,07 | 0,15 | 8,85 | 98,53 |
+| 100 | 5 | 0,35 | 0,08 | 3,59 | 99,01 |
+| 1500 | 0 | 1,10 | 0,30 | 2,17 | 78,37 |
+
+A hatodik rend mind a hat közölt pontban a három rend közül a legnagyobb amplitúdójú. Ez az ellenőrzés kizárólag az összesített amplitúdók számtani viszonyát adja meg. Az összesítés nem rögzíti az alapul szolgáló időablakokat, a mintaszelekciót és az összes felbontott harmonikus rendet, ezért a mutató nem azonos a teljes, zajt és további rendeket is tartalmazó szöghibajel H6-energiarészarányával. Teljes spektrális részarányhoz ugyanazon munkapont állandósult, egész villamos periódusokat lefedő ablakán, azonos mintaszelekcióval és meghatározott rendhalmazzal kell a Fourier-illesztést újra elvégezni. Az itt közölt táblázat nem helyettesíti ezt a mintaszintű vizsgálatot.

@@ -995,7 +995,7 @@ A 7-3. táblázat ezért minden feltárt korláthoz annak okát és a következ�
 
 | Ág | Korlát | Ok | Követelmény | A 8. fejezet megoldási iránya |
 |:---|:---|:---|:---|:---|
-| HFI | $k_{\mathrm{diag}}$ eltűnik vagy előjelet vált a munkaponttal | Diagonális $\mathbf L_{dq}$: a $L_{dq}$, $L_{qd}$ kereszttagok elhagyása | Teljes $\mathbf L(\mathbf i)$ tenzor használata | Irány-normalizált, teljes fluxus-LUT-alapú jelöltösszevetés |
+| HFI | $k_{\mathrm{diag}}$ eltűnik vagy előjelet vált a munkaponttal | Diagonális $\mathbf L_{dq}$: a $L_{dq}$, $L_{qd}$ kereszttagok elhagyása | Teljes $\mathbf L(\mathbf i)$ tenzor használata | Irány-normalizált, teljes fluxustérképes jelöltösszevetés |
 | HFI | Téves zárás, ha $\rho_L\to 0$ | A $\lVert\Delta\mathbf i_h\rVert$ norma nem azonos az érzékenységgel | A szögjelöltek megkülönböztethetőségének vizsgálata | Érzékenységi mérték és kapuzás |
 | HFI | Maradó $\Delta\theta$ kereszttelítődés miatt | Utólagos, átlagos szögkorrekció | Keresztcsatolás és szögfüggés a predikcióban | Teljes tenzor, fluxusfelharmonikusok |
 | HFI | A $\hat\theta_H$ és $\hat\theta_H+\pi$ felcserélődése | Induláskori teszt, $\pi$-periodikus PLL | Polaritás csak jól elkülönülő jelöltekből | Amplitúdót megtartó polaritásvizsgálat |

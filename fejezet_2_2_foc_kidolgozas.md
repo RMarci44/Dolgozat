@@ -305,7 +305,7 @@ Az integráló tag minden mintában $K_iT_se_x(k)$ feszültségnövekményt ad a
 
 Erősítésváltáskor az új paraméterezés az előző mintából megmaradt állapotból folytatja a szabályozást. A tárolt kimenet és hibajel megfelelő kezelésével a feszültségparancs a paramétercsere során is folytonos maradhat. Ez a lökésmentes erősítésváltás feltétele.
 
-#### A teljes fluxus-LUT előrecsatolása
+#### A teljes fluxustérképes előrecsatolása
 
 Az előrecsatolás a (5.31) áram- és szögfüggő fluxusmodelljét a referencia-munkapontban értékeli ki. A Fourier-felbontás és deriváltjai az 5.1.3. szakaszban szerepelnek. A szabályozási kiértékelés jelölése:
 
