@@ -41,7 +41,7 @@ A 7-2. táblázat az áttekintett megoldások jellemzőit foglalja össze. Más 
 
 ## 7.3. A vizsgált kiinduló változat
 
-A kiinduló megoldás a szerző korábbi, vállalati környezetben készült munkája, nem új eredmény. Becsült tengelyű négyszöghullámú gerjesztést, külön szögkorrekciókat és hiszterézises átváltást alkalmaz (blokkvázlatát és hívási sorrendjét a 12.7. függelék 12-29. ábrája mutatja). A dolgozat hozzájárulása az azonosított motoron végzett korláttanalízis (7.7. alfejezet) és a 8. fejezet új eljárása.
+A kiinduló megoldás a szerző korábbi, vállalati környezetben készült munkája, nem új eredmény. Becsült tengelyű négyszöghullámú gerjesztést, külön szögkorrekciókat és hiszterézises átváltást alkalmaz (blokkvázlatát és hívási sorrendjét a 12.7. függelék 12-27. ábrája mutatja). A dolgozat hozzájárulása az azonosított motoron végzett korláttanalízis (7.7. alfejezet) és a 8. fejezet új eljárása.
 
 **7-3. táblázat: A kiinduló konfiguráció fő beállításai.**
 

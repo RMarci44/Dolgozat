@@ -12,7 +12,7 @@
   "typography": "gpk-single",
   "table_layout": "content-weighted-10pt",
   "citation_identity_docx": {
-    "path": "C:\\Users\\Marci\\OneDrive - Budapesti Műszaki és Gazdaságtudományi Egyetem\\Diplomamunka\\Dolgozat\\C9BUSV_diplomamunka_reszletes.docx",
+    "path": "Dolgozat\\C9BUSV_diplomamunka_reszletes.docx",
     "sha256": "a38d365640d10dc1ac1f848e58a97c0847901ab0ed101399bcb6f84f0417eafb"
   },
   "bibliography_page_allowance": 2,
@@ -32,9 +32,9 @@
       "target_pages": 9
     },
     "6": {
-      "words": 1800,
-      "display_equations": 15,
-      "figures": 3,
+      "words": 3300,
+      "display_equations": 24,
+      "figures": 7,
       "tables": 3,
       "target_pages": 5
     },

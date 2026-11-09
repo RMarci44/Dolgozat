@@ -43,7 +43,7 @@ The simulation reproduced the transitions between the two estimation methods wel
 | Szövegblokkok létrehozása | GitHub Copilot, OpenAI Codex | Nyelvi és formai átdolgozás az egész dolgozatban (Összefoglaló, Abstract, 4–10. fejezet, 12.1–12.11. függelék) | 20% |
 | Prompt lényegi része | A szerző szakmai tartalmának tömörebb, következetes terminológiájú megfogalmazása, a korlátok és az érvényességi kör pontosítása. | | |
 | Képek generálása illusztrációs célból | OpenAI képgeneráló (Codex) | Érintett illusztráció: a 6-1. ábra szerinti Kelvin-mérés | 100% (egy ábra) |
-| Adatvizualizáció, grafikonok generálása adatpontok alapján | GitHub Copilot | 5–10. fejezet ábrái és a 12.3–12.7. függelék (12-1–12-29. ábra) | 25% |
+| Adatvizualizáció, grafikonok generálása adatpontok alapján | GitHub Copilot | 5–10. fejezet ábrái és a 12.3–12.7. függelék (12-1–12-27. ábra) | 25% |
 | Prompt lényegi része | Mérési és szimulációs adatsorok megjelenítése a szerző által meghatározott jelekkel és időablakokkal. | | |
 | Prezentáció készítése | – | – | – |
 | Egyéb (nevezze meg) | – | – | – |
@@ -612,19 +612,11 @@ Két futás értékelhető: az $1000\ \text{min}^{-1}$ és az $1500\ \text{min}^
 
 A két futás statisztikája hasonló, a pontok mindegyike konvergált vagy kiváló minősítéssel zárult, romló vagy iterációkorlátos lezárás nem fordult elő. Az utolsó érvényes hiba a $440$ pont $60\%$-ában kisebb az elsőnél, a medián $8{,}23\ \text{A}$-ről $5{,}87\ \text{A}$-re csökkent. A fordulatszám-eltérés jelzőbit $15$ pontban ($3{,}4\%$) átmenetileg beállt, a futás ezután is végigért a rácson. A pontokon belül a hibasor nem monoton, az eredményjelző szerint javuló és csökkentett lépésközzel megismételt lépések váltakoznak, ezért a pontonkénti legkisebb hiba mediánja ($3{,}12\ \text{A}$) kisebb az utolsó értékénél. A pontok $97\%$-a a leállási feltétellel, nem a $0{,}25\ \text{A}$-es elfogadási küszöbbel zárult.
 
-Az állórész-ellenállás rögzített értéke a futások első és utolsó tizedének mediánja szerint $6{,}84\ \text{m}\Omega$-ról $7{,}07\ \text{m}\Omega$-ra ($40{,}2\to50{,}4\,{}^\circ\text{C}$), illetve $6{,}89\ \text{m}\Omega$-ról $7{,}07\ \text{m}\Omega$-ra ($42{,}7\to51{,}0\,{}^\circ\text{C}$) nőtt. Ez egyezik a 6. fejezet $R_s$ modelljével ($6{,}43\ \text{m}\Omega$ $22\,{}^\circ\text{C}$-on, $22{,}4\ \mu\Omega/\text{K}$), amely ezeken a hőmérsékleteken $6{,}84$, $7{,}07$, $6{,}89$, illetve $7{,}08\ \text{m}\Omega$ értéket ad. Az egyezés a rögzített érték modellalapú eredetére utal, nem független ellenállásmérés. A 6.6. alfejezet referencia-bejárásának szögátlagolt $\bar\lambda_d(i_d,i_q)$ és $\bar\lambda_q(i_d,i_q)$ fluxusfelületeit a 12-27. ábra, a $q$ tengelyű 2., 4. és 6. rendű térbeli fluxus-felharmonikus amplitúdókat a 12-28. ábra, a 7.3. alfejezetben ismertetett kiinduló hibrid helyzetbecslő blokkvázlatát és hívási sorrendjét pedig a 12-29. ábra mutatja.
-
-![Az azonosított szögátlagolt fluxusfelületek](<../abrak/figures/chapter6/fig_6_mean_flux.png>){width=88%}
-
-**12-27. ábra: A referencia-bejárás szögátlagolt hossz- ($\bar\lambda_d$) és keresztirányú ($\bar\lambda_q$) fluxuskapcsolódási felületei az $(i_d,i_q)$ áramsíkon (6.6. alfejezet).**
-
-![A keresztirányú fluxuskapcsolódás térbeli felharmonikus amplitúdói](<../abrak/figures/chapter6/fig_6_harmonic_amplitudes_q.png>){width=88%}
-
-**12-28. ábra: A keresztirányú fluxuskapcsolódás ($\lambda_q$) azonosított 2., 4. és 6. villamos szögrendű térbeli felharmonikus amplitúdói az $(i_d,i_q)$ áramsíkon (6.6. alfejezet).**
+Az állórész-ellenállás rögzített értéke a futások első és utolsó tizedének mediánja szerint $6{,}84\ \text{m}\Omega$-ról $7{,}07\ \text{m}\Omega$-ra ($40{,}2\to50{,}4\,{}^\circ\text{C}$), illetve $6{,}89\ \text{m}\Omega$-ról $7{,}07\ \text{m}\Omega$-ra ($42{,}7\to51{,}0\,{}^\circ\text{C}$) nőtt. Ez egyezik a 6. fejezet $R_s$ modelljével ($6{,}43\ \text{m}\Omega$ $22\,{}^\circ\text{C}$-on, $22{,}4\ \mu\Omega/\text{K}$), amely ezeken a hőmérsékleteken $6{,}84$, $7{,}07$, $6{,}89$, illetve $7{,}08\ \text{m}\Omega$ értéket ad. Az egyezés a rögzített érték modellalapú eredetére utal, nem független ellenállásmérés. A 7.3. alfejezetben ismertetett kiinduló hibrid helyzetbecslő blokkvázlatát és hívási sorrendjét a 12-27. ábra mutatja.
 
 ![A kiinduló hibrid helyzetbecslő szerkezete és végrehajtási sorrendje](<../abrak/figures/chapter7/fig_7_1_old_sensorless_structure.png>){width=88%}
 
-**12-29. ábra: A kiinduló skalár HFI és redukált SMO hibrid helyzetbecslő blokkvázlata és végrehajtási sorrendje (7.3. alfejezet).**
+**12-27. ábra: A kiinduló skalár HFI és redukált SMO hibrid helyzetbecslő blokkvázlata és végrehajtási sorrendje (7.3. alfejezet).**
 
 ## 12.8. A paraméter-perturbációs vizsgálat szoftverállapotonkénti összevetése
 
