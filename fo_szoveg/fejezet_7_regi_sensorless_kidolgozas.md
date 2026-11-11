@@ -59,9 +59,9 @@ A $K_1$ és $K_2$ paramétereket a diszkrét megvalósítás közvetlenül a (7.
 
 ## 7.4. A kis sebességű HFI-ág
 
-A becsült belső $\hat d$-tengelyre irányított feszültség két pozitív és két negatív ciklusból áll. A FOC számára használt szög a korrekció és a keverés miatt eltérhet a belső HFI-szögtől, ezért a gerjesztés irányát a két rendszer között transzformálni kell. Az injektálás idején az áramszabályozó feszültségkerete $1{,}5V_{\mathrm{inj}}$ értékkel csökken, mert az injektált és a szabályozói feszültséget ugyanaz a közbenső köri feszültség fedezi. A $2\ \text{V}$-os amplitúdó így $3\ \text{V}$ feszültségtartalékot (a $28\ \text{V}$ kb. $11\%$-át) foglal le az egyidejű $d$- és $q$-irányú moduláció telítésmentes kiszolgálására.
+A becsült belső $\hat d$-tengelyre irányított feszültség két pozitív és két negatív ciklusból áll. A FOC számára használt szög a korrekció és a keverés miatt eltérhet a belső HFI-szögtől, ezért a gerjesztés irányát a két rendszer között transzformálni kell. Az injektálás idején az áramszabályozó feszültségkerete $1{,}5U_{\mathrm{inj}}$ értékkel csökken, mert az injektált és a szabályozói feszültséget ugyanaz a közbenső köri feszültség fedezi. A $2\ \text{V}$-os amplitúdó így $3\ \text{V}$ feszültségtartalékot (a $28\ \text{V}$ kb. $11\%$-át) foglal le az egyidejű $d$- és $q$-irányú moduláció telítésmentes kiszolgálására.
 
-A sorozat $0$, $1$ és $3$ indexű mintáiból:
+A rövid impulzusok áramlépése az (5.48) kisjelű közelítéséből, az (5.84) összefüggés szerint adódik. A mintákból a gerjesztésre jellemző növekményt a következő differencia emeli ki:
 
 $$
 \Delta\mathbf i_{\alpha\beta}
@@ -73,7 +73,7 @@ A súlyok a konstans és lineárisan változó alapáramot kioltják, általáno
 
 $$
 \Delta\mathbf i_{\alpha\beta,h}
-\approx\kappa_HT_sV_{\mathrm{inj}}
+\approx\kappa_HT_sU_{\mathrm{inj}}
 \mathbf L_{\alpha\beta}^{-1}
 \begin{bmatrix}\cos\hat\theta_H\\\sin\hat\theta_H\end{bmatrix},
 \qquad
@@ -88,7 +88,7 @@ A diagonális, helyileg állandó induktivitásmátrix-modellben a $\tilde\theta
 $$
 \begin{aligned}
 \Delta\mathbf i_{\hat d\hat q}
-&\approx\kappa_HT_sV_{\mathrm{inj}}
+&\approx\kappa_HT_sU_{\mathrm{inj}}
 \begin{bmatrix}
 \Sigma_Y+\Delta_Y\cos(2\tilde\theta_H)\\
 \Delta_Y\sin(2\tilde\theta_H)
@@ -131,22 +131,22 @@ $$
 \tag{7.19}
 $$
 
-A kimenet $\hat\theta_{H,\mathrm{out}}=\operatorname{wrap}_{2\pi}(\hat\theta_H+\varphi_\Delta)$. A táblázatos korrekció nyílt hurkú, ezért pontatlansága maradó szöghibát okoz. A kezdeti polaritásteszt pozitív és negatív $d$-irányú impulzus csúcsáramát hasonlítja össze. A $20\ \text{ms}$ beállás, $4\ \text{ms}$ impulzus és $12\ \text{ms}$ várakozás mellett a konfigurált küszöb $c_P=0{,}05$, legfeljebb három ismétléssel. A teszt szükség esetén $\pi$ nagyságú korrekciót ad, folyamatos polaritásellenőrzést azonban nem biztosít.
+A kimenet $\hat\theta_{H,\mathrm{out}}=W(\hat\theta_H+\varphi_\Delta)$. A táblázatos korrekció nyílt hurkú, ezért pontatlansága maradó szöghibát okoz. A kezdeti polaritásteszt pozitív és negatív $d$-irányú impulzus csúcsáramát hasonlítja össze. A $20\ \text{ms}$ beállás, $4\ \text{ms}$ impulzus és $12\ \text{ms}$ várakozás mellett a konfigurált küszöb $c_P=0{,}05$, legfeljebb három ismétléssel. A teszt szükség esetén $\pi$ nagyságú korrekciót ad, folyamatos polaritásellenőrzést azonban nem biztosít.
 
 ## 7.5. A nagy sebességű SMO-ág
 
-A kiinduló árammegfigyelő redukált kiterjesztett indukált feszültségmodellt használ:
+Az (5.48) állórészi feszültségegyenlet lineáris határesetében $\mathbf L_{dq}=\operatorname{diag}(L_d,L_q)$ és a fluxus explicit szögderiváltja nulla. Ha az induktív tagból kiemeljük az $L_d\dot{\mathbf i}_{\alpha\beta}$ részt, a feszültségegyenlegben $-\omega_e(L_d-L_q)\mathbf J\mathbf i_{\alpha\beta}$ keresztcsatolás és a $q$ irányba eső $\omega_e[\Psi_{\mathrm{PM}}+(L_d-L_q)i_d]-(L_d-L_q)\dot i_q$ marad. A megfigyelő az utóbbi tag állórészi vektorát becsüli. Az áramderiváltra rendezve a keresztcsatolás előjele pozitív lesz. A kiinduló megfigyelő ennek redukált változatát alkalmazza:
 
 $$
 L_d^r\dot{\hat{\mathbf i}}_{\alpha\beta}
 =\mathbf u_{\alpha\beta}^{*}
 -R_s^r\hat{\mathbf i}_{\alpha\beta}
-+\omega_U(L_d^r-L_q^r)\mathbf J\hat{\mathbf i}_{\alpha\beta}
++\hat\omega_{e,\mathrm{in}}(L_d^r-L_q^r)\mathbf J\hat{\mathbf i}_{\alpha\beta}
 -\hat{\mathbf e}_{\alpha\beta}.
 \tag{7.27}
 $$
 
-A felső $r$ a megfigyelő modellparamétereit jelöli, $\omega_U$ a bemeneti sebesség, $\hat{\mathbf e}$ a $v_s$ szűrt értéke, vagyis a motor indukált feszültségének becslése, ezért negatív előjellel szerepel. Ez nem a teljes differenciális induktivitásmátrixszal felírt állórészi dinamika. Az $\mathbf s=\hat{\mathbf i}-\mathbf i$ hibából képzett ideális Super-Twisting korrekció komponensenként:
+A felső $r$ a megfigyelő modellparamétereit jelöli, $\hat\omega_{e,\mathrm{in}}$ a bemeneti sebesség, $\hat{\mathbf e}$ a $v_s$ szűrt értéke, vagyis a motor indukált feszültségének becslése, ezért negatív előjellel szerepel. Ez nem a teljes differenciális induktivitásmátrixszal felírt állórészi dinamika. Az $\mathbf s=\hat{\mathbf i}-\mathbf i$ hibából képzett ideális Super-Twisting korrekció komponensenként:
 
 $$
 v_s=K_1\sqrt{|s|}\operatorname{sgn}(s)+z,
@@ -176,10 +176,10 @@ A második sor ideális, rotorhelyzethez igazodó indukált feszültség mellett
 A felső küszöb fölött az SMO, az alsó alatt a HFI kerül előtérbe. A két küszöb között az állapot megmarad. A súly időalapúan változik, $w=1$ a HFI-, $w=0$ az SMO-kimenetet jelenti:
 
 $$
-\Delta\theta_{HS}=\operatorname{wrap}_{[-\pi,\pi)}
+\Delta\theta_{HS}=W_\pi
 (\hat\theta_{H,\mathrm{out}}-\hat\theta_S),
 \qquad
-\hat\theta_M=\operatorname{wrap}_{2\pi}
+\hat\theta_M=W
 (\hat\theta_S+w\Delta\theta_{HS}).
 \tag{7.38}
 $$
@@ -190,7 +190,7 @@ $$
 \begin{aligned}
 \hat\theta_{\mathrm{PLL},0}&=\hat\theta_{S,0}
 =\hat\theta_{H,\mathrm{out}},
-\qquad U_{S,0}=U_H,\qquad
+\qquad \xi_{\omega,S,0}=\xi_{\omega,H},\qquad
 \hat{\mathbf i}_{S,0}=\mathbf i_{\alpha\beta},\\
 \hat{\mathbf e}_{S,0}=\mathbf z_{S,0}
 &=\hat\omega_H(\lambda_d-L_q^ci_d)
@@ -200,15 +200,15 @@ $$
 \tag{7.41}
 $$
 
-Itt $U_H$ a HFI-PLL, $U_S$ az SMO-PLL integrátorállapota, $L_q^c$ pedig a korrekcióban használt táblázatos induktivitás. Az ellenkező irányú váltáskor a HFI belső szögéből a kimeneti korrekciót vissza kell vonni:
+Itt $\xi_{\omega,H}$ a HFI-PLL, $\xi_{\omega,S}$ az SMO-PLL integrátorállapota, $L_q^c$ pedig a korrekcióban használt táblázatos induktivitás. Az ellenkező irányú váltáskor a HFI belső szögéből a kimeneti korrekciót vissza kell vonni:
 
 $$
 \hat\theta_{H,0}
-=\operatorname{wrap}_{2\pi}(\hat\theta_S-\varphi_\Delta),
+=W(\hat\theta_S-\varphi_\Delta),
 \qquad
 \hat\theta_{H,\mathrm{out},0}=\hat\theta_S,
 \qquad
-U_{H,0}=\hat\omega_{H,0}=U_S.
+\xi_{\omega,H,0}=\hat\omega_{H,0}=\xi_{\omega,S}.
 \tag{7.42}
 $$
 
@@ -216,9 +216,9 @@ A visszatérő ág így az SMO-tól örökölt polaritással indul, nem új, fü
 
 $$
 \hat\theta_{\text{inaktív}}^{+}
-=\operatorname{wrap}_{2\pi}
+=W
 \left[\hat\theta_{\text{inaktív}}
-+0{,}1\operatorname{wrap}_{[-\pi,\pi)}
++0{,}1W_\pi
 (\hat\theta_M-\hat\theta_{\text{inaktív}})\right].
 \tag{7.43}
 $$
@@ -243,7 +243,7 @@ A 6. fejezet referencia-bejárásának négy differenciális induktivitásmátri
 
 *7-1. ábra: A referencia-bejárás szimmetrizált induktivitásmátrixának anizotrópiája, legkisebb induktivitású főtengelye és zérus $d$ áramú metszete. A szögpanelen a közel izotróp pontok kimaradnak. Az ábra numerikus modellvizsgálat, nem a korrigált HFI mért szöghibája.*
 
-A 7-1. ábra az $\mathbf L_s=(\mathbf L+\mathbf L^T)/2$ szimmetrikus részt használja. A relatív anizotrópia $\rho_L=(L_{\max}-L_{\min})/(L_{\max}+L_{\min})$. A $\rho_L\ge0{,}02$ feltételt teljesítő $192$ pont közül $134$ esetben a főtengely elfordulása meghaladja a $20^\circ$-ot.
+A 7-1. ábra az $\mathbf L_{dq,\mathrm{sym}}=(\mathbf L_{dq}+\mathbf L_{dq}^T)/2$ szimmetrikus részt használja. A relatív anizotrópia $\rho_L=(L_{\max}-L_{\min})/(L_{\max}+L_{\min})$. A $\rho_L\ge0{,}02$ feltételt teljesítő $192$ pont közül $134$ esetben a főtengely elfordulása meghaladja a $20^\circ$-ot.
 
 Az $i_d=0$, $i_q=140\ \text{A}$ pontban a II. sorozat referencia-bejárása alapján $L_{dd}=50{,}22\ \mu\text{H}$ és $L_{qq}=50{,}34\ \mu\text{H}$, a szimmetrizált kereszttag pedig $-18{,}37\ \mu\text{H}$. A teljes induktivitásmátrix anizotrópiája így közel $0{,}365$, a legkisebb induktivitású főtengely elfordulása pedig $+44{,}9^\circ$. A közel azonos diagonális elemek tehát nem bizonyítanak izotróp választ. A 8.1.2. alfejezet beágyazott táblái az I. mérési sorozat $-1000\ \text{min}^{-1}$-es bejárásából készültek $i_q$-szimmetrizálással és természetes szomszédos interpolációval: ebben hét perempontpár a pozitív $+i_q$ oldali értéket vette át, az $(i_d=0,i_q=\pm160\ \text{A})$ kiugró pontpárt pedig a négy közvetlen szomszéd számtani közepe ($\lambda_d=10{,}1293\ \text{mWb}$, $\lambda_q=\pm11{,}3580\ \text{mWb}$) pótolta, ami az $i_q=140\ \text{A}$ pont középponti differenciájában $94{,}05\ \mu\text{H}$ nyomot és kb. $1772\ \mu\text{H}^2$ determinánst ad (a 18 bejárás nyoma ebben a pontban $93{,}1\ldots105{,}5\ \mu\text{H}$).
 
@@ -251,9 +251,14 @@ Ezek kvázistatikus fluxusderiváltból kapott modelljellemzők. A megvalósít�
 
 ## 7.8. Követelmények a továbbfejlesztett becslővel szemben
 
-Az új architektúrának a teljes munkapontfüggő differenciális induktivitásmátrixot, a kereszttagokat és a szögderiváltat közös motorleírásban kell használnia. A HFI hibajelét a modell helyzetérzékenységéhez kell kötni, és elégtelen érzékenységnél a korrekciót korlátozni szükséges. A mágneses polaritást az indulást követően is ellenőrizhető információval kell összekapcsolni.
+A feltárt fizikai és végrehajtási korlátokból (12-4. táblázat) négy tervezési követelmény adódik:
 
-Az indukált feszültségre épülő ágnak a teljes sebességi vektorhoz kell viszonyítania a megfigyelt feszültséget. Az átváltásban a szögfolytonosság mellett az állapotok, a sebesség és a megbízhatóság összhangja is követelmény. E szempontok indokolják a 8. fejezet teljes fluxustérképre épülő szerkezetét, teljesülésük azonban szimulációs és fizikai bizonyítékot egyaránt igényel.
+- A motorleírás kövesse az induktivitás és a forgási fluxus munkapontfüggését. A kis sebességű ágban a kereszttelítődés és a szögfüggő felharmonikusok is befolyásolják a mért áramválaszt.
+- A becslő akkor korrigálja a szöget, amikor a mérhető válasz kellően érzékeny a rotor helyzetére. Állóhelyzeti induláskor a tengely meghatározása mellett a mágneses polaritást is azonosítani kell a nyomaték engedélyezése előtt.
+- A nagy sebességű ág a megfigyelt feszültséget az induktív és a forgási tagot egyaránt tartalmazó modellhez viszonyítsa. Az időzítés és az integrálás a teljes vizsgált fordulatszám-tartományban őrizze meg a becslés pontosságát.
+- Átváltáskor a szög és a sebesség maradjon folytonos, a két tekercsrendszer pedig azonos ciklushoz tartozó becslést használjon.
+
+A 8. fejezet e követelményekhez rendeli a tervezési megoldásokat. A 9. és a 10. fejezet rendre szimulációban és próbapadon vizsgálja a működést.
 
 ## Irodalomjegyzék
 

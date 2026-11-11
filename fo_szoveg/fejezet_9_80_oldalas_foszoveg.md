@@ -24,11 +24,11 @@ A redundáns EPS-motor két háromfázisú tekercsrendszere közös forgórészh
 
 ### 9.1.3. Inverter, mérési jelek és visszacsatolás
 
-A 7.5. és 7.7. alfejezetben bemutatott feszültségmodell-eltérés miatt a szimulációban külön szerepel a szabályozó feszültségparancsa és az inverter kimeneti feszültsége. Az átlagolt invertermodell a közbenső köri $U_{dc}$ egyenfeszültségből és az egy szabályozási periódussal ($T_{ctrl}$) késleltetett $d_x\in[0;1]$ ($x\in\{a,b,c\}$) fázisonkénti kitöltési tényezőből számítja a felezőponthoz viszonyított feszültséget:
+A 7.5. és 7.7. alfejezetben bemutatott feszültségmodell-eltérés miatt a szimulációban külön szerepel a szabályozó feszültségparancsa és az inverter kimeneti feszültsége. Az átlagolt invertermodell a közbenső köri $U_{\mathrm{DC}}$ egyenfeszültségből és az egy szabályozási periódussal ($T_{ctrl}$) késleltetett $d_x\in[0;1]$ ($x\in\{a,b,c\}$) fázisonkénti kitöltési tényezőből számítja a felezőponthoz viszonyított feszültséget:
 
 $$
 u_{x,k}
-=\bigl(d_{x,k-1}-0{,}5\bigr)\,U_{dc},
+=\bigl(d_{x,k-1}-0{,}5\bigr)\,U_{\mathrm{DC}},
 \qquad x\in\{a,b,c\}.
 \tag{9.1}
 $$
@@ -45,13 +45,13 @@ A 9-2. ábra a három modellváltozatot szemlélteti a mágneses leírás és az
 
 ### 9.2.1. A paraméteres kiinduló motor
 
-Az örökölt környezet állandó $L_d, L_q$ induktivitásokra, $R_s$ állórész-ellenállásra és $\Psi_{PM}$ permanensmágnes-fluxusra épült (5.1.3. alfejezet):
+Az (5.26) feszültségegyenletet a (5.17) szerint a forgó rendszerbe transzformálva $\dot{\boldsymbol\lambda}_{dq}=\mathbf u_{dq}-R_s\mathbf i_{dq}-\omega_e\mathbf J\boldsymbol\lambda_{dq}$ adódik. A szimuláció ezt a fluxusderiváltat integrálja. Az örökölt környezet állandó $L_d, L_q$ induktivitásokra, $R_s$ állórész-ellenállásra és $\Psi_{\mathrm{PM}}$ permanensmágnes-fluxusra épült (5.1.3. alfejezet):
 
 $$
 \dot{\boldsymbol\lambda}_{dq}
 =\mathbf u_{dq}-R_s\mathbf i_{dq}-\omega_e\mathbf J\boldsymbol\lambda_{dq},
 \qquad
-i_d=\frac{\lambda_d-\Psi_{PM}}{L_d},
+i_d=\frac{\lambda_d-\Psi_{\mathrm{PM}}}{L_d},
 \qquad
 i_q=\frac{\lambda_q}{L_q}.
 \tag{9.2}
@@ -61,7 +61,7 @@ Az állandó paraméteres leírás csak az ideális alapdinamikát adja vissza, 
 
 ### 9.2.2. Külön kis- és nagyfrekvenciás modellág
 
-A második motorreprezentáció az alapharmonikus (LF) viselkedést és a nagyfrekvenciás (HF) injektálási választ két párhuzamos ágra bontja (9-2. ábra, részletesebben 12-1. ábra). Az $\mathbf u_{dq}$ kapocsfeszültséget egy $\omega_c=2\pi\cdot 500\ \text{rad/s}$ sarokfrekvenciájú elsőrendű szűrőpár választja szét $\mathbf u_{dq}^{\mathrm{LF}}$ és $\mathbf u_{dq}^{\mathrm{HF}}=\mathbf u_{dq}-\mathbf u_{dq}^{\mathrm{LF}}$ összetevőre. Az LF-ág a fluxusállapotból kétdimenziós inverz táblákkal ($\mathbf g_{\mathrm{LF}}$) számítja az alapharmonikus áramot, a HF-ág pedig az $1850\ \text{Hz}$-en mért szimmetrikus $\mathbf L_{dq}^{\mathrm{HF}}(\mathbf i_{dq}^{\mathrm{LF}})$ differenciális induktivitásmátrixból a nagyfrekvenciás áramválaszt (a mérési frekvencia eltér a $2{,}5\ \text{kHz}$-es injektálási frekvenciától, a frekvenciafüggést a MIL nem vizsgálja):
+A második motorreprezentáció az alapharmonikus (LF) viselkedést és a nagyfrekvenciás (HF) injektálási választ két párhuzamos ágra bontja (9-2. ábra, részletesebben 12-1. ábra). Az $\mathbf u_{dq}$ kapocsfeszültséget egy $\omega_c=2\pi\cdot 500\ \text{rad/s}$ sarokfrekvenciájú elsőrendű szűrőpár választja szét $\mathbf u_{dq}^{\mathrm{LF}}$ és $\mathbf u_{dq}^{\mathrm{HF}}=\mathbf u_{dq}-\mathbf u_{dq}^{\mathrm{LF}}$ összetevőre. Az LF-ág a fluxusállapotból kétdimenziós inverz táblákkal ($\mathbf g_{\mathrm{LF}}$) számítja az alapharmonikus áramot, a HF-ág pedig az $1850\ \text{Hz}$-en mért szimmetrikus $\mathbf L_{dq}^{\mathrm{HF}}(\mathbf i_{dq}^{\mathrm{LF}})$ differenciális induktivitásmátrixból a nagyfrekvenciás áramválaszt (a mérési frekvencia eltér a $2{,}5\ \text{kHz}$-es injektálási frekvenciától, a frekvenciafüggést a MIL nem vizsgálja): A kisfrekvenciás állapot az (5.26) forgó rendszerű alakját követi. A nagyfrekvenciás ághoz az (5.48) gerjesztett és gerjesztés nélküli egyenletének különbségéből az induktív és az ohmos tag marad, a sebességfüggő tag injektálás okozta változása elhanyagolható közelítésként. Ez az (5.84) impulzusválaszának ellenállást is figyelembe vevő megfelelője.
 
 $$
 \begin{aligned}
@@ -82,14 +82,14 @@ Mindkét táblacsalád a $12\times 21$-es áramrácson ($i_d \in [-200; +20]\ \t
 
 ### 9.2.3. Közös fluxusállapotú, harmonikus motor
 
-A harmadik motorreprezentáció a 6. fejezet (6.1)–(6.2) összefüggései szerinti, átlagos és szögfüggő ($\mathcal H=\{2,4,6\}$) fluxustáblákra épül. A teljes $\mathbf u_{dq}$ kapocsfeszültség egyetlen közös $\boldsymbol\lambda_{dq}$ fluxusállapotot hajt meg, amelyből szögfüggő numerikus inverz leképezés állítja elő az állórészáramot (9-3. ábra):
+A harmadik motorreprezentáció a 6. fejezet (6.1)–(6.2) összefüggései szerinti, átlagos és szögfüggő ($\mathcal H=\{2,4,6\}$) fluxustáblákra épül. A fluxusállapot egyenlete továbbra is az (5.26) forgó rendszerű alakja. A (9.2) lineáris áram-visszaszámítása helyébe a (6.1) szögfüggő fluxustérkép numerikus inverze, $\mathbf g_\lambda$ lép. Az explicit szögfüggést így az áramrekonstrukció értékeli ki a közös fluxusállapotból (9-3. ábra):
 
 $$
 \dot{\boldsymbol\lambda}_{dq}
 =\mathbf u_{dq}-R_s\mathbf i_{dq}-\omega_e\mathbf J\boldsymbol\lambda_{dq},
 \qquad
 \mathbf i_{dq}
-=\boldsymbol\lambda_{dq}^{-1}\!\left(\boldsymbol\lambda_{dq},\theta_e\right).
+=\mathbf g_\lambda\!\left(\boldsymbol\lambda_{dq},\theta_e\right).
 \tag{9.4}
 $$
 
@@ -115,11 +115,13 @@ A 7. fejezet kiinduló hibrid becslőjéhez a külön LF/HF motormodell (9.4–9
 
 ### 9.3.1. Modell, kézzel kezelt C-kód és a célhardveres megvalósítás eltérései
 
+A MIL-vizsgálat a becslési elvet, a terhelés alatti követést és az átváltási logikát ellenőrzi szabályozott körülmények között. A 10. fejezet külön értékeli a célhardveren megvalósított indulást, a fizikai szögreferenciához viszonyított hibát és a gyorshívás futásidejét. Az állóhelyzeti pólusazonosítás mindkét környezetben vizsgálható, a megvalósított eljárás azonban eltér.
+
 A hajtáskörnyezet a kézzel kezelt motorvezérlő C-függvényeket Simulink C Function blokkokon keresztül hívja. Noha a szimulációs (MIL) és a célhardveres (elektronikus vezérlőegység, ECU) C-kód közös matematikai magra épül, a két implementáció a futtatókörnyezeti kényszerek és a próbapadi tapasztalatok miatt több szerkezeti ponton eltér (12-6. táblázat a 12.3. függelékben):
 
-- **Kéttekercselésű ütemezés és memóriavédelem:** a MIL-környezet a két tekercsrendszert szimmetrikusan futtatja, míg az ECU-n az $1024\ \text{B}$-os memóriavédelmi veremkeret és a $<42\ \mu\text{s}$-os becslői időkeret (az epizódok nélküli csúcsérték) miatt csak az első tekercsrendszer futtat teljes megfigyelőt, a második követő módban szinkronizálja a vivőlépést (8.2.1. alfejezet, 12-3. táblázat).
-- **Indulási pólusazonosítás és táblakorrekció:** a MIL C-kód $24$ jelöltes ($15^\circ$-os) indulási pásztázást, ellentétes pólusú költségellenőrzést ($C_{\mathrm o}<0{,}5\,C_{\mathrm p}$, javítási jelölt, 9.6.2. alfejezet) és passzív másodharmonikus korrelációt használ nyers táblákon, míg az ECU C-kód zárolt nulla áramreferencia mellett aktív, $16$ ciklusos ($\pm 1{,}75\ \text{V}$, $1{,}6\ \text{ms}$) bipoláris $\pm\hat d$ feszültségimpulzust, fésűszűrt energiaarányt ($h$) és szimmetrizált, $2{,}5\ \text{kHz}$-re forgatott induktivitástáblákat alkalmaz (8.1.2., 8.3.1. és 8.3.4. alfejezet).
-- **Mintavételi fázis és nagy sebességű integrátor:** a MIL-modell szinkron mintavételt feltételez és a hatodik felharmonikus korrekciót az SMO-ágban is vizsgálja, míg az ECU-n az $51{,}8\ \mu\text{s}$-os mintavételi eltolást a $w_u=0{,}568$ feszültségsúlyozás kompenzálja, az SMO pedig felharmonikus-lekérdezés nélkül, normamegőrző Cayley-forgatással fut. A MIL- és az ECU-szoftververzió egyezése nincs azonosítóval rögzítve, ezért a MIL-eredmények csak a 12-6. táblázat eltéréseivel együtt vihetők át az ECU-ra.
+- **Kéttekercselésű ütemezés és memóriavédelem:** a MIL-környezet a két tekercsrendszert szimmetrikusan futtatja, míg az ECU-n az $1024\ \text{B}$-os memóriavédelmi veremkeret ($240\ \text{B}$ HFI és $224\ \text{B}$ SMO részlánc) és az első tekercsrendszer gyorshívásán naplózott $39\ldots42\ \mu\text{s}$-os csúcs miatt csak az első tekercsrendszer futtat teljes megfigyelőt, a második követő módban szinkronizálja a vivőlépést (8.2.1. alfejezet, 12-3. táblázat).
+- **Indulási pólusazonosítás és táblakorrekció:** a MIL C-kód $24$ jelöltes ($15^\circ$-os) indulási pásztázást, ellentétes pólusú költségellenőrzést ($C_{\mathrm o}<0{,}5\,C_{\mathrm p}$, javítási jelölt, 9.6.2. alfejezet) és passzív másodharmonikus korrelációt használ nyers táblákon, míg az ECU C-kód fizikai szenzor nélküli $(0\ \text{rad}, 0\ \text{rad/s})$ kezdőállapotból, $\pm 45^\circ$-os $q$-tengelyi nyeregpont-kiléptetéssel, behúzás végi integrátor-nullázással és zárolt nulla áramreferencia mellett aktív, $16$ ciklusos ($\pm 1{,}75\ \text{V}$, $1{,}6\ \text{ms}$) bipoláris $\pm\hat d$ feszültségimpulzust, fésűszűrt energiaarányt ($\eta_{\mathrm{pol}}$) és szimmetrizált, $2{,}5\ \text{kHz}$-re forgatott induktivitástáblákat, valamint közös középponti áramú és középszögű hatodik harmonikus korrekciót alkalmaz (8.1.2–8.1.3., 8.3.1–8.3.4. alfejezet).
+- **Feszültségút, mintavételi fázis és nagy sebességű integrátor:** a MIL-modell szinkron mintavételt, SVPWM utáni kitöltésvisszaszámítást és az SMO-ágban is bekapcsolható hatodik felharmonikus korrekciót használ, míg az ECU-n a HFI-vivő és a pólusimpulzus közvetlenül az $\alpha\beta$ feszültségvektorhoz adódik, az $51{,}8\ \mu\text{s}$-os mintavételi eltolást a $w_u=0{,}568$ feszültségsúlyozás kompenzálja, az SMO pedig felharmonikus-lekérdezés nélkül, $0{,}25$-ös forgórendszerbeli áramderivált-csillapítással, HFI → SMO átadási vivőkioltással és normamegőrző Cayley-forgatással fut. A MIL- és az ECU-szoftververzió egyezése nincs azonosítóval rögzítve, ezért a MIL-eredmények csak a 12-6. táblázat eltéréseivel együtt vihetők át az ECU-ra.
 
 ### 9.3.2. Többsebességű végrehajtás
 
@@ -129,7 +131,7 @@ A referencia-generátor hívási periódusa $1\ \text{ms}$, a C-alapú gyors sza
 
 ### 9.4.1. Rögzített vizsgálati alap
 
-A vizsgálatok alapja a 7. fejezetben tárgyalt hibrid eljárás a külön LF/HF motorreprezentációval, változatlan C-források, mágneses táblák és megoldóbeállítások mellett. A numerikus és villamos alapbeállításokat a 12-7. táblázat (12.3. függelék) rögzíti ($10\ \mu\text{s}$-os motorlépésköz Bogacki–Shampine harmadrendű, rögzített lépésközű megoldóval): $U_{dc}=28\ \text{V}$, $R_s=8{,}0\ \text{m}\Omega$, $10\ \text{kHz}$-es impulzusszélesség-moduláció (PWM, $D_{\mathrm{dead}}=0{,}02425$ a 9.6.1. alfejezetben), $5\ \text{V}$-os, $2{,}5\ \text{kHz}$-es HFI-injektálás, $24\ \text{N}\,\text{m}$ nyomatékkorlát, $0{,}5\ \text{s}$-os állandósult futáshossz és $2{,}2\ \text{s}$-os átváltási rámpa.
+A vizsgálatok alapja a 7. fejezetben tárgyalt hibrid eljárás a külön LF/HF motorreprezentációval, változatlan C-források, mágneses táblák és megoldóbeállítások mellett. A numerikus és villamos alapbeállításokat a 12-7. táblázat (12.3. függelék) rögzíti ($10\ \mu\text{s}$-os motorlépésköz Bogacki–Shampine harmadrendű, rögzített lépésközű megoldóval): $U_{\mathrm{DC}}=28\ \text{V}$, $R_s=8{,}0\ \text{m}\Omega$, $10\ \text{kHz}$-es impulzusszélesség-moduláció (PWM, $D_{\mathrm{dead}}=0{,}02425$ a 9.6.1. alfejezetben), $5\ \text{V}$-os, $2{,}5\ \text{kHz}$-es HFI-injektálás, $24\ \text{N}\,\text{m}$ nyomatékkorlát, $0{,}5\ \text{s}$-os állandósult futáshossz és $2{,}2\ \text{s}$-os átváltási rámpa.
 
 ### 9.4.2. Nyílt hurkú és zárt hurkú próbák
 
@@ -141,11 +143,11 @@ A nyílt hurkú és zárt hurkú megnevezés a helyzetbecslő FOC-ba történő 
 
 ### 9.4.3. Kiértékelési mennyiségek
 
-A teljes villamos szöghibát a $[-\pi,\pi)$ tartományra visszahajtva (körszöghelyesen) az alábbi összefüggés határozza meg:
+A teljes villamos szöghiba a tényleges és a becsült villamos szög különbsége, a 8.1.1. alfejezetben definiált $W_\pi$ operátorral körszöghelyesen visszahajtva:
 
 $$
 \tilde\theta_e(t)
-=\operatorname{wrap}_{[-\pi,\pi)}
+=W_\pi
 \bigl(\theta_e(t)-\hat\theta_e(t)\bigr).
 \tag{9.5}
 $$
@@ -272,7 +274,7 @@ A középponti Super-Twisting SMO és a hiszterézises koordinátor együttműk�
 
 ### 9.6.4. Paraméter-érzékenységi és robusztussági vizsgálat
 
-A tekercshőmérséklet, a mágneses szórás, a tápfeszültség és a mérőlánc hatását a névleges eset mellett nyolc perturbációs forgatókönyv (összesen kilenc eset) vizsgálta névleges becslő mellett: $R_{s,\mathrm{plant}}\in\{0{,}7;\ 1{,}3\}R_s$, az összes ($15$ db) fluxus- és induktivitástábla $\times 0{,}9$ és $\times 1{,}1$ skálázása, $U_{\mathrm{dc}}\in\{24;\ 32\}\ \text{V}$, $\sigma_i=0{,}1\ \text{A}$ áramzaj, valamint négyszeres analóg-digitális átalakítói (ADC) kvantálási lépésköz. A kilenc forgatókönyvet állóhelyzeti HFI ($0\to 20\ \text{N}\,\text{m}$) és terhelt HFI $\to$ SMO átváltási ($0\to 600\ \text{min}^{-1}$, $10\ \text{N}\,\text{m}$) üzemben lefuttatva a $18$ zárt hurkú teszt eredményét a 9-8. ábra (a) és a 12-29. táblázat (12.8. függelék) foglalja össze.
+A tekercshőmérséklet, a mágneses szórás, a tápfeszültség és a mérőlánc hatását a névleges eset mellett nyolc perturbációs forgatókönyv (összesen kilenc eset) vizsgálta névleges becslő mellett: $R_{s,\mathrm{plant}}\in\{0{,}7;\ 1{,}3\}R_s$, az összes ($15$ db) fluxus- és induktivitástábla $\times 0{,}9$ és $\times 1{,}1$ skálázása, $U_{\mathrm{DC}}\in\{24;\ 32\}\ \text{V}$, $\sigma_i=0{,}1\ \text{A}$ áramzaj, valamint négyszeres analóg-digitális átalakítói (ADC) kvantálási lépésköz. A kilenc forgatókönyvet állóhelyzeti HFI ($0\to 20\ \text{N}\,\text{m}$) és terhelt HFI $\to$ SMO átváltási ($0\to 600\ \text{min}^{-1}$, $10\ \text{N}\,\text{m}$) üzemben lefuttatva a $18$ zárt hurkú teszt eredményét a 9-8. ábra (a) és a 12-29. táblázat (12.8. függelék) foglalja össze.
 
 A holtidő-feszültségesést a (9.8) modell adja, kompenzációja a szabályozó C-kódjában van, így az eredmények ideálisan kompenzált holtidőre vonatkoznak. A holtidő-kompenzált futásokban a $18$ futásból $16$-ban a beállt szöghiba RMS-értéke $2{,}5^\circ$ alatt maradt. A $\boldsymbol\lambda,\mathbf L\times 0{,}9$ és $\times 1{,}1$ esetben a HFI beállt RMS-hibája $1{,}149^\circ$ és $1{,}302^\circ$ volt, a maximális nyomatékhiba azonban $1{,}693$ és $2{,}343\ \text{N}\,\text{m}$, vagyis mindkettő meghaladja a 9.6.6. alfejezet $1{,}5\ \text{N}\,\text{m}$-es mércéjét. Az SMO-ág RMS-hibája $2{,}437^\circ$ és $1{,}447^\circ$ volt. A $4\times$ durvább ADC-kvantálás mindkét üzemben követésvesztést okozott ($45{,}5\%$ és $53{,}5\%$ mintaarány $30^\circ$ felett). A holtidő-kompenzáció előtti szoftververzión (9-8. ábra (b), 12.8. függelék) a $\times 0{,}9$ eltérés még $39{,}7^\circ$ (HFI) és $73{,}9^\circ$ (SMO) RMS-szöghibát adott. Ez nem kontrollált összevetés, csak ablációs jelzés: a javulás okát a kompenzáció és a többi módosítás között nem választották szét, így a $-10\%$-os fluxuseltérés szoftververzió-függő határeset.
 

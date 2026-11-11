@@ -35,12 +35,12 @@ $$
 
 Itt $\bar T_{e,1}$ egy tekercsrendszer átlagnyomatéka, $\mathcal D_{\mathrm{LUT}}$ a fluxus-keresőtábla (LUT) tartománya, $I_{\max}$ a csatornaáram-korlát. Ha a kért nyomaték nem érhető el, az igény az előjelének megfelelő, megengedett nyomatékhatárra korlátozódik, majd ehhez a legkisebb áramú munkapont választható.
 
-Telítetlen, állandó $L_d<L_q$ paraméterű határesetben az (5.66) nyomaték adott $I_a=\sqrt{i_d^2+i_q^2}$ áramamplitúdónál $i_d$ szerint analitikusan maximalizálható, ahol $i_q=\sqrt{I_a^2-i_d^2}$. A szélsőérték-feltétel másodfokú egyenletének negatív gyöke adja a klasszikus MTPA-összefüggést [[17]](https://doi.org/10.1109/TIA.1986.4504786):
+Telítetlen, állandó $L_d<L_q$ paraméterű határesetben az (5.66) nyomaték adott $I_a=\sqrt{i_d^2+i_q^2}$ áramamplitúdónál $i_d$ szerint analitikusan maximalizálható, ahol $i_q=\sqrt{I_a^2-i_d^2}$. A $\Delta L=L_q-L_d$ jelöléssel a derivált nullhelye a $2\Delta L\,i_d^2-\Psi_{\mathrm{PM}}i_d-\Delta L\,I_a^2=0$ egyenletet adja. Ennek negatív gyöke adja a klasszikus MTPA-összefüggést [[17]](https://doi.org/10.1109/TIA.1986.4504786):
 
 $$
 i_{d,\mathrm{MTPA}}=
-\frac{\Psi_{PM}}{4(L_q-L_d)}
--\sqrt{\frac{\Psi_{PM}^2}{16(L_q-L_d)^2}+\frac{I_a^2}{2}} .
+\frac{\Psi_{\mathrm{PM}}}{4(L_q-L_d)}
+-\sqrt{\frac{\Psi_{\mathrm{PM}}^2}{16(L_q-L_d)^2}+\frac{I_a^2}{2}} .
 \tag{5.89}
 $$
 
@@ -48,15 +48,15 @@ Szaliencia nélküli ($L_d=L_q$) gépben a reluktancianyomaték eltűnik, így $
 
 **Feszültségkorlát és mezőgyengítés (FW).**
 
-A fordulatszám növekedésével az igényelt kapocsfeszültség eléri az inverter határát. SVPWM mellett a torzításmentes fázisfeszültség csúcsértéke $U_{\max}=U_{\mathrm{DC}}/\sqrt3=16{,}17\ \text{V}$, ha $U_{\mathrm{DC}}=28\ \text{V}$. A holtidő és a szabályozási tartalék miatt a referencia-generátor $k_v=0{,}89$-et, azaz $U_{\mathrm{lim}}\approx14{,}4\ \text{V}$-ot engedélyez. Nagy fordulatszámon az állandóparaméterű feszültségkorlát az áramsíkon ellipszis [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013):
+Állandósult áramnál és az ohmos esést elhanyagolva az (5.36) lineáris határesete $\mathbf u_{dq}\approx\omega_e[-L_qi_q,\Psi_{\mathrm{PM}}+L_di_d]^T$. A fordulatszám növekedésével e vektor normája eléri az inverter határát. SVPWM mellett a torzításmentes fázisfeszültség csúcsértéke $U_{\max}=U_{\mathrm{DC}}/\sqrt3=16{,}17\ \text{V}$, ha $U_{\mathrm{DC}}=28\ \text{V}$. A holtidő és a szabályozási tartalék miatt a referencia-generátor $k_v=0{,}89$-et, azaz $U_{\mathrm{lim}}\approx14{,}4\ \text{V}$-ot engedélyez. Nagy fordulatszámon az állandóparaméterű feszültségkorlát az áramsíkon ellipszis [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013):
 
 $$
-\left(\Psi_{PM}+L_di_d\right)^2+\left(L_qi_q\right)^2
+\left(\Psi_{\mathrm{PM}}+L_di_d\right)^2+\left(L_qi_q\right)^2
 \le\left(\frac{U_{\max}}{|\omega_e|}\right)^2 .
 \tag{5.94}
 $$
 
-Az (5.94) feszültségellipszis középpontja az $(i_d,i_q)=(-\Psi_{PM}/L_d,0)$ pontban fekszik, féltengelyei pedig $U_{\max}/(|\omega_e|L_d)$ és $U_{\max}/(|\omega_e|L_q)$ nagyságúak, így a fordulatszám növekedésével a megengedett feszültségtartomány a középpont felé zsugorodik. Fizikailag a középpont az az állapot, amelyben a negatív $i_d$ áram pontosan kioltja az állandómágnes $\Psi_{PM}$ fluxusát ($\lambda_d=0$). Az ehhez szükséges áram nagysága a karakterisztikus áram, $I_{\mathrm{ch}}=\Psi_{PM}/L_d$ [[19]](https://doi.org/10.1109/TIA.2002.803013). Az 5-1. táblázat mezőgyengítési tartományra jellemző $L_d=84{,}7\ \mu\text{H}$ és $\Psi_{PM}=12{,}482\ \text{mWb}$ értékeivel $I_{\mathrm{ch}}\approx147\ \text{A}$ adódik (a nemlineáris motorban a pontos középpontot a fluxustérkép $\lambda_d(i_d,0)=0$ helye jelöli ki).
+Az (5.94) feszültségellipszis középpontja az $(i_d,i_q)=(-\Psi_{\mathrm{PM}}/L_d,0)$ pontban fekszik, féltengelyei pedig $U_{\max}/(|\omega_e|L_d)$ és $U_{\max}/(|\omega_e|L_q)$ nagyságúak, így a fordulatszám növekedésével a megengedett feszültségtartomány a középpont felé zsugorodik. Fizikailag a középpont az az állapot, amelyben a negatív $i_d$ áram pontosan kioltja az állandómágnes $\Psi_{\mathrm{PM}}$ fluxusát ($\lambda_d=0$). Az ehhez szükséges áram nagysága a karakterisztikus áram, $I_{\mathrm{ch}}=\Psi_{\mathrm{PM}}/L_d$ [[19]](https://doi.org/10.1109/TIA.2002.803013). Az 5-1. táblázat mezőgyengítési tartományra jellemző $L_d=84{,}7\ \mu\text{H}$ és $\Psi_{\mathrm{PM}}=12{,}482\ \text{mWb}$ értékeivel $I_{\mathrm{ch}}\approx147\ \text{A}$ adódik (a nemlineáris motorban a pontos középpontot a fluxustérkép $\lambda_d(i_d,0)=0$ helye jelöli ki).
 
 Ha az igényelt $U_{\mathrm{mag}}=\sqrt{(u_d^*)^2+(u_q^*)^2}$ eléri $U_{\mathrm{lim}}=k_vU_{\max}$ értékét, az FW-szabályozó negatív $\Delta i_{d,\mathrm{FW}}$ korrekcióval csökkenti a fluxust, és a munkapontot a feszültséghatárra viszi [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013):
 
@@ -77,22 +77,22 @@ Ha $U_{\mathrm{mag}}\le U_{\mathrm{lim}}$, az FW-korrekció nulla, a munkapont M
 
 **Maximális nyomaték/feszültség (MTPV) határpálya.**
 
-Mivel $I_{\mathrm{ch}}<I_{\max}$, a feszültségellipszis középpontja az áramkorláton belül van. Nagy sebességnél ezért a legnagyobb nyomaték a feszültséghatáron, az MTPV-pályán adódik. Veszteségmentes állandóparaméterű modellben a (5.94) ellipszis a fluxussíkon $C=U_{\max}/|\omega_e|$ sugarú kör. Az (5.66) nyomaték fluxusváltozós alakját és a $\lambda_q=\sqrt{C^2-\lambda_d^2}$ feltételt maximalizálva adódik az (5.97) pálya [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013), [[53]](https://doi.org/10.1109/ISIE.2010.5637031):
+Mivel $I_{\mathrm{ch}}<I_{\max}$, a feszültségellipszis középpontja az áramkorláton belül van. Nagy sebességnél ezért a legnagyobb nyomaték a feszültséghatáron, az MTPV-pályán adódik. Veszteségmentes állandóparaméterű modellben a (5.94) ellipszis a fluxussíkon $C=U_{\max}/|\omega_e|$ sugarú kör. A lineáris fluxusmodellben az (5.66) nyomaték $\lambda_q(L_q\Psi_{\mathrm{PM}}-\Delta L\,\lambda_d)$-vel arányos. A $\lambda_q=\sqrt{C^2-\lambda_d^2}$ feltételt behelyettesítve a derivált nullhelye $2\Delta L\,\lambda_d^2-L_q\Psi_{\mathrm{PM}}\lambda_d-\Delta L\,C^2=0$. A kisebb gyökből és az $i_d=(\lambda_d-\Psi_{\mathrm{PM}})/L_d$ összefüggésből adódik az (5.97) pálya [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013), [[53]](https://doi.org/10.1109/ISIE.2010.5637031):
 
 $$
 i_{d,\mathrm{MTPV}}=
--\frac{\Psi_{PM}}{L_d}
-+\frac{L_q\Psi_{PM}-
-\sqrt{(L_q\Psi_{PM})^2+8(L_q-L_d)^2C^2}}
+-\frac{\Psi_{\mathrm{PM}}}{L_d}
++\frac{L_q\Psi_{\mathrm{PM}}-
+\sqrt{(L_q\Psi_{\mathrm{PM}})^2+8(L_q-L_d)^2C^2}}
 {4L_d(L_q-L_d)} .
 \tag{5.97}
 $$
 
-Az $i_{q,\mathrm{MTPV}}=\sqrt{C^2-(\Psi_{PM}+L_di_{d,\mathrm{MTPV}})^2}/L_q$ érték addig érvényes, amíg az áramkorlát teljesül. A sebesség növelésével $C$ csökken, az MTPV-munkapont a $(-\Psi_{PM}/L_d,0)$ középpont felé tart, a maximális nyomaték pedig mérséklődik. Telítődő motorban az MTPV-pályát a szögátlagolt fluxustérképből, az ohmos eséssel együtt kell meghatározni.
+Az $i_{q,\mathrm{MTPV}}=\sqrt{C^2-(\Psi_{\mathrm{PM}}+L_di_{d,\mathrm{MTPV}})^2}/L_q$ érték addig érvényes, amíg az áramkorlát teljesül. A sebesség növelésével $C$ csökken, az MTPV-munkapont a $(-\Psi_{\mathrm{PM}}/L_d,0)$ középpont felé tart, a maximális nyomaték pedig mérséklődik. Telítődő motorban az MTPV-pályát a szögátlagolt fluxustérképből, az ohmos eséssel együtt kell meghatározni.
 
 **Az állandó paraméterű és a fluxustérképes munkapontgörbék összevetése.**
 
-Az 5-5. ábra egy motorfél munkapontgörbéit hasonlítja össze állandó paraméterekkel ($L_d=84{,}7\ \mu\text{H}$, $L_q=101{,}1\ \mu\text{H}$, $\Psi_{PM}=12{,}482\ \text{mWb}$), illetve a telítést és kereszttelítést figyelembe vevő szögátlagolt fluxustérképpel. Mindkét panel $U_{\mathrm{DC}}=28\ \text{V}$, $U_{\mathrm{lim}}\approx14{,}4\ \text{V}$ és $\|\mathbf i_{dq}\|_{\max}=230\ \text{A}$ mellett készült. A térképes modellben a nagy $i_q$-hoz tartozó telítés módosítja a nyomatékkontúrokat és az MTPA/MTPV-pályát. A 230 A-es határkörön motorfelenként kb. 14,3 N m adódik, míg a szabályozó korlátja 12 N m/csatorna.
+Az 5-5. ábra egy motorfél munkapontgörbéit hasonlítja össze állandó paraméterekkel ($L_d=84{,}7\ \mu\text{H}$, $L_q=101{,}1\ \mu\text{H}$, $\Psi_{\mathrm{PM}}=12{,}482\ \text{mWb}$), illetve a telítést és kereszttelítést figyelembe vevő szögátlagolt fluxustérképpel. Mindkét panel $U_{\mathrm{DC}}=28\ \text{V}$, $U_{\mathrm{lim}}\approx14{,}4\ \text{V}$ és $\|\mathbf i_{dq}\|_{\max}=230\ \text{A}$ mellett készült. A térképes modellben a nagy $i_q$-hoz tartozó telítés módosítja a nyomatékkontúrokat és az MTPA/MTPV-pályát. A 230 A-es határkörön motorfelenként kb. 14,3 N m adódik, míg a szabályozó korlátja 12 N m/csatorna.
 
 ![5-5. ábra: Projektparaméteres állandó modell és szögátlagolt fluxustáblák munkapontgörbéinek összehasonlítása](<../abrak/figures/chapter2/fig_5_10_operating_regions_dq_plane.png>)
 
@@ -169,15 +169,15 @@ A mintavételi, számítási és modulációs késleltetés határozza meg az á
 A forgórész időközbeni elfordulását a szoftver külön áramoldali ($\tau_i$) és feszültségoldali ($\tau_u$) szögelőretartással kompenzálja a Park-, illetve az inverz Park-transzformációban [[16]](https://doi.org/10.1002/9780470876541):
 
 $$
-\theta_{e,i}(k)=\operatorname{wrap}_{2\pi}
-[\theta_e(k)+\omega_e(k)\tau_i],
+\theta_{e,i}(k)=W
+[\theta_{e,\mathrm{ctrl}}(k)+\omega_{e,\mathrm{ctrl}}(k)\tau_i],
 \qquad
-\theta_{e,u}(k)=\operatorname{wrap}_{2\pi}
-[\theta_e(k)+\omega_e(k)\tau_u].
+\theta_{e,u}(k)=W
+[\theta_{e,\mathrm{ctrl}}(k)+\omega_{e,\mathrm{ctrl}}(k)\tau_u].
 \tag{5.108}
 $$
 
-A $\tau_i$ a szögkiolvasás és árammintavétel, $\tau_u=\tau_i+T_d$ a szögkiolvasás és PWM-feszültség közötti idő. ECU-kalibráció: $\tau_i=89\ \mu\text{s}$, $\tau_u=300\ \mu\text{s}$. Különbségük 211 $\mu$s, a kétperiódusos késleltetéssel összhangban. A szinkron MIL-modellben mindkettő nulla. Az SVPWM az 5.1.5. alfejezet (5.76) holtidőhibáját áramelőjel-függő $D_{\mathrm{dead}}=0{,}02425$ kitöltéskorrekcióval kompenzálja (8.2.3. alfejezet) [[26]](https://doi.org/10.1109/63.486169), [[55]](https://doi.org/10.1109/TEC.2006.875469).
+A $\theta_{e,\mathrm{ctrl}}$ és $\omega_{e,\mathrm{ctrl}}$ a visszacsatolási módtól függően a szenzor vagy a megfigyelő villamos szög- és sebességjele. A szögelőretartás a $\mathrm d\theta_e/\mathrm dt=\omega_e$ kapcsolat időben állandó sebességű közelítése. A $\tau_i$ a szögkiolvasás és árammintavétel, $\tau_u=\tau_i+T_d$ a szögkiolvasás és PWM-feszültség közötti idő. ECU-kalibráció: $\tau_i=89\ \mu\text{s}$, $\tau_u=300\ \mu\text{s}$. Különbségük 211 $\mu$s, a kétperiódusos késleltetéssel összhangban. A szinkron MIL-modellben mindkettő nulla. Az SVPWM az 5.1.5. alfejezet (5.76) holtidőhibáját áramelőjel-függő $D_{\mathrm{dead}}=0{,}02425$ kitöltéskorrekcióval kompenzálja (8.2.3. alfejezet) [[26]](https://doi.org/10.1109/63.486169), [[55]](https://doi.org/10.1109/TEC.2006.875469).
 
 ### 5.2.5. Rendszerszintű felügyelet és próbapadi terhelésszabályozás
 
