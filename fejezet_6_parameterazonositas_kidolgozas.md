@@ -2,7 +2,7 @@
 
 Az 5. fejezetben felépített motorleírás és mezőorientált szabályozás a fluxuskapcsolódás áram- és szögfüggésére támaszkodik. Az azonosítás feladata e kapcsolat mérési meghatározása. A kisáramú alapparaméterek mellett olyan táblázatos motorleírás szükséges, amely a nagyobb terhelésnél kialakuló telítődést, a tengelyek közötti kereszttelítődést és a térbeli fluxus felharmonikusokat is tartalmazza.
 
-A fejezet gondolatmenete az alapmérésektől a teljes fluxustérképig halad. A hőmérsékletfüggő állórész-ellenállás meghatározását a permanensmágneses alapfluxus üresjárási mérése és az automatikus fluxusazonosítás eredményével való összevetése követi. Az automatikus eljárás előírt fordulatszám mellett, az áramhiba alapján módosítja az átlagos és a szögfüggő fluxuskomponenseket. Az eredményeket az áramrácson tárolt fluxusfelületek, azok differenciális induktivitás tenzora és az egymásra épülő rácsbejárások összehasonlítása foglalja rendszerbe.
+A fejezet gondolatmenete az alapmérésektől a teljes fluxustérképig halad. A hőmérsékletfüggő állórész-ellenállás meghatározását a permanensmágneses alapfluxus üresjárási mérése és az automatikus fluxusazonosítás eredményével való összevetése követi. Az automatikus eljárás előírt fordulatszám mellett, az áramhiba alapján módosítja az átlagos és a szögfüggő fluxuskomponenseket. Az eredményeket az áramrácson tárolt fluxusfelületek, azok differenciális induktivitásmátrixa és az egymásra épülő rácsbejárások összehasonlítása foglalja rendszerbe.
 
 ## 6.1. Azonosítási célok és mérési feltételek
 
@@ -26,7 +26,7 @@ $$
 
 Itt $\bar{\boldsymbol\lambda}=[\bar\lambda_d,\bar\lambda_q]^T$ a szögfüggetlen rész, $\mathbf a_h$ és $\mathbf b_h$ pedig a $h$-adik villamos szögrend két kételemű Fourier-együtthatója. A felharmonikus rend a villamos szögre vonatkozik. A mechanikai fordulathoz viszonyított frekvencia a póluspárszámmal számítható át. Egy rácspontban két átlagos fluxusérték és rendenként négy skalár együttható írja le a modellt.
 
-Az azonosítás háromféle információt kapcsol össze. Az ellenállásmérés az ohmos feszültségesést határozza meg. Az üresjárási mérés a zérus áramú munkapont permanensmágneses alapfluxusát az automatikus fluxusazonosítástól független mérőlánccal határozza meg. Az automatikus eljárás a terhelt munkapontokhoz tartozó fluxusértékeket keresi meg. A differenciális induktivitás tenzor az így kapott fluxuskapcsolódás áram szerinti deriváltja, ezért ugyanannak a motorleírásnak a része:
+Az azonosítás háromféle információt kapcsol össze. Az ellenállásmérés az ohmos feszültségesést határozza meg. Az üresjárási mérés a zérus áramú munkapont permanensmágneses alapfluxusát az automatikus fluxusazonosítástól független mérőlánccal határozza meg. Az automatikus eljárás a terhelt munkapontokhoz tartozó fluxusértékeket keresi meg. A differenciális induktivitásmátrix az így kapott fluxuskapcsolódás áram szerinti deriváltja, ezért ugyanannak a motorleírásnak a része:
 
 $$
 \mathbf L_{\mathrm{diff}}(\mathbf i_{dq},\theta_e)
@@ -264,7 +264,7 @@ $$
 \tag{6.12}
 $$
 
-Az $\mathbf S$ az azonosítás Jacobi-mátrixa, mértékegysége $\text{A}/\text{Wb}$. Nem azonos a (6.2) szerinti differenciális induktivitás tenzorral, amelynek mértékegysége $\text{Wb}/\text{A}$. Az előbbi a feszültségparancson keresztül módosított modellparaméterre adott áramválasz, az utóbbi a motor tényleges fluxus–áram karakterisztikájának deriváltja.
+Az $\mathbf S$ az azonosítás Jacobi-mátrixa, mértékegysége $\text{A}/\text{Wb}$. Nem azonos a (6.2) szerinti differenciális induktivitásmátrixszal, amelynek mértékegysége $\text{Wb}/\text{A}$. Az előbbi a feszültségparancson keresztül módosított modellparaméterre adott áramválasz, az utóbbi a motor tényleges fluxus–áram karakterisztikájának deriváltja.
 
 A két oszlop külön perturbációval mérhető. Először az alapállapot áramátlaga készül el, majd csak a $d$ irányú fluxusbecslés módosul. Visszaállítás és új beállási szakasz után ugyanez következik a $q$ irányban:
 
@@ -468,7 +468,7 @@ A $q_h$ a négy együttható négyzetének átlagából vont négyzetgyök. Az a
 
 Az előző pontban meghatározott áramhibából azt kell kiszámítani, milyen feszültségváltoztatás hozza létre a hiányzó áramot. Ebből határozható meg a fluxusmodell $\mathbf a_h$ és $\mathbf b_h$ együtthatóinak korrekciója. A $\delta\mathbf i$ a munkaponti áramhoz képesti kis áramváltozást, a $\delta\mathbf u$ az ehhez szükséges feszültségváltozást jelöli. Mindkettő $d$ és $q$ tengelyű komponenst tartalmaz. A $\delta\dot{\mathbf i}$ az áramváltozás idő szerinti deriváltja.
 
-A levezetés a szögátlagolt motorleírást használja, közel állandó fordulatszámon. Az adott munkapont környezetében $\delta\bar{\boldsymbol\lambda}\approx\bar{\mathbf L}\delta\mathbf i$, ahol $\bar{\mathbf L}$ a szögátlagolt differenciális induktivitás tenzor. Egy korrekció számítása alatt ezt a mátrixot állandónak tekintjük, így $\delta\dot{\bar{\boldsymbol\lambda}}\approx\bar{\mathbf L}\delta\dot{\mathbf i}$. A dq-feszültségegyenlet két közeli állapota közötti különbségben az ellenállás, a fluxus időderiváltja és a forgási feszültség egyaránt szerepel:
+A levezetés a szögátlagolt motorleírást használja, közel állandó fordulatszámon. Az adott munkapont környezetében $\delta\bar{\boldsymbol\lambda}\approx\bar{\mathbf L}\delta\mathbf i$, ahol $\bar{\mathbf L}$ a szögátlagolt differenciális induktivitásmátrix. Egy korrekció számítása alatt ezt a mátrixot állandónak tekintjük, így $\delta\dot{\bar{\boldsymbol\lambda}}\approx\bar{\mathbf L}\delta\dot{\mathbf i}$. A dq-feszültségegyenlet két közeli állapota közötti különbségben az ellenállás, a fluxus időderiváltja és a forgási feszültség egyaránt szerepel:
 
 $$
 \begin{aligned}
@@ -593,7 +593,7 @@ A fejezet eredményábrái a kijelölt mérési pontokat használják. A mérés
 
 Az ideális szimmetrikus gép szögátlagolt karakterisztikájára $\bar\lambda_d(i_d,-i_q)=\bar\lambda_d(i_d,i_q)$ és $\bar\lambda_q(i_d,-i_q)=-\bar\lambda_q(i_d,i_q)$ összefüggés teljesül. A két előjelű $q$ áramú pontokat együtt használó szimmetrizálás csökkentheti a mintaszórást, de megváltoztatja a közvetlen mérési eredményt. Ezért az eredményértékelés és az ismételt bejárások összevetése a szimmetrizálás előtti pontokra épül. A fizikai szimmetria modellképzési feltételként külön alkalmazható.
 
-### 6.5.3. Interpoláció és differenciális induktivitás tenzor
+### 6.5.3. Interpoláció és differenciális induktivitásmátrix
 
 A fluxustérkép csak a rácspontokban tartalmaz értékeket, a szabályozás árammunkapontja azonban két rácspont közé is eshet. Ilyenkor a keresett érték a munkapontot körülvevő négy rácspont fluxusából közelíthető. Ezt nevezzük bilineáris interpolációnak: először az egyik áramtengely mentén, majd a másik mentén végzünk lineáris interpolációt.
 
@@ -701,13 +701,13 @@ A $d$ tengelyű fluxus a kijelölt tartományban $-6{,}103\ldots15{,}513\ \text{
 
 A 6-6. ábra ugyanezeknek a fluxusfelületeknek a numerikusan számított differenciális induktivitásait tartalmazza. A központi differencia az adott irányban két szomszédot igényel. Az $i_d$ szerinti deriváltak $204$, az $i_q$ szerintiek $215$ pontban számíthatók ki a kijelölt tartományon belül. A 6-3. táblázat a megfelelő saját tartományukon kapott szélsőértékeket foglalja össze.
 
-![6-6. ábra: A szögátlagolt differenciális induktivitás tenzor elemei](<abrak/figures/chapter6/fig_6_differential_inductance.png>)
+![6-6. ábra: A szögátlagolt differenciális induktivitásmátrix elemei](<abrak/figures/chapter6/fig_6_differential_inductance.png>)
 
-*6-6. ábra: A szögátlagolt differenciális induktivitás tenzor négy eleme a 6-5. ábra fluxusadataiból. A deriváltak központi differenciával, $\pm20\ \text{A}$ távolságú rácsszomszédokból készülnek. Csak olyan hely szerepel, ahol a középpont és mindkét szükséges szomszéd a mérési maszkban található. A kereszttagok előjelesek, a kitöltetlen határsáv szürke.*
+*6-6. ábra: A szögátlagolt differenciális induktivitásmátrix négy eleme a 6-5. ábra fluxusadataiból. A deriváltak központi differenciával, $\pm20\ \text{A}$ távolságú rácsszomszédokból készülnek. Csak olyan hely szerepel, ahol a középpont és mindkét szükséges szomszéd a mérési maszkban található. A kereszttagok előjelesek, a kitöltetlen határsáv szürke.*
 
 **6-3. táblázat: A szögátlagolt differenciális induktivitások tartománya a II. sorozat ötödik, $1000\ \text{min}^{-1}$ fordulatszámú bejárásában.**
 
-| Tenzorelem | Minimum | Maximum | Értékelhető pontok száma |
+| Mátrixelem | Minimum | Maximum | Értékelhető pontok száma |
 |:---:|:---:|:---:|:---:|
 | $\bar L_{dd}$ | $28{,}294\ \mu\text{H}$ | $96{,}892\ \mu\text{H}$ | 204 |
 | $\bar L_{dq}$ | $-18{,}324\ \mu\text{H}$ | $29{,}329\ \mu\text{H}$ | 215 |
@@ -886,7 +886,7 @@ A modell felülvizsgálatához két lépés indokolt. A kiegészítő tagok mere
 
 ### 6.6.6. Kapcsolat a szabályozással és a további modellhasználattal
 
-Az azonosítás eredménye egy közös motorleírás. A szögátlagolt fluxusfelületek az 5.2. alfejezet nyomatéki munkapontkereséséhez és feszültség-előrecsatolásához adnak adatot. A differenciális induktivitás tenzor a lokális áramválaszt írja le, a harmonikus fluxusegyütthatók és azok deriváltjai pedig a forgórészhelyzethez kötött periodikus viselkedést egészítik ki.
+Az azonosítás eredménye egy közös motorleírás. A szögátlagolt fluxusfelületek az 5.2. alfejezet nyomatéki munkapontkereséséhez és feszültség-előrecsatolásához adnak adatot. A differenciális induktivitásmátrix a lokális áramválaszt írja le, a harmonikus fluxusegyütthatók és azok deriváltjai pedig a forgórészhelyzethez kötött periodikus viselkedést egészítik ki.
 
 Az alapmérések és a térképes azonosítás szerepe így világosan elkülönül. A klímakamrás mérés a hőmérsékletfüggő ohmos modellt alapozza meg. Az üresjárási mérés és az automatikus fluxusazonosítás zérus áramú értéke egymástól független mérőláncból $1{,}6\%$-on belül azonos alapfluxust ad. A kereszttagok reciprocitási eltérése a 6.6.5. pont feltevései mellett a feszültségmodell feltételes, számszerű diagnosztikáját teszi lehetővé, de nem adja annak független pontosságmérését. Az áramrács bejárása az átlagos fluxus és a térbeli felharmonikusok terhelésfüggését adja meg, az ismételt teljes bejárások pedig a táblák változását teszik számszerűen követhetővé.
 

@@ -379,7 +379,7 @@ $$
 \tag{7.15}
 $$
 
-Itt $\mathbf L_{\alpha\beta}$ a rögzített munkapont differenciális tenzora. A $\kappa_H$ együttható a demoduláció és a feszültség-időzítés együttes eredménye. Ideális, késleltetés nélküli alkalmazásnál az első három szakasz $(+1,+1,-1)$, ekkor $\kappa_H=+1$. Egy teljes ütemmel késleltetett, már periodikus alkalmazásnál a szakaszok $(-1,+1,+1)$, így $\kappa_H=-2$. A normálás a nagyságbeli eltérést eltávolítja, az előjelkülönbség viszont megmarad.
+Itt $\mathbf L_{\alpha\beta}$ a rögzített munkapont differenciális mátrixa. A $\kappa_H$ együttható a demoduláció és a feszültség-időzítés együttes eredménye. Ideális, késleltetés nélküli alkalmazásnál az első három szakasz $(+1,+1,-1)$, ekkor $\kappa_H=+1$. Egy teljes ütemmel késleltetett, már periodikus alkalmazásnál a szakaszok $(-1,+1,+1)$, így $\kappa_H=-2$. A normálás a nagyságbeli eltérést eltávolítja, az előjelkülönbség viszont megmarad.
 
 A vezérlési és mintavételi sorrend, valamint a PWM-parancs tartása önmagában nem határoz meg minden üzemi helyzetre rögzített, egész ütemes fizikai késleltetést, ezért a (7.15) nem rendel ilyet a rendszerhez. Az előjel helyességét a PWM-frissítés, a tényleges feszültség és az áramminta összehangolt vizsgálatával kell igazolni a 9. fejezetben.
 
@@ -444,9 +444,9 @@ A hibajel $\pi$-periodikus. Ezért a $\tilde\theta_H=0$ és $\tilde\theta_H=\pi$
 
 ### 7.4.4. Kereszttelítődési szögkorrekció
 
-Szimmetrikus, pozitív definit differenciális tenzor esetén a kisjelű áramválasz főirányai a tenzor sajátvektoraihoz tartoznak. A legkisebb induktivitású tengely mentén az adott feszültség nagyobb áramváltozást hoz létre. A skaláris detektor megfelelő hurokelőjellel ezt a tengelyt követheti, amely kereszttelítődésnél eltér a geometriai $d$-tengelytől. Ennek oka, hogy a $q$-irányú áram a $d$-tengely fluxusát is telíti, ezért a főtengelyek a terheléssel elfordulnak, és a szaliencia-alapú becslés terhelésfüggő szöghibát kap [[23]](https://doi.org/10.1109/TIA.2006.882646), [[39]](https://doi.org/10.1109/TIA.2003.816538).
+Szimmetrikus, pozitív definit differenciális mátrix esetén a kisjelű áramválasz főirányai a mátrix sajátvektoraihoz tartoznak. A legkisebb induktivitású tengely mentén az adott feszültség nagyobb áramváltozást hoz létre. A skaláris detektor megfelelő hurokelőjellel ezt a tengelyt követheti, amely kereszttelítődésnél eltér a geometriai $d$-tengelytől. Ennek oka, hogy a $q$-irányú áram a $d$-tengely fluxusát is telíti, ezért a főtengelyek a terheléssel elfordulnak, és a szaliencia-alapú becslés terhelésfüggő szöghibát kap [[23]](https://doi.org/10.1109/TIA.2006.882646), [[39]](https://doi.org/10.1109/TIA.2003.816538).
 
-Jelölje $\psi_{\min}$ a legkisebb induktivitású főtengely geometriai elfordulását a $d$-tengelyhez képest. A tenzor ebbe az irányba forgatott kereszttagjának zérus feltételéből:
+Jelölje $\psi_{\min}$ a legkisebb induktivitású főtengely geometriai elfordulását a $d$-tengelyhez képest. A mátrix ebbe az irányba forgatott kereszttagjának zérus feltételéből:
 
 $$
 \varphi_\Delta=
@@ -466,11 +466,11 @@ $$
 \tag{7.20}
 $$
 
-A kiinduló megvalósítás ezt az összefüggést munkapontfüggő induktivitás-táblából számítja. A korrekcióhoz $L_{dd}$, $L_{qq}$ és egy $L_{dq}$ kereszttag tartozik, így az értelmezés a reciprok, szimmetrikus tenzor feltételezésére épül. A tábla $9\times15$ pontból áll, mindkét áramirányban $30\ \text{A}$ lépésközzel. A szögfüggő felharmonikus tagok ki vannak kapcsolva, ezért a korrekció csak az átlagos árammunkaponttól függ.
+A kiinduló megvalósítás ezt az összefüggést munkapontfüggő induktivitás-táblából számítja. A korrekcióhoz $L_{dd}$, $L_{qq}$ és egy $L_{dq}$ kereszttag tartozik, így az értelmezés a reciprok, szimmetrikus mátrix feltételezésére épül. A tábla $9\times15$ pontból áll, mindkét áramirányban $30\ \text{A}$ lépésközzel. A szögfüggő felharmonikus tagok ki vannak kapcsolva, ezért a korrekció csak az átlagos árammunkaponttól függ.
 
 A tábla a korábbi, $1850\ \text{Hz}$-es injektálásos induktivitásmérésből származik, amely a $d$- és $q$-tengelyi áramtér pontjaiban határozta meg az induktivitásokat. Ez nem azonos a 6. fejezetben közölt, később feldolgozott azonosítással, ezért a további korlátvizsgálat az utóbbi adatokat a diagonális modell feltevéseinek ellenőrzésére használja, nem a kiinduló korrekciós tábla hitelesítésére.
 
-A táblaalapú kiegészítés lényeges különbség a korrekció nélküli skaláris HFI-hez képest. A visszacsatolt hibajel továbbra is a (7.17) egyszerű normált keresztirányú válasza, a mért válasz előrejelzése és a helyzetjelöltek összevetése a teljes tenzor nélkül történik. A tábla a becsült szög kimenetét korrigálja, miközben a detektor redukált modellje változatlan marad.
+A táblaalapú kiegészítés lényeges különbség a korrekció nélküli skaláris HFI-hez képest. A visszacsatolt hibajel továbbra is a (7.17) egyszerű normált keresztirányú válasza, a mért válasz előrejelzése és a helyzetjelöltek összevetése a teljes mátrix nélkül történik. A tábla a becsült szög kimenetét korrigálja, miközben a detektor redukált modellje változatlan marad.
 
 ### 7.4.5. A HFI fáziszárt hurka
 
@@ -571,7 +571,7 @@ A nagy sebességű ág a motor áramának modelljét futtatja párhuzamosan a va
 
 ### 7.5.1. A megfigyelő árammodellje
 
-A nagyobb sebességű ág az (5.53) kiterjesztett indukált feszültségmodelljének árammegfigyelői alakját használja. A kiinduló paramétereket $L_d^r$, $L_q^r$ és $R_s^r$ jelöli, hogy elkülönüljenek a motor teljes differenciális tenzorától. A megfigyelő egyenlete:
+A nagyobb sebességű ág az (5.53) kiterjesztett indukált feszültségmodelljének árammegfigyelői alakját használja. A kiinduló paramétereket $L_d^r$, $L_q^r$ és $R_s^r$ jelöli, hogy elkülönüljenek a motor teljes differenciális mátrixától. A megfigyelő egyenlete:
 
 $$
 L_d^r\dot{\hat{\mathbf i}}_{\alpha\beta}
@@ -588,7 +588,7 @@ A feszültségbemenet az SVM előtti állórészi feszültségparancs, nem a mot
 
 A (7.27) alapja konstans induktivitású felbontás. Differenciális táblaparaméterek behelyettesítése javíthatja a helyi közelítést, de nem teszi ezt az alakot a telített motor egzakt egyenletévé, mert a fluxusfüggésből adódó további tagok nem állnak elő a két skalár érték cseréjével.
 
-Ez a modellkorlát indokolja a teljes fluxustérkép és a differenciális induktivitástenzor használatát. Az új becslőben a munkaponti paraméterek mellett a megfigyelő egyenletének is a teljes fluxusmodellre kell épülnie.
+Ez a modellkorlát indokolja a teljes fluxustérkép és a differenciális induktivitásmátrix használatát. Az új becslőben a munkaponti paraméterek mellett a megfigyelő egyenletének is a teljes fluxusmodellre kell épülnie.
 
 ### 7.5.2. Super-Twisting korrekció és erősítésütemezés
 
@@ -880,9 +880,9 @@ A korlátok négy csoportba rendezhetők: a modellfeltevések sérülése az azo
 
 ### 7.7.1. A modellfeltevések sérülése az azonosított motoron
 
-A kiinduló HFI-detektor diagonális modellt tételez fel: a nagyfrekvenciás áramválaszt csak az $L_{dd}$ és $L_{qq}$ differenciális induktivitás írja le, kereszttag nélkül. Ez a szakasz azt vizsgálja, mennyire áll meg ez a feltevés az azonosított motoron. A 6. fejezetben a szögátlagolt fluxusfelületek numerikus áramderiváltjából előállt a teljes differenciális induktivitástenzor, amelynek elemei $L_{dd}$, $L_{dq}$, $L_{qd}$ és $L_{qq}$. Az alábbi vizsgálat a II. sorozat $1000\ \text{min}^{-1}$ névleges fordulatszámú ötödik bejárását használja, a négy tenzorelem közös, értelmezhető tartománya $196$ rácspont.
+A kiinduló HFI-detektor diagonális modellt tételez fel: a nagyfrekvenciás áramválaszt csak az $L_{dd}$ és $L_{qq}$ differenciális induktivitás írja le, kereszttag nélkül. Ez a szakasz azt vizsgálja, mennyire áll meg ez a feltevés az azonosított motoron. A 6. fejezetben a szögátlagolt fluxusfelületek numerikus áramderiváltjából előállt a teljes differenciális induktivitásmátrix, amelynek elemei $L_{dd}$, $L_{dq}$, $L_{qd}$ és $L_{qq}$. Az alábbi vizsgálat a II. sorozat $1000\ \text{min}^{-1}$ névleges fordulatszámú ötödik bejárását használja, a négy mátrixelem közös, értelmezhető tartománya $196$ rácspont.
 
-A HF-gerjesztésre adott áramválasz főirányait szimmetrikus, pozitív definit tenzornál annak főtengelyei határozzák meg, a legkisebb induktivitású irány mentén a legnagyobb az áramváltozás. Diagonális tenzornál ez a kisebb diagonális elemhez tartozó tengely, tehát csak kisebb hosszirányú induktivitás mellett a $d$-tengely. Kereszttag esetén a főirány elfordulhat. A kereszttagok nem minden pontban reciprokok, ezért az alábbi főtengely-szemléltetés a szimmetrikus részt használja, az azonosított adatok átírása nélkül:
+A HF-gerjesztésre adott áramválasz főirányait szimmetrikus, pozitív definit mátrixnál annak főtengelyei határozzák meg, a legkisebb induktivitású irány mentén a legnagyobb az áramváltozás. Diagonális mátrixnál ez a kisebb diagonális elemhez tartozó tengely, tehát csak kisebb hosszirányú induktivitás mellett a $d$-tengely. Kereszttag esetén a főirány elfordulhat. A kereszttagok nem minden pontban reciprokok, ezért az alábbi főtengely-szemléltetés a szimmetrikus részt használja, az azonosított adatok átírása nélkül:
 
 $$
 \mathbf L_s=\frac12(\mathbf L+\mathbf L^T)
@@ -910,21 +910,21 @@ k_{\mathrm{diag}}=1-\frac{L_{dd}}{L_{qq}}.
 \tag{7.46}
 $$
 
-A $\rho_L$ azt méri, mennyire függ a válasz az iránytól, azaz mennyire kifejezett a szaliencia: $\rho_L=0$ izotróp válasz, amelyből a szög nem olvasható ki. A $k_{\mathrm{diag}}$ a kereszttag nélküli detektor hibajelének meredekségét jellemzi: pozitív értéknél a detektor a $d$-tengelyhez zár, negatívnál a stabil egyensúly a másik főtengelyre kerül. A $\psi_{\min}$ a legkisebb induktivitású főtengely elfordulása a $d$-tengelyhez képest. A (7.19) előjel-konvenciójával $\psi_{\min}=-\varphi_\Delta=-\tfrac12\operatorname{atan2}(2L_{dq,s},L_{qq}-L_{dd})$, modulo $\pi$. A kétargumentumú arkusztangens a megfelelő síknegyedet is megőrzi. A közös tartomány szimmetrikus tenzorai pozitív definitek. A $\rho_L$ nem azonos a mérőlánc helyzetbecslési érzékenységével. Közel izotróp pontban a főtengely iránya nagyon érzékeny a paraméterhibára, ezért a 7-6. ábra szögtérképén a $\rho_L<0{,}02$ pontok nem jelennek meg. Ez a határ szemléltetési maszk, nem a kiinduló algoritmus küszöbe.
+A $\rho_L$ azt méri, mennyire függ a válasz az iránytól, azaz mennyire kifejezett a szaliencia: $\rho_L=0$ izotróp válasz, amelyből a szög nem olvasható ki. A $k_{\mathrm{diag}}$ a kereszttag nélküli detektor hibajelének meredekségét jellemzi: pozitív értéknél a detektor a $d$-tengelyhez zár, negatívnál a stabil egyensúly a másik főtengelyre kerül. A $\psi_{\min}$ a legkisebb induktivitású főtengely elfordulása a $d$-tengelyhez képest. A (7.19) előjel-konvenciójával $\psi_{\min}=-\varphi_\Delta=-\tfrac12\operatorname{atan2}(2L_{dq,s},L_{qq}-L_{dd})$, modulo $\pi$. A kétargumentumú arkusztangens a megfelelő síknegyedet is megőrzi. A közös tartomány szimmetrikus mátrixai pozitív definitek. A $\rho_L$ nem azonos a mérőlánc helyzetbecslési érzékenységével. Közel izotróp pontban a főtengely iránya nagyon érzékeny a paraméterhibára, ezért a 7-6. ábra szögtérképén a $\rho_L<0{,}02$ pontok nem jelennek meg. Ez a határ szemléltetési maszk, nem a kiinduló algoritmus küszöbe.
 
 ![7-6. ábra: A diagonális szaliencia-modell feltételei az azonosított áramsíkon](<abrak/figures/chapter7/fig_7_6_tensor_assumptions.png>)
 
-*7-6. ábra: A 6. fejezet II. sorozatának ötödik, $1000\ \text{min}^{-1}$-es bejárásából számított modelljellemzők. (a) A szimmetrizált tenzor relatív anizotrópiája a $196$ pontos közös tartományon. (b) A legkisebb induktivitású főtengely elfordulása, $\psi_{\min}=-\varphi_\Delta$, a $\rho_L\ge0{,}02$ feltételt teljesítő $192$ ponton. (c) Az $i_d=0$ metszet diagonális elemei és a szimmetrizált kereszttag. A szürke tartomány nem értelmezett vagy maszkolt. Az ábra utólagos numerikus deriváltat mutat, nem mért helyzethibát.*
+*7-6. ábra: A 6. fejezet II. sorozatának ötödik, $1000\ \text{min}^{-1}$-es bejárásából számított modelljellemzők. (a) A szimmetrizált mátrix relatív anizotrópiája a $196$ pontos közös tartományon. (b) A legkisebb induktivitású főtengely elfordulása, $\psi_{\min}=-\varphi_\Delta$, a $\rho_L\ge0{,}02$ feltételt teljesítő $192$ ponton. (c) Az $i_d=0$ metszet diagonális elemei és a szimmetrizált kereszttag. A szürke tartomány nem értelmezett vagy maszkolt. Az ábra utólagos numerikus deriváltat mutat, nem mért helyzethibát.*
 
 A diagonális vetület $k_{\mathrm{diag}}$ meredeksége a $196$ pontból $70$ esetben negatív. A kereszttag nélküli detektor ezekben a pontokban nem ugyanahhoz a főirányhoz rendel stabil egyensúlyt, mint $L_{dd}<L_{qq}$ esetén, a stabil tengely $90^\circ$-kal cserélődne. A relatív anizotrópia mediánja körülbelül $0{,}141$, a szögtérképen szereplő $192$ pontból $134$ esetben pedig a főtengely elfordulása meghaladja a $20^\circ$-ot. Ezek modelljellemzők, a diagonális feltevés sérülését mutatják, nem a szögkorrekcióval kiegészített kiinduló becslő tényleges helyzethibáját.
 
-Az $i_d=0$, $i_q=140\ \text{A}$ pontban $L_{dd}\approx50{,}22\ \mu\text{H}$ és $L_{qq}\approx50{,}34\ \mu\text{H}$, a diagonális modell meredeksége tehát csak körülbelül $0{,}00243$. A szimmetrizált kereszttag viszont $-18{,}37\ \mu\text{H}$, így a teljes tenzor $\rho_L\approx0{,}365$ anizotrópiát mutat, főtengelye körülbelül $+44{,}9^\circ$-kal elfordul. A két diagonális elem közel egyenlő értéke tehát nem jelent izotróp motorválaszt. A kereszttelítődés szaliencia-alapú becslésre gyakorolt hatását a szakirodalom is leírja [[23]](https://doi.org/10.1109/TIA.2006.882646), [[39]](https://doi.org/10.1109/TIA.2003.816538).
+Az $i_d=0$, $i_q=140\ \text{A}$ pontban $L_{dd}\approx50{,}22\ \mu\text{H}$ és $L_{qq}\approx50{,}34\ \mu\text{H}$, a diagonális modell meredeksége tehát csak körülbelül $0{,}00243$. A szimmetrizált kereszttag viszont $-18{,}37\ \mu\text{H}$, így a teljes mátrix $\rho_L\approx0{,}365$ anizotrópiát mutat, főtengelye körülbelül $+44{,}9^\circ$-kal elfordul. A két diagonális elem közel egyenlő értéke tehát nem jelent izotróp motorválaszt. A kereszttelítődés szaliencia-alapú becslésre gyakorolt hatását a szakirodalom is leírja [[23]](https://doi.org/10.1109/TIA.2006.882646), [[39]](https://doi.org/10.1109/TIA.2003.816538).
 
 A vizsgálat kvázistatikus, szögátlagolt fluxustérkép deriváltját használja. A tényleges nagyfrekvenciás válaszra az (5.80)–(5.84) feltételei, a frekvenciafüggő veszteségek, az inverter és a mérőlánc is hatnak, ezért az adatok a redukált feltevések elégtelenségét szemléltetik, nem helyettesítik a HFI-frekvencián végzett validációt. A differenciális és látszólagos induktivitás elkülönítésének jelentőségét Meessen és munkatársai is hangsúlyozzák [[62]](https://doi.org/10.1109/TMAG.2008.2001419).
 
 ### 7.7.2. A HFI-ág módszerszintű korlátai
 
-**A detektor munkapontfüggő.** A (7.18) és (7.24) alapján ugyanaz a PI-hangolás eltérő helyzetérzékenységet és eltérő hurokdinamikát ad különböző árammunkapontokban. A skaláris meredekség csökkenhet, eltűnhet vagy előjelet válthat. A teljes tenzor kereszttagjai ráadásul olyan helyzetinformációt is hordozhatnak, amelyet a diagonális értelmezés nem mutat ki.
+**A detektor munkapontfüggő.** A (7.18) és (7.24) alapján ugyanaz a PI-hangolás eltérő helyzetérzékenységet és eltérő hurokdinamikát ad különböző árammunkapontokban. A skaláris meredekség csökkenhet, eltűnhet vagy előjelet válthat. A teljes mátrix kereszttagjai ráadásul olyan helyzetinformációt is hordozhatnak, amelyet a diagonális értelmezés nem mutat ki.
 
 **A szögkorrekció nyílt hurkú.** Ha a HFI valóban a legkisebb induktivitású tengelyt követi, és a tényleges korrekció $\varphi_{\Delta,\text{valós}}$, de a tábla $\varphi_{\Delta,\mathrm{LUT}}$ értéket ad, a kimeneti maradó szöghiba:
 
@@ -995,9 +995,9 @@ A 7-3. táblázat ezért minden feltárt korláthoz annak okát és a következ�
 
 | Ág | Korlát | Ok | Követelmény | A 8. fejezet megoldási iránya |
 |:---|:---|:---|:---|:---|
-| HFI | $k_{\mathrm{diag}}$ eltűnik vagy előjelet vált a munkaponttal | Diagonális $\mathbf L_{dq}$: a $L_{dq}$, $L_{qd}$ kereszttagok elhagyása | Teljes $\mathbf L(\mathbf i)$ tenzor használata | Irány-normalizált, teljes fluxustérképes jelöltösszevetés |
+| HFI | $k_{\mathrm{diag}}$ eltűnik vagy előjelet vált a munkaponttal | Diagonális $\mathbf L_{dq}$: a $L_{dq}$, $L_{qd}$ kereszttagok elhagyása | Teljes $\mathbf L(\mathbf i)$ mátrix használata | Irány-normalizált, teljes fluxustérképes jelöltösszevetés |
 | HFI | Téves zárás, ha $\rho_L\to 0$ | A $\lVert\Delta\mathbf i_h\rVert$ norma nem azonos az érzékenységgel | A szögjelöltek megkülönböztethetőségének vizsgálata | Érzékenységi mérték és kapuzás |
-| HFI | Maradó $\Delta\theta$ kereszttelítődés miatt | Utólagos, átlagos szögkorrekció | Keresztcsatolás és szögfüggés a predikcióban | Teljes tenzor, fluxusfelharmonikusok |
+| HFI | Maradó $\Delta\theta$ kereszttelítődés miatt | Utólagos, átlagos szögkorrekció | Keresztcsatolás és szögfüggés a predikcióban | Teljes mátrix, fluxusfelharmonikusok |
 | HFI | A $\hat\theta_H$ és $\hat\theta_H+\pi$ felcserélődése | Induláskori teszt, $\pi$-periodikus PLL | Polaritás csak jól elkülönülő jelöltekből | Amplitúdót megtartó polaritásvizsgálat |
 | SMO | $L_d$, $L_q$ vegyes értelmezése | Differenciális értékek konstans induktivitású felbontásban | Egységes állapot- és sebességi feszültségmodell | Fluxus-Jacobi-mátrixra és $\omega_e$-vektorra épülő megfigyelő |
 | SMO | Az $\mathbf e$ és az aktív fluxus iránya nem azonos | Külön fluxusszög-korrekció | A követett vektor és a szögdetektor összhangja | A teljes modell feszültségpredikciójából képzett fázishiba |

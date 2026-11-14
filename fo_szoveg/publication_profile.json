@@ -27,7 +27,7 @@
     "5": {
       "words": 3350,
       "display_equations": 25,
-      "figures": 5,
+      "figures": 6,
       "tables": 4,
       "target_pages": 9
     },
@@ -39,11 +39,11 @@
       "target_pages": 5
     },
     "7": {
-      "words": 2000,
-      "display_equations": 15,
-      "figures": 2,
+      "words": 4750,
+      "display_equations": 19,
+      "figures": 3,
       "tables": 3,
-      "target_pages": 7
+      "target_pages": 8
     },
     "8": {
       "words": 9000,

@@ -45,7 +45,7 @@ A 9-2. ábra a három modellváltozatot szemlélteti a mágneses leírás és az
 
 ### 9.2.1. A paraméteres kiinduló motor
 
-Az (5.26) feszültségegyenletet a (5.17) szerint a forgó rendszerbe transzformálva $\dot{\boldsymbol\lambda}_{dq}=\mathbf u_{dq}-R_s\mathbf i_{dq}-\omega_e\mathbf J\boldsymbol\lambda_{dq}$ adódik. A szimuláció ezt a fluxusderiváltat integrálja. Az örökölt környezet állandó $L_d, L_q$ induktivitásokra, $R_s$ állórész-ellenállásra és $\Psi_{\mathrm{PM}}$ permanensmágnes-fluxusra épült (5.1.3. alfejezet):
+Az (5.26) feszültségegyenletet az (5.17) szerint a forgó rendszerbe transzformálva $\dot{\boldsymbol\lambda}_{dq}=\mathbf u_{dq}-R_s\mathbf i_{dq}-\omega_e\mathbf J\boldsymbol\lambda_{dq}$ adódik, amelyet a szimuláció a fluxusállapot frissítéséhez integrál. Az örökölt környezet állandó $L_d, L_q$ induktivitásokra, $R_s$ állórész-ellenállásra és $\Psi_{\mathrm{PM}}$ permanensmágnes-fluxusra épült (5.1.3. alfejezet):
 
 $$
 \dot{\boldsymbol\lambda}_{dq}
@@ -187,7 +187,7 @@ Az $1000\ \text{min}^{-1}$ sebességreferenciájú és $+5\ \text{N}\,\text{m}$ 
 
 ### 9.5.3. HFI–SMO átváltás
 
-A terheletlen, $200\to600\to200\ \text{min}^{-1}$ sebességrámpa ($500\ \text{min}^{-1}/\text{s}$) átlépi a kiinduló becslő $350$ és $450\ \text{min}^{-1}$-es hiszterézises küszöbét (12-8–12-9. ábra, 12-12. táblázat). A teljes $2{,}2\ \text{s}$-os futásra számított hibák nyílt ($\theta_{\mathrm{RMS}}=10{,}791^\circ$, nyomatékhiba $1{,}129\ \text{N}\,\text{m}$) és zárt hurokban ($\theta_{\mathrm{RMS}}=10{,}838^\circ$, nyomatékhiba $1{,}047\ \text{N}\,\text{m}$) közel azonosak. A (7.41)–(7.43) szerinti állapotátadás tehát zárt hurokban nem rontotta az eredményt, de az RMS a teljes futásra vonatkozik, az átváltási tranziens külön nem különül el.
+A terheletlen, $200\to600\to200\ \text{min}^{-1}$ sebességrámpa ($500\ \text{min}^{-1}/\text{s}$) átlépi a kiinduló becslő $350$ és $450\ \text{min}^{-1}$-es hiszterézises küszöbét (12-8–12-9. ábra, 12-12. táblázat). A teljes $2{,}2\ \text{s}$-os futásra számított hibák nyílt ($\theta_{\mathrm{RMS}}=10{,}791^\circ$, nyomatékhiba $1{,}129\ \text{N}\,\text{m}$) és zárt hurokban ($\theta_{\mathrm{RMS}}=10{,}838^\circ$, nyomatékhiba $1{,}047\ \text{N}\,\text{m}$) közel azonosak. A (7.41) szerinti állapotátadás tehát zárt hurokban nem rontotta az eredményt, de az RMS a teljes futásra vonatkozik, az átváltási tranziens külön nem különül el.
 
 ### 9.5.4. A teljes munkaponti mátrix eredményei
 
@@ -331,7 +331,7 @@ A helyzetbecslés és a nyomatékképzés modellhibájának elkülönítésére 
 | Hibrid, $1400\ \text{min}^{-1}$, $20\ \text{N}\,\text{m}$ | 1,00 | 0,833 | 0,956 | 1,005 |
 | Hibrid, azonos pont | 0,90 | 6,043 | 6,469 | 1,295 |
 
-A munkaponti minősítés ($\le 1{,}5\ \text{N}\,\text{m}$ átlagos nyomatékhiba, $\le 15\ \text{min}^{-1}$ fordulatszám-hiba) a névleges és a $0{,}95$-ös HFI-esetben teljesült. A $0{,}90$-es HFI- és hibrid eset első sikertelen pontja az $[1{,}45;1{,}60]\ \text{s}$ ablak $20\ \text{N}\,\text{m}$-es kérése: a fizikai átlag $18{,}2314\ \text{N}\,\text{m}$, az eltérés $1{,}7686\ \text{N}\,\text{m}$ (mivel a fizikai motor fluxustáblái $0{,}90$-szeresre vannak skálázva, míg a referencia-generátor a névleges fluxushoz tartozó áramot adja ki, az (5.65) mágneses nyomaték arányosan csökken). A pólusazonosítás és a követés fennmaradása mellett ez nyomatékmodell-eltérést jelez ($\theta_{\mathrm{RMS}}=0{,}355^\circ$). A kisebb szöghiba tehát önmagában nem biztosít pontosabb nyomatékképzést. A hibrid profil $0{,}90$-es skálájának sikertelen minősítését a $(0;20)$ pont okozza. A hibrid $5{,}9^\circ$ körüli RMS-szöghibája és a 9.6.4. alfejezet SMO-ágának $2{,}437^\circ$ értéke eltérő üzemállapotban és táblakészleten adódott, ezért nem hasonlítható össze.
+A munkaponti minősítés ($\le 1{,}5\ \text{N}\,\text{m}$ átlagos nyomatékhiba, $\le 15\ \text{min}^{-1}$ fordulatszám-hiba) a névleges és a $0{,}95$-ös HFI-esetben teljesült. A $0{,}90$-es HFI- és hibrid eset első sikertelen pontja az $[1{,}45;1{,}60]\ \text{s}$ ablak $20\ \text{N}\,\text{m}$-es kérése: a fizikai átlag $18{,}2314\ \text{N}\,\text{m}$, az eltérés $1{,}7686\ \text{N}\,\text{m}$ (mivel a fizikai motor fluxustáblái $0{,}90$-szeresre vannak skálázva, míg a referencia-generátor a névleges fluxushoz tartozó áramot adja ki, az (5.65) mágneses nyomaték arányosan csökken). A helyes pólusazonosítás és az alacsony szöghiba ($\theta_{\mathrm{RMS}}=0{,}355^\circ$) mellett jelentkező nyomatékhiba a mágneses modell eltérését jelzi. A kisebb szöghiba tehát önmagában nem biztosít pontosabb nyomatékképzést. A hibrid profil $0{,}90$-es skálájának sikertelen minősítését a $(0;20)$ pont okozza. A hibrid $5{,}9^\circ$ körüli RMS-szöghibája és a 9.6.4. alfejezet SMO-ágának $2{,}437^\circ$ értéke eltérő üzemállapotban és táblakészleten adódott, ezért nem hasonlítható össze.
 
 **A becslő hatodik harmonikus korrekciójának elkülönítése.** A névleges hibrid futás zárt hurkú kontrolljában csak az SMO hatodik felharmonikus tagja kapcsolódott ki, változatlan motorharmonikusok ($\mathcal H=\{2,4,6\}$) mellett (9-4. táblázat).
 

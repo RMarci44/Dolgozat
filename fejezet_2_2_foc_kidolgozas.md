@@ -72,7 +72,7 @@ A szerkezeti összevetésből a szabályozás pontossága és futásideje nem ha
 
 A referencia-generálás célja, hogy a kért nyomatékhoz olyan $\mathbf i_{dq}^*=[i_d^*,i_q^*]^T$ munkapont tartozzon, amely a rendelkezésre álló áram- és feszültségtartományban megvalósítható. Alapfordulatszám alatt a rézveszteség szempontjából kedvező MTPA-pálya követhető. A feszültségkorlát aktiválódásakor mezőgyengítés szükséges, nagy sebességnél pedig a maximálisan elérhető nyomatékot a feszültségkorlát menti optimum határozza meg [[18]](https://doi.org/10.1109/28.60058), [[35]](https://doi.org/10.1109/IECON.2016.7793556).
 
-Az 5-10. ábra egy reprezentatív állandó paraméterű közelítést a projekt szögátlagolt fluxustábláiból számított munkapontgörbékkel hasonlít össze. Mindkét panel ugyanazt az áramkorlátot, egyenfeszültséget, feszültségtartalékot és ohmos ellenállást használja. A bal panelhez választott $L_d=84{,}733\ \mu\text{H}$ és $L_q=101{,}079\ \mu\text{H}$ értékek a differenciális induktivitás tenzor $(i_d,i_q)=(-140\ \text{A},0)$ munkapontbeli diagonális elemei. A $\Psi_{\mathrm{PM}}=12{,}496\ \text{mWb}$ érték a zérus áramú fluxuskapcsolódásból származik. A bal panel ezeket az értékeket az egész áramsíkon állandónak veszi, így a konstans modell munkapontgörbéit mutatja. A második panel a bilineárisan interpolált $\bar\lambda_d(i_d,i_q)$ és $\bar\lambda_q(i_d,i_q)$ táblákat használja, ezért a telítődést és a kereszttelítődést is figyelembe veszi.
+Az 5-10. ábra egy reprezentatív állandó paraméterű közelítést a projekt szögátlagolt fluxustábláiból számított munkapontgörbékkel hasonlít össze. Mindkét panel ugyanazt az áramkorlátot, egyenfeszültséget, feszültségtartalékot és ohmos ellenállást használja. A bal panelhez választott $L_d=84{,}733\ \mu\text{H}$ és $L_q=101{,}079\ \mu\text{H}$ értékek a differenciális induktivitásmátrix $(i_d,i_q)=(-140\ \text{A},0)$ munkapontbeli diagonális elemei. A $\Psi_{\mathrm{PM}}=12{,}496\ \text{mWb}$ érték a zérus áramú fluxuskapcsolódásból származik. A bal panel ezeket az értékeket az egész áramsíkon állandónak veszi, így a konstans modell munkapontgörbéit mutatja. A második panel a bilineárisan interpolált $\bar\lambda_d(i_d,i_q)$ és $\bar\lambda_q(i_d,i_q)$ táblákat használja, ezért a telítődést és a kereszttelítődést is figyelembe veszi.
 
 Az 5-10. ábra összehasonlítása archivált paraméteradatokon alapul. A görbék az ábrához megadott modellfeltételek mellett érvényesek, ezért a 9. fejezet MIL-eredményeivel csak azonos paraméterek esetén vethetők össze közvetlenül.
 
@@ -286,7 +286,7 @@ Az 5-11. ábra a visszacsatolt áramszabályozás, a teljes fluxusmodellből ké
 
 ![5-11. ábra: Nemlineáris előrecsatolás, dq áramszabályozás és feszültségkorlátozás](<abrak/figures/chapter2/fig_5_11_decoupled_current_control_loop.png>)
 
-*5-11. ábra: A dq áramszabályozás elvi sémája teljes fluxustérkép-alapú előrecsatolással és vektoros feszültségkorlátozással. A $\mathbf L=\partial\boldsymbol\lambda/\partial\mathbf i$ differenciális induktivitás tenzor a kereszttelítődés nem diagonális tagjait is tartalmazza. A sebességi előrecsatolásban az explicit szögderivált és a $\mathbf J\boldsymbol\lambda$ forgatási tag együtt szerepel. A visszafejtéses integrátor-telítésgátlás a $\Delta\mathbf u=\mathbf u_{\mathrm{sat}}-\mathbf u^*$ különbséget vezeti vissza, ahol $\mathbf u^*$ a PI és az előrecsatolás teljes feszültségigénye. A rajz általános feszültségkimenetű PI modellt szemléltet.*
+*5-11. ábra: A dq áramszabályozás elvi sémája teljes fluxustérkép-alapú előrecsatolással és vektoros feszültségkorlátozással. A $\mathbf L=\partial\boldsymbol\lambda/\partial\mathbf i$ differenciális induktivitásmátrix a kereszttelítődés nem diagonális tagjait is tartalmazza. A sebességi előrecsatolásban az explicit szögderivált és a $\mathbf J\boldsymbol\lambda$ forgatási tag együtt szerepel. A visszafejtéses integrátor-telítésgátlás a $\Delta\mathbf u=\mathbf u_{\mathrm{sat}}-\mathbf u^*$ különbséget vezeti vissza, ahol $\mathbf u^*$ a PI és az előrecsatolás teljes feszültségigénye. A rajz általános feszültségkimenetű PI modellt szemléltet.*
 
 #### Diszkrét inkrementális PI szabályozó
 
@@ -322,7 +322,7 @@ $$
 
 A $\mathcal H=\{2,4,6\}$ harmonikus rendek és a bilineáris áraminterpoláció megegyeznek az 5.1.3. szakaszban megadott modellel.
 
-Itt $\mathbf L_{\mathrm{diff}}\equiv\mathbf L_{dq}$ a (5.35) differenciális induktivitás tenzora. Az előrecsatolás a teljes tenzort és a (5.32) explicit szögderiváltat használja, így a kereszttelítődés és a térharmonikusok hatását is megtartja.
+Itt $\mathbf L_{\mathrm{diff}}\equiv\mathbf L_{dq}$ a (5.35) differenciális induktivitásmátrixa. Az előrecsatolás a teljes mátrixot és a (5.32) explicit szögderiváltat használja, így a kereszttelítődés és a térharmonikusok hatását is megtartja.
 
 Az áramreferencia deriváltja a $\dot{\mathbf i}_{dq}^*\approx[\mathbf i_{dq}^*(k)-\mathbf i_{dq}^*(k-1)]/T_s$ különbségi hányadossal közelíthető. A vizsgált szabályozó ezt a becsült deriváltat komponensenként korlátozza, mérsékelve a referencialépés induktív feszültségigényét. A beavatkozás az előrecsatolás deriválttagját érinti, az áramreferencia meredekségét változatlanul hagyja.
 

@@ -48,7 +48,7 @@ L_{qd} & L_{qq}
 \tag{8.2}
 $$
 
-Az (5.36) szerint a $\omega_e\boldsymbol\lambda^\perp$ forgási tag mellett a teljes fizikai modellben szerepel a rögzített áramnál vett $\omega_e\partial\boldsymbol\lambda_{dq}/\partial\theta_e$ tag is. Az ECU az áramderiválthoz a mért átlagos táblából kiinduló, szimmetrizált és elforgatott $\mathbf L_{dq,\mathrm{obs}}$ megfigyelői mátrixot használja. HFI-ben ehhez a középpontban kiértékelt hatodik rendű korrekció is hozzáadódik. A kalibrált mátrix elemei az alábbi fejezetben a megfelelő $L_{dd}$, $L_{dq}$, $L_{qd}$ és $L_{qq}$ komponensek. A jelöltáramok fizikai kapuja $|i_d|,|i_q|\le350\ \text{A}$. Ezen belül az indexelő a rács szélére korlátozza a lekérdezést. Az inverz képzésének feltétele:
+Az (5.36) szerint a $\omega_e\boldsymbol\lambda^\perp$ forgási tag mellett a teljes fizikai modellben szerepel a rögzített áramnál vett $\omega_e\partial\boldsymbol\lambda_{dq}/\partial\theta_e$ tag is. Az ECU az áramderiválthoz a mért átlagos táblából kiinduló, szimmetrizált és elforgatott $\mathbf L_{dq,\mathrm{obs}}$ megfigyelői mátrixot használja. HFI-ben ehhez a középpontban kiértékelt hatodik rendű korrekció is hozzáadódik. A kalibrált mátrix elemei az alábbi fejezetben a megfelelő $L_{dd}$, $L_{dq}$, $L_{qd}$ és $L_{qq}$ komponensek. A jelöltáramok fizikai korlátja $|i_d|,|i_q|\le350\ \text{A}$, ezen belül az indexelő a rács szélére korlátozza a lekérdezést. Az inverz képzésének feltétele:
 
 $$
 D=\det\mathbf L_{dq,\mathrm{obs}}=L_{dd}L_{qq}-L_{dq}L_{qd},
@@ -187,7 +187,7 @@ A 7.7. alfejezetben feltárt feszültségmodell-eltérés kiküszöböléséhez 
 3. Az inverz Clarke-transzformáció előállítja a három fázisfeszültség-parancsot.
 4. A térvektor-moduláció (SVPWM) elvégzi a közbenső köri $U_{\mathrm{DC}}$ feszültséggel történő normálást, a kalibrált holtidő-táblával a félvezető-híd holtidő-kompenzációját, a min–max nullsorrendű eltolást és a kitöltési tényezők korlátozását.
 
-Ezzel a közvetlen $\alpha\beta$-tartományú összegezéssel az SVPWM holtidő-kompenzációja már a vivővel növelt feszültségparancsra hat. A megfigyelő ezt a parancsot használja az effektív feszültség közelítéseként. A későbbi kitöltéskorlátozás módosíthatja a kapocsfeszültséget. A 9. fejezetben vizsgált MIL-szimulációs modellben és a korábbi szoftverváltozatban, ahol a HFI-vivő a moduláció előtt a $dq$ ágba épült be, a megfigyelők a végső, korlátozott $d_x\in[0;1]$ ($x\in\{A,B,C\}$) kitöltési tényezőkből visszaszámított kapocsfeszültséget használják [[33]](https://doi.org/10.1109/TIA.2005.844411), [[100]](https://doi.org/10.1109/TIE.2019.2921289). Ez az eljárás a vivőre szűrt $\mathbf i_{\mathrm{clean}}=[i_{\alpha,\mathrm{clean}},i_{\beta,\mathrm{clean}}]^T$ áramból inverz Clarke-transzformációval előállítja a három fázisáramot, levonja az inverter $D_{\mathrm{dead}}$ relatív holtidejét, és eltávolítja a közös módusú feszültségösszetevőt:
+Ezzel a közvetlen $\alpha\beta$-tartományú összegezéssel az SVPWM holtidő-kompenzációja már a vivővel növelt feszültségparancsra hat. A megfigyelő ezt a parancsot használja az effektív feszültség közelítéseként, miközben a későbbi kitöltéskorlátozás módosíthatja a kapocsfeszültséget. A 9. fejezetben vizsgált MIL-szimulációs modellben és a korábbi szoftverváltozatban, ahol a HFI-vivő a moduláció előtt a $dq$ ágba épült be, a megfigyelők a végső, korlátozott $d_x\in[0;1]$ ($x\in\{A,B,C\}$) kitöltési tényezőkből visszaszámított kapocsfeszültséget használják [[33]](https://doi.org/10.1109/TIA.2005.844411), [[100]](https://doi.org/10.1109/TIE.2019.2921289). Ez az eljárás a vivőre szűrt $\mathbf i_{\mathrm{clean}}=[i_{\alpha,\mathrm{clean}},i_{\beta,\mathrm{clean}}]^T$ áramból inverz Clarke-transzformációval előállítja a három fázisáramot, levonja az inverter $D_{\mathrm{dead}}$ relatív holtidejét, és eltávolítja a közös módusú feszültségösszetevőt:
 
 $$
 \begin{aligned}
@@ -646,7 +646,7 @@ A megfigyelő a már tárolt feszültség- és áramelőzményeket használja, a
 
 ## 8.6. Tervezési válaszok a kiinduló korlátokra
 
-A 12-4. táblázat tizenkét kiinduló korlátot öt csoportba rendez. Az egyenkénti hivatkozásokat a 12-4. és 12-5. táblázat tartalmazza.
+A 12-4. táblázat a tizenkét kiinduló korlátot öt csoportba rendezi, az egyenkénti hivatkozások pedig a 12-4. és 12-5. táblázatban szerepelnek.
 
 **8-2. táblázat: A kiinduló korlátok, a rájuk adott tervezési válasz és a bizonyíték összevetése.**
 

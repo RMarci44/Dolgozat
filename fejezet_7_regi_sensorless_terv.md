@@ -26,7 +26,7 @@ Ez a dokumentum a fejezet kidolgozás előtti terve. A fejezetszöveg még nem k
 | 5. fejezet, becsült tengelyek | 5-8. ábra, $\tilde\theta_e=\theta_e-\hat\theta_e$, $\mathbf i_{\hat d\hat q}=\mathbf P(\tilde\theta_e)\mathbf i_{dq}$ | Jelölés átvétele |
 | 5. fejezet, megfigyelői alakok | (5.52)–(5.54) kiterjesztett indukált feszültség, (5.55)–(5.58) aktív fluxus | A 7.5 pont hivatkozza, nem vezeti le újra |
 | 5. fejezet, inverter-nemidealitás | Holtidő-feszültséghiba | A 7.7.3 pont hivatkozza |
-| 6. fejezet | $\Psi_{PM}\approx12{,}5\ \text{mWb}$, $R_\Sigma(T)$ modell, (6.36)–(6.38) differenciális tenzor, 6-6. ábra | A 7.7.1 pont számított ábrája és a 7.7.3 pont számpéldái |
+| 6. fejezet | $\Psi_{PM}\approx12{,}5\ \text{mWb}$, $R_\Sigma(T)$ modell, (6.36)–(6.38) differenciális mátrix, 6-6. ábra | A 7.7.1 pont számított ábrája és a 7.7.3 pont számpéldái |
 
 **Amit a fejezet nem tárgyal:** az új Full Flux-LUT eljárás részleteit (8. fejezet), szimulációs és mérési eredményeket (9–10. fejezet), a külső fejlesztésű megoldást.
 
@@ -37,7 +37,7 @@ Ez a dokumentum a fejezet kidolgozás előtti terve. A fejezetszöveg még nem k
 ### Bevezető (2 bekezdés)
 
 - A fejezet szerepe: a szakirodalmi háttér, a módszerválasztás és az első saját hibrid becslő bemutatása, valamint korlátainak levezetése.
-- Átvezetés az 5. fejezet kisjelű modelljéből és a 6. fejezet azonosított tenzorából.
+- Átvezetés az 5. fejezet kisjelű modelljéből és a 6. fejezet azonosított mátrixából.
 - Kerülendő: első személyű „saját méréseim” megfogalmazás, ASIL- és mikrokontroller-állítások forrás nélkül.
 
 ### 7.1. Szenzor nélküli helyzetbecslés szakirodalmi áttekintése
@@ -112,9 +112,9 @@ Ez a dokumentum a fejezet kidolgozás előtti terve. A fejezetszöveg még nem k
 
 #### 7.4.4. Kereszttelítés-korrekció induktivitás-táblából
 
-- (7.10) a szimmetrikus tenzor főtengely-elfordulása: $\varphi_\Delta=\tfrac12\operatorname{atan2}\!\big(L_{dq},\,(L_{qq}-L_{dd})/2\big)$.
+- (7.10) a szimmetrikus mátrix főtengely-elfordulása: $\varphi_\Delta=\tfrac12\operatorname{atan2}\!\big(L_{dq},\,(L_{qq}-L_{dd})/2\big)$.
 - (7.11) a kimeneti szög: $\hat\theta_{H,\mathrm{out}}=\hat\theta_H+\varphi_\Delta$.
-- Levezetés: a teljes tenzorral a hibajel zérushelye a legkisebb induktivitású főtengelyre esik, ezért a skaláris modell zérushelye $\varphi_\Delta$-val eltolódik.
+- Levezetés: a teljes mátrixszal a hibajel zérushelye a legkisebb induktivitású főtengelyre esik, ezért a skaláris modell zérushelye $\varphi_\Delta$-val eltolódik.
 - Megvalósítási tény: átlagos, szögfüggetlen tábla, $30\ \text{A}$-es rács, a szögfüggő tagok kikapcsolva, a korrekció nyílt hurkú.
 
 #### 7.4.5. A HFI-PLL
@@ -178,15 +178,15 @@ Ez a dokumentum a fejezet kidolgozás előtti terve. A fejezetszöveg még nem k
 
 #### 7.7.1. A modellfeltevések sérülése az azonosított motoron
 
-- **7-6. ábra** (számított, nem mérési eredmény): a 6. fejezet II. sorozat ötödik bejárásának szögátlagolt differenciális tenzorából, a négy elem közös $196$ pontos tartományán.
+- **7-6. ábra** (számított, nem mérési eredmény): a 6. fejezet II. sorozat ötödik bejárásának szögátlagolt differenciális mátrixából, a négy elem közös $196$ pontos tartományán.
   - (a) relatív anizotrópia: $(L_{\max}-L_{\min})/(L_{\max}+L_{\min})$,
   - (b) a legkisebb induktivitású főtengely elfordulása a $d$ tengelyhez képest,
   - (c) $i_d=0$ metszet: $L_{dd}$, $L_{qq}$ és a szimmetrizált kereszttag $i_q$ függvényében.
 - Előzetes eredmények a tervhez:
   - a skaláris meredekség $1-L_{dd}/L_{qq}$ a $196$ pontból $70$-ben negatív, vagyis a skaláris modell szerinti egyensúlyi pont $90^\circ$-kal eltolódik,
   - $136$ pontban a főtengely-elfordulás $20^\circ$-nál nagyobb,
-  - $i_d=0$, $i_q=140\ \text{A}$ mellett $L_{dd}\approx L_{qq}\approx50\ \mu\text{H}$, a skaláris szaliencia eltűnik, a teljes tenzor anizotrópiája viszont kb. $0{,}37$, és a főtengely kb. $45^\circ$-kal elfordul.
-- Korlátozó megjegyzés: a tenzor kvázistatikus, szögátlagolt fluxusfelület deriváltja, nem közvetlen HF-mérés. A tényleges HF-válasz az 5. fejezet érvényességi feltételei szerint eltérhet tőle.
+  - $i_d=0$, $i_q=140\ \text{A}$ mellett $L_{dd}\approx L_{qq}\approx50\ \mu\text{H}$, a skaláris szaliencia eltűnik, a teljes mátrix anizotrópiája viszont kb. $0{,}37$, és a főtengely kb. $45^\circ$-kal elfordul.
+- Korlátozó megjegyzés: a mátrix kvázistatikus, szögátlagolt fluxusfelület deriváltja, nem közvetlen HF-mérés. A tényleges HF-válasz az 5. fejezet érvényességi feltételei szerint eltérhet tőle.
 
 #### 7.7.2. A HFI-ág korlátai
 
@@ -225,7 +225,7 @@ Ez a dokumentum a fejezet kidolgozás előtti terve. A fejezetszöveg még nem k
 
 | Korlát | Ok | Követelmény | 8. fejezeti megoldás (egyeztetendő) |
 |:---|:---|:---|:---|
-| Munkapontfüggő vagy előjelet váltó HFI-meredekség | Skaláris szaliencia-modell | A HF-válasz előrejelzése a teljes tenzorral | Irány-normalizált, tenzoralapú jelölt-összehasonlítás |
+| Munkapontfüggő vagy előjelet váltó HFI-meredekség | Skaláris szaliencia-modell | A HF-válasz előrejelzése a teljes mátrixszal | Irány-normalizált, mátrixalapú jelölt-összehasonlítás |
 | Hibás zárás gyenge anizotrópiánál | Nincs megfigyelhetőségi mérték | Érzékenységi kapuzás | $S_H$ érzékenységi kapu |
 | Polaritáshiba futás közben | Csak induláskori teszt, $\pi$-periodikus PLL | Folyamatos polaritásellenőrzés | Polaritáskövetés $D_P$ kapuval |
 | Maradó szöghiba terhelés alatt | Nyílt hurkú, átlagos korrekció | Szögfüggő fluxusmodell a predikcióban | Harmonikus fluxus-LUT |
@@ -244,7 +244,7 @@ Ez a dokumentum a fejezet kidolgozás előtti terve. A fejezetszöveg még nem k
 | 7-3 | A skaláris HFI-hibajel a szöghiba függvényében három szaliencia-esetre | Analitikus, a 7.4.3 képleteiből, a 6. fejezet három munkapontjának $L_{dd}$, $L_{qq}$ értékével | `tools/generate_chapter_7_figures.py` |
 | 7-4 | A polaritásteszt állapotgépe | Elvi, kódbeli állapotok és időzítések | `generate_chapter_7_diagrams.py` |
 | 7-5 | Átváltási logika és áttűnési lefutás | Elvi, kódbeli küszöbök és súly | ugyanaz |
-| 7-6 | Modellfeltétel-sérülés az áramsíkon | Számított, a 6. fejezet tenzoradataiból | `generate_chapter_7_figures.py` |
+| 7-6 | Modellfeltétel-sérülés az áramsíkon | Számított, a 6. fejezet mátrixadataiból | `generate_chapter_7_figures.py` |
 
 Formai követelmények a korábbi fejezetekkel azonosan: 14 cm szélesség, 400 dpi PNG, vektoros SVG és PDF, legalább 9 pt betű, magyar tizedesvessző, a feliratok és nyilak vizuális ellenőrzése.
 

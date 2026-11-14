@@ -15,9 +15,9 @@ A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közv
 |---|---|---|---|---|
 | **1.** | **Bevezetés és feladatkitűzés** | ~4–5 oldal | ~1 200 – 1 500 szó | EPS kontextus, miért kell elhagyni a jeladót, feladatkiírás 8 pontja, szerkezeti áttekintés |
 | **2.** | **IPMSM motor modellezése és mezőorientált szabályozása (FOC)** | ~16–18 oldal | ~5 500 – 6 000 szó | Kidolgozott elméleti alap: fizikai felépítés, dq-modell, szaliencia, MTPA, mezőgyengítés, inverter-nemidealitások |
-| **3.** | **Motorparaméter- és fluxusazonosítás (Autotune)** | ~10–12 oldal | ~3 000 – 3 500 szó | Központi paraméterhorgony: $R_s(T)$, $\Psi_{PM}(T)$, $L_{dq}$ tenzormérés, 2D fluxus raszter, beágyazott ECU Autotune |
+| **3.** | **Motorparaméter- és fluxusazonosítás (Autotune)** | ~10–12 oldal | ~3 000 – 3 500 szó | Központi paraméterhorgony: $R_s(T)$, $\Psi_{PM}(T)$, $\mathbf L_{dq}$ mérése, 2D fluxus raszter, beágyazott ECU Autotune |
 | **4.** | **Meglévő (régi) sensorless eljárás és korlátai** | ~8–10 oldal | ~2 500 – 3 000 szó | Irodalomkutatás (BME 2. pont), algoritmusválasztás (BME 3. pont), régi skalár HFI és SMO korlátai nagy nyomatékon |
-| **5.** | **Fejlesztett Full Flux-LUT szenzor nélküli szabályozási architektúra** | ~14–16 oldal | ~4 000 – 4 500 szó | Fő elméleti hozzájárulás: Full Flux-LUT tenzor, irány-normalizált HFI ($S_H, D_P$), Super-Twisting SMO, hibrid blending |
+| **5.** | **Fejlesztett Full Flux-LUT szenzor nélküli szabályozási architektúra** | ~14–16 oldal | ~4 000 – 4 500 szó | Fő elméleti hozzájárulás: teljes fluxustérképből származtatott induktivitásmátrix, irány-normalizált HFI ($S_H, D_P$), Super-Twisting SMO, hibrid blending |
 | **6.** | **Szimulációs modellezés és MIL vizsgálatok** | ~10–12 oldal | ~3 000 – 3 500 szó | Simulink architektúra, kézzel kezelt FSW C S-Function integráció, dinamikus átváltások, terhelési tesztmátrix |
 | **7.** | **Kísérleti tesztpadi validáció, eredmények és konklúziók** | ~12–14 oldal | ~3 500 – 4 000 szó | EPS tesztpad, valós ECU futási idők ($68\ \mu\text{s}$), szimuláció vs. mérés, régi vs. új, feladatkiírás 8 pontjának igazolása |
 | | **Irodalomjegyzék és Függelék (MI nyilatkozat)** | ~4–5 oldal | — | Nemzetközi szakirodalom (IEEE/IEE), egyetemi nyilatkozatok |
@@ -43,7 +43,7 @@ A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közv
 * **5. bekezdés [Szerzői útmutató]:** Fogalmazd meg a kitűzött mérnöki célt: olyan hibrid (kis sebességen szaliencia-alapú, nagy sebességen back-EMF alapú) pozícióbecslési algoritmuscsalád fejlesztése, amely a szélsőséges kormányművi terhelések (telítés, keresztcsatolás) mellett is szögvesztés nélkül, determinisztikusan fut a beágyazott járműipari vezérlőn.
 
 #### 1.3. Az elvégzett mérnöki munka és saját hozzájárulások
-* **6. bekezdés [Szerzői útmutató]:** Foglald össze a saját önálló munkádat pontokba szedve: a meglévő AUTOSAR szoftver és hardver feltárása; Matlab/Simulink szimulációs környezet felépítése valódi FSW C kódok S-Function integrációjával; laboratóriumi paramétermérések és beágyazott autotune algoritmus implementálása; az új Full Flux-LUT tenzoros HFI és Super-Twisting SMO kifejlesztése; állapot-előkészített hiszterézises blending váltás kidolgozása; valós tesztpadi mérések és összehasonlító analízis.
+* **6. bekezdés [Szerzői útmutató]:** Foglald össze a saját önálló munkádat pontokba szedve: a meglévő AUTOSAR szoftver és hardver feltárása; Matlab/Simulink szimulációs környezet felépítése valódi FSW C kódok S-Function integrációjával; laboratóriumi paramétermérések és beágyazott autotune algoritmus implementálása; az új teljes fluxustérképes, induktivitásmátrixra épülő HFI és Super-Twisting SMO kifejlesztése; állapot-előkészített hiszterézises blending váltás kidolgozása; valós tesztpadi mérések és összehasonlító analízis.
 
 #### 1.4. A dolgozat felépítésének áttekintése
 * **7. bekezdés [Szerzői útmutató]:** Adj strukturált olvasási útmutatót az olvasónak/bírálónak: mutasd be a 2–7. fejezetek tartalmát és logikai láncolatát 1-1 tömör mondatban.
@@ -146,18 +146,18 @@ A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közv
 
 ### 5. Fejezet: Fejlesztett Full Flux-LUT szenzor nélküli szabályozási architektúra
 *Célzott terjedelem: ~14–16 oldal, ~4 000 – 4 500 szó*  
-*Célja: A dolgozat legfőbb saját tudományos és mérnöki hozzájárulása. A Full Flux-LUT tenzor, az irány-normalizált HFI, a Super-Twisting SMO, az állapot-előkészített blending és a beágyazott időzítés levezetése.*
+*Célja: A dolgozat legfőbb saját tudományos és mérnöki hozzájárulása. A teljes fluxustérképből származtatott induktivitásmátrix, az irány-normalizált HFI, a Super-Twisting SMO, az állapot-előkészített blending és a beágyazott időzítés levezetése.*
 
 #### 5.1. A Full Flux-LUT motorleírás matematikai formulázása
 * **1. bekezdés [Szerzői útmutató]:** Vezesd le a motor pontos nemlineáris fluxusleírását a `Céges gépről/doc/sensorless_implementation_theory.md` alapján: $\boldsymbol{\lambda}_{dq}(i_d, i_q, \theta)$, figyelembe véve az alap- és felharmonikusokat.
-* **2. bekezdés [Szerzői útmutató]:** Írd le az álló koordinátarendszerbeli differenciális induktivitást teljes $2 \times 2$-es tenzorként:
+* **2. bekezdés [Szerzői útmutató]:** Írd le az álló koordinátarendszerbeli differenciális induktivitást teljes $2 \times 2$-es mátrixként:
   $$\mathbf{L}_{\alpha\beta}(\theta) = \mathbf{P}(\theta) \begin{bmatrix} L_{dd} & L_{dq} \\ L_{qd} & L_{qq} \end{bmatrix} \mathbf{P}^T(\theta)$$
   Magyarázd el a kereszttelítődés ($L_{dq}$) és a szögfüggő harmonikusok fizikai szerepét.
 * **3. bekezdés [Szerzői útmutató]:** Származtasd a teljes kibővített sebességfeszültség-vektort ($\mathbf{b}_{dq}$):
   $$\mathbf{b}_{dq} = \frac{\partial\boldsymbol{\lambda}_{dq}}{\partial\theta} + \mathbf{J}\boldsymbol{\lambda}_{dq} - \frac{\partial\boldsymbol{\lambda}_{dq}}{\partial\mathbf{i}_{dq}}\mathbf{J}\mathbf{i}_{dq}$$
 
 #### 5.2. Fejlesztett nagyfrekvenciás injektálás (HFI)
-* **4. bekezdés [Szerzői útmutató]:** Vezesd le az irány-normalizált jelölt-költségfüggvény összehasonlítás módszertanát: a mért nagyfrekvenciás áramválasz és a LUT tenzor által jelölt szögekre jósolt elméleti áramválasz vektorok illesztése.
+* **4. bekezdés [Szerzői útmutató]:** Vezesd le az irány-normalizált jelölt-költségfüggvény összehasonlítás módszertanát: a mért nagyfrekvenciás áramválasz és a keresőtáblából számított induktivitásmátrix által jelölt szögekre jósolt elméleti áramválasz vektorok illesztése.
 * **5. bekezdés [Szerzői útmutató]:** Részletezd az érzékenységi kapuzást ($S_H$ metrika): szaliencia-bizonytalanság detektálása mélyen telített tartományban a téves szögbeállás blokkolására.
 * **6. bekezdés [Szerzői útmutató]:** Vezesd le a folytonos N/S mágneses polaritáskövetést nem normalizált válasz-összehasonlítással és szeparációs kapuval ($D_P$).
 
@@ -207,7 +207,7 @@ A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közv
 * **7. bekezdés [Szerzői útmutató]:** Mutasd be a szögugrás-mentességet és a nyomatéktüskék hiányát a pre-conditioning és a blending működése mellett (szöghiba $< 2\text{°}$).
 
 #### 6.5. Régi és új sensorless eljárás összehasonlítása szimulációban
-* **8. bekezdés [Szerzői útmutató]:** Mutasd be a MIL összehasonlító eredményeket: míg a régi skalár HFI szöghibája nagy nyomatékon eléri a 28 villamos fokot, addig az új tenzoros HFI szöghibája 3 fok alatt marad.
+* **8. bekezdés [Szerzői útmutató]:** Mutasd be a MIL összehasonlító eredményeket: míg a régi skalár HFI szöghibája nagy nyomatékon eléri a 28 villamos fokot, addig az új, induktivitásmátrixra épülő HFI szöghibája 3 fok alatt marad.
 * **9. bekezdés [Szerzői útmutató]:** Ismertesd a paraméterérzékenységi teszteket: $+50\%\ R_s$ növekedés és $-10\%\ \Psi_{PM}$ fluxuscsökkenés esetén a Super-Twisting observer robusztus marad.
 
 *Ábrák a 6. fejezethez:*
@@ -241,7 +241,7 @@ A dolgozat egy szigorú, 7 fejezetes mérnöki struktúrára épül, amely közv
 
 #### 7.5. Összefoglalás, a feladatkiírás értékelése és kitekintés
 * **10. bekezdés [Szerzői útmutató]:** Állíts össze egy formális 8 pontos megfelelőségi táblázatot (7-5. táblázat), tételesen igazolva a `DT_RévészM-1.docx` feladatkiírás minden pontjának teljesülését.
-* **11. bekezdés [Szerzői útmutató]:** Összegzed a munka tudományos és mérnöki eredményeit (Full Flux-LUT tenzoros modell, stabilitás nagy terhelésen, beágyazott valós idejű futtathatóság).
+* **11. bekezdés [Szerzői útmutató]:** Összegzed a munka tudományos és mérnöki eredményeit (teljes fluxustérképen alapuló induktivitásmátrix-modell, stabilitás nagy terhelésen, beágyazott valós idejű futtathatóság).
 * **12. bekezdés [Szerzői útmutató]:** Vázolj jövőbeli fejlesztési irányokat: online induktivitás-adaptáció, további akusztikai zajcsökkentés, funkcionális biztonsági (ISO 26262 ASIL-D) minősítés előkészítése.
 
 *Ábrák és táblázatok a 7. fejezethez:*

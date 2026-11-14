@@ -12,7 +12,7 @@ Az 5.2. alfejezet a levezetett modellből képezi az áramreferenciákat és az 
 
 Az IPMSM matematikai leírása a forgórész mágneses anizotrópiájára és a reluktancia elvére épül. A természetes háromfázisú $abc$ modellből a Clarke- és Park-transzformáció vezet a szinkron forgó $dq$ feszültségegyenletekhez. A villamos és a mechanikai állapotokat az elektromágneses nyomaték kapcsolja össze.
 
-A levezetés kiindulópontja az általános fluxusmodell, amelynek a konstans paraméteres, lineáris $dq$ modell külön határesete. A differenciális induktivitás tenzor a telített gép áramdinamikáját, valamint a nagyfrekvenciás kisjelű válaszát írja le. A vasveszteség, az inverter holtidő és a parazita jelenségek tárgyalása a modell alkalmazási határait egészíti ki.
+A levezetés kiindulópontja az általános fluxusmodell, amelynek a konstans paraméteres, lineáris $dq$ modell külön határesete. A differenciális induktivitásmátrix a telített gép áramdinamikáját, valamint a nagyfrekvenciás kisjelű válaszát írja le. A vasveszteség, az inverter holtidő és a parazita jelenségek tárgyalása a modell alkalmazási határait egészíti ki.
 
 ### Modellfeltevések és jelölésrendszer
 
@@ -45,11 +45,11 @@ A lineáris alapmodell és a kiterjesztett modell feltevéseit külön kell keze
    - A vasmag örvényáram- és hiszterézis-veszteségei, valamint a félvezetők feszültségesései és kapcsolási holtideje első közelítésben elhanyagolhatók.
 
 2. **A teljes fluxusmodell és a nagyfrekvenciás kisjelű modell feltevései (5.1.3., 5.1.5. és 5.1.6. szakasz):**
-   - Figyelembe vesszük a vasmag nemlineáris mágnesezési karakterisztikáját és a tengelyek közötti kölcsönös telítődést, amelyet a munkapontfüggő differenciális induktivitás tenzor $\mathbf L_{dq}(\mathbf i_{dq}, \theta_e)$ ír le.
-   - A nagyfrekvenciás kisjelű viselkedés vizsgálatakor kis amplitúdójú hordozófeszültséget szuperponálunk az alapösszetevőkre. A tisztán induktív közelítéshez az ohmos tag és a munkapontváltozás elhanyagolhatóságát a teljes differenciális tenzor és a gerjesztési frekvencia alapján kell ellenőrizni. A feltételeket az 5.1.6. szakasz adja meg.
+   - Figyelembe vesszük a vasmag nemlineáris mágnesezési karakterisztikáját és a tengelyek közötti kölcsönös telítődést, amelyet a munkapontfüggő differenciális induktivitásmátrix $\mathbf L_{dq}(\mathbf i_{dq}, \theta_e)$ ír le.
+   - A nagyfrekvenciás kisjelű viselkedés vizsgálatakor kis amplitúdójú hordozófeszültséget szuperponálunk az alapösszetevőkre. A tisztán induktív közelítéshez az ohmos tag és a munkapontváltozás elhanyagolhatóságát a teljes differenciális mátrix és a gerjesztési frekvencia alapján kell ellenőrizni. A feltételeket az 5.1.6. szakasz adja meg.
    - A valós inverter feszültségképzési hibáját a kapcsolási holtidő átlagolt ellenfeszültség-modelljével vesszük figyelembe.
 
-A dolgozatban alkalmazott egységes matematikai jelölésrendszert az 5-1. táblázat foglalja össze. A tenzoriális és vektoriális mennyiségeket félkövér álló betűtípussal ($\mathbf u, \mathbf i, \mathbf L$), míg a skaláris paramétereket és változókat dőlt betűvel ($R_s, \theta_e, \omega_e$) jelöljük.
+A dolgozatban alkalmazott egységes matematikai jelölésrendszert az 5-1. táblázat foglalja össze. A mátrixokat és a vektorokat félkövér álló betűtípussal ($\mathbf u, \mathbf i, \mathbf L$), míg a skaláris paramétereket és változókat dőlt betűvel ($R_s, \theta_e, \omega_e$) jelöljük.
 
 *5-1. táblázat: A fejezetben alkalmazott jelölésrendszer és fizikai mennyiségek.*
 
@@ -66,7 +66,7 @@ A dolgozatban alkalmazott egységes matematikai jelölésrendszert az 5-1. tábl
 | $R_s$ | Állórész-ellenállás | $\Omega$ |
 | $L_d, L_q$ | Az idealizált lineáris alapmodell állandó tengelyinduktivitásai | $\text{H}$ |
 | $L_{d,app}, L_{q,app}$ | Megadott árammetszeten értelmezett látszólagos (szekáns) induktivitások | $\text{H}$ |
-| $\mathbf L_{dq}, \mathbf L_{\alpha\beta}$ | Differenciális induktivitás tenzor $dq$, illetve $\alpha\beta$ koordinátákban | $\text{H}$ |
+| $\mathbf L_{dq}, \mathbf L_{\alpha\beta}$ | Differenciális induktivitásmátrix $dq$, illetve $\alpha\beta$ koordinátákban | $\text{H}$ |
 | $L_{dd}, L_{qq}$ | Főtengelyirányú differenciális öninduktivitások | $\text{H}$ |
 | $L_{dq}, L_{qd}$ | Tengelyek közötti differenciális kölcsönös induktivitások (kereszttelítődés) | $\text{H}$ |
 | $T_e, T_L$ | Elektromágneses belső nyomaték, illetve külső terhelőnyomaték | $\text{N}\cdot\text{m}$ |
@@ -108,7 +108,7 @@ $$
 \tag{5.5}
 $$
 
-A szalienciaarány a konstrukció és a mágneses munkapont függvénye. Az $L_q>L_d$ viszony érvényességét az adott IPMSM-topológián és telített munkaponton külön kell ellenőrizni. A mágneselrendezés lehet tangenciális, egyrétegű vagy többrétegű V-alakú, illetve küllős. A fluxusgátak geometriájával befolyásolható az induktivitások aránya és a telítődés. A mezőgyengítési tulajdonságokat a szalienciaarány mellett az áram-, fluxus- és feszültségkorlátok együtt határozzák meg [[18]](https://doi.org/10.1109/28.60058). A nagyfrekvenciás állapotbecslésben már a teljes differenciális tenzor sajátértékei és sajátvektorai jellemzik az anizotrópiát.
+A szalienciaarány a konstrukció és a mágneses munkapont függvénye. Az $L_q>L_d$ viszony érvényességét az adott IPMSM-topológián és telített munkaponton külön kell ellenőrizni. A mágneselrendezés lehet tangenciális, egyrétegű vagy többrétegű V-alakú, illetve küllős. A fluxusgátak geometriájával befolyásolható az induktivitások aránya és a telítődés. A mezőgyengítési tulajdonságokat a szalienciaarány mellett az áram-, fluxus- és feszültségkorlátok együtt határozzák meg [[18]](https://doi.org/10.1109/28.60058). A nagyfrekvenciás állapotbecslésben már a teljes differenciális mátrix sajátértékei és sajátvektorai jellemzik az anizotrópiát.
 
 A szaliencia létezésének két fundamentális műszaki következménye van a hajtás működésére:
 1. **Reluktancia-nyomaték képződése:** A permanensmágnes-gerjesztéshez kapcsolódó nyomaték mellett a geometriai anizotrópia is hozzájárulhat a nyomatékképzéshez. A lineáris $L_q>L_d$ modellben negatív $i_d$ mellett a reluktancia-nyomaték az $i_q$ előjelével azonos előjelű, tehát mindkét nyomatékirányban növelheti a nyomaték abszolút értékét. Ez indokolja az MTPA munkapont keresését.
@@ -200,7 +200,7 @@ Az áttérés két egymást követő koordináta-transzformációval történik:
 1. **Clarke-transzformáció:** Az állórész háromfázisú, egymástól térben $120^\circ$-ra elhelyezkedő tengelyeit egy állórészhez rögzített, kéttengelyű ortogonális koordinátarendszerbe ($\alpha\beta0$) képezi le.
 2. **Park-transzformáció:** Az álló $\alpha\beta$ rendszert elforgatja a rotor mágneses mezőjével együtt forgó $dq$ koordinátarendszerbe.
 
-A telítődés, a kereszttelítődés és a térbeli fluxusfelharmonikusok a koordinátaváltás után is jelen vannak. A fenti telítetlen modell ezért csak az áttérés szemléltetését szolgálja. A további részletes leírás az áram- és szögfüggő $dq$ fluxuskapcsolódásra, valamint az ebből származtatott differenciális induktivitás tenzorra épül.
+A telítődés, a kereszttelítődés és a térbeli fluxusfelharmonikusok a koordinátaváltás után is jelen vannak. A fenti telítetlen modell ezért csak az áttérés szemléltetését szolgálja. A további részletes leírás az áram- és szögfüggő $dq$ fluxuskapcsolódásra, valamint az ebből származtatott differenciális induktivitásmátrixra épül.
 
 #### A Clarke-transzformáció
 
@@ -329,7 +329,7 @@ A feszültségegyenletek helyettesítő kapcsolását az 5-4. ábra szemlélteti
 
 ![5-4. ábra: Az IPMSM összevont dq-vektoros helyettesítő kapcsolása](<abrak/figures/chapter2/fig_2_4_dq_flux_linkage_circuit.png>)
 
-*5-4. ábra: Az IPMSM összevont, vektoros villamos helyettesítő kapcsolása a szinkron forgó rendszerben. Minden áram- és feszültségjelölés a $d$ és $q$ komponensből álló vektort jelenti, nem két fizikai áramkör összekötését. A sebességi feszültségesés $\omega_e\mathbf J\boldsymbol\lambda_{dq}$, amelynek komponensei $-\omega_e\lambda_q$ és $+\omega_e\lambda_d$. Rögzített hőmérsékleten $d\boldsymbol\lambda_{dq}/dt=\mathbf L_{dq}\dot{\mathbf i}_{dq}+\omega_e\partial_{\theta_e}\boldsymbol\lambda_{dq}$, ahol $\mathbf L_{dq}=\partial_{\mathbf i_{dq}}\boldsymbol\lambda_{dq}$ a teljes, kereszttagokat is tartalmazó differenciális induktivitás tenzor. A rombuszok előjeles feszültségeséseket jelölnek, nem állandó induktivitásokat.*
+*5-4. ábra: Az IPMSM összevont, vektoros villamos helyettesítő kapcsolása a szinkron forgó rendszerben. Minden áram- és feszültségjelölés a $d$ és $q$ komponensből álló vektort jelenti, nem két fizikai áramkör összekötését. A sebességi feszültségesés $\omega_e\mathbf J\boldsymbol\lambda_{dq}$, amelynek komponensei $-\omega_e\lambda_q$ és $+\omega_e\lambda_d$. Rögzített hőmérsékleten $d\boldsymbol\lambda_{dq}/dt=\mathbf L_{dq}\dot{\mathbf i}_{dq}+\omega_e\partial_{\theta_e}\boldsymbol\lambda_{dq}$, ahol $\mathbf L_{dq}=\partial_{\mathbf i_{dq}}\boldsymbol\lambda_{dq}$ a teljes, kereszttagokat is tartalmazó differenciális induktivitásmátrix. A rombuszok előjeles feszültségeséseket jelölnek, nem állandó induktivitásokat.*
 
 A (5.26) feszültségegyenlet a fluxuskapcsolódás időderiváltját tartalmazza. Az áramdinamika meghatározásához ezt a deriváltat az áramok és a rotorhelyzet változásával kell kifejezni. Ehhez a fluxuskapcsolódás olyan áram- és szögfüggő modelljére van szükség, amely a telítődést, a kereszttelítődést és a térbeli fluxusfelharmonikusokat is figyelembe veszi.
 
@@ -369,13 +369,13 @@ $$
 \tag{5.34}
 $$
 
-ahol a Jacobi-mátrix a valós mágneses viszonyokat leíró $2 \times 2$-es **differenciális induktivitás tenzor**:
+ahol a Jacobi-mátrix a valós mágneses viszonyokat leíró $2 \times 2$-es **differenciális induktivitásmátrix**:
 $$
 \mathbf L_{dq}(\mathbf i_{dq}, \theta_e) = \frac{\partial\boldsymbol\lambda_{dq}}{\partial\mathbf i_{dq}} = \begin{bmatrix} \dfrac{\partial\lambda_d}{\partial i_d} & \dfrac{\partial\lambda_d}{\partial i_q} \\[8pt] \dfrac{\partial\lambda_q}{\partial i_d} & \dfrac{\partial\lambda_q}{\partial i_q} \end{bmatrix} = \begin{bmatrix} L_{dd} & L_{dq} \\ L_{qd} & L_{qq} \end{bmatrix}
 \tag{5.35}
 $$
 
-A tenzor diagonális elemei ($L_{dd}, L_{qq}$) a főtengelyirányú differenciális öninduktivitásokat adják a telítési görbe lokális érintőjeként, míg a vegyes elemek ($L_{dq}, L_{qd}$) a tengelyek közötti kereszttelítődést képviselik. A $\frac{\partial\boldsymbol\lambda_{dq}}{\partial\theta_e}$ vektor a rotorhoz kötött térkép explicit szögfüggésének deriváltja, rögzített $dq$ áramok mellett. A geometriai szaliencia már a szögfüggetlen $\operatorname{diag}(L_d,L_q)$ modellben is jelen van. A levezetés alatt a hőmérséklet és a mágnesek állapota rögzített paraméter. Gyors változásuk esetén további láncszabálytagok szükségesek.
+A mátrix diagonális elemei ($L_{dd}, L_{qq}$) a főtengelyirányú differenciális öninduktivitásokat adják a telítési görbe lokális érintőjeként, míg a vegyes elemek ($L_{dq}, L_{qd}$) a tengelyek közötti kereszttelítődést képviselik. A $\frac{\partial\boldsymbol\lambda_{dq}}{\partial\theta_e}$ vektor a rotorhoz kötött térkép explicit szögfüggésének deriváltja, rögzített $dq$ áramok mellett. A geometriai szaliencia már a szögfüggetlen $\operatorname{diag}(L_d,L_q)$ modellben is jelen van. A levezetés alatt a hőmérséklet és a mágnesek állapota rögzített paraméter. Gyors változásuk esetén további láncszabálytagok szükségesek.
 
 Behelyettesítve a láncszabállyal kifejtett deriváltat az általános feszültségegyenletbe:
 $$
@@ -393,13 +393,13 @@ u_q = R_s i_q + L_{qd}\frac{di_d}{dt} + L_{qq}\frac{di_q}{dt} + \omega_e \frac{\
 \tag{5.38}
 $$
 
-Ha a helyi differenciális tenzor invertálható, az áramdinamika:
+Ha a helyi differenciális mátrix invertálható, az áramdinamika:
 $$
 \frac{d\mathbf i_{dq}}{dt} = \mathbf L_{dq}^{-1}(\mathbf i_{dq}, \theta_e) \left[ \mathbf u_{dq} - R_s \mathbf i_{dq} - \omega_e \mathbf J \boldsymbol\lambda_{dq} - \omega_e \frac{\partial\boldsymbol\lambda_{dq}}{\partial\theta_e} \right]
 \tag{5.39}
 $$
 
-A numerikus kiértékelésben a fluxusértékek és az áram szerinti deriváltak bilineáris interpolációval határozhatók meg. Az interpolált térkép rácscellánként differenciálható, de a cellahatárokon a derivált ugrása lehetséges. A differenciális induktivitás tenzort ugyanannak a fluxusfüggvénynek a Jacobi-mátrixaként kell képezni. Külön interpolált induktivitástáblák csak a fluxustérképpel való konzisztenciájuk ellenőrzése után helyettesíthetik ezt a deriváltat.
+A numerikus kiértékelésben a fluxusértékek és az áram szerinti deriváltak bilineáris interpolációval határozhatók meg. Az interpolált térkép rácscellánként differenciálható, de a cellahatárokon a derivált ugrása lehetséges. A differenciális induktivitásmátrixot ugyanannak a fluxusfüggvénynek a Jacobi-mátrixaként kell képezni. Külön interpolált induktivitástáblák csak a fluxustérképpel való konzisztenciájuk ellenőrzése után helyettesíthetik ezt a deriváltat.
 
 #### A lineáris, telítetlen határeset
 
@@ -441,13 +441,13 @@ $$
 \tag{5.45}
 $$
 
-Behelyettesítve a fluxusderivált láncszabályos alakjába, majd megszorozva balról $\mathbf P(\theta_e)$-vel, az állórészi feszültségegyenlet egzakt tenzoros alakja adódik:
+Behelyettesítve a fluxusderivált láncszabályos alakjába, majd megszorozva balról $\mathbf P(\theta_e)$-vel, az állórészi feszültségegyenlet egzakt mátrixos alakja adódik:
 $$
 \mathbf u_{\alpha\beta} = R_s \mathbf i_{\alpha\beta} + \mathbf L_{\alpha\beta}(\mathbf i_{dq}, \theta_e)\frac{d\mathbf i_{\alpha\beta}}{dt} + \mathbf e_{\alpha\beta}
 \tag{5.46}
 $$
 
-ahol az állórész felől érzékelt differenciális induktivitás tenzor:
+ahol az állórész felől érzékelt differenciális induktivitásmátrix:
 $$
 \mathbf L_{\alpha\beta}(\mathbf i_{dq}, \theta_e) = \mathbf P(\theta_e) \mathbf L_{dq}(\mathbf i_{dq}, \theta_e) \mathbf P^T(\theta_e)
 \tag{5.47}
@@ -670,7 +670,7 @@ A korábbi $\theta_e=p\theta_m$ alak az egyeztetett szögorigóval, $\theta_{e0}
 
 Az 5.1.3. szakasz teljes fluxusmodelljéhez itt a telítődés fizikai értelmezése, a veszteségi ág és az inverter feszültséghibája kapcsolódik. A mágneses nemlinearitások nagy áramnál különösen fontosak [[23]](https://doi.org/10.1109/TIA.2006.882646), [[24]](https://doi.org/10.1109/IAS.1998.732255). A kisfeszültségű hajtásban az inverterhiba a parancsolt feszültség jelentős hányadát is kiteheti.
 
-#### Mágneses telítődés és a differenciális induktivitás tenzor
+#### Mágneses telítődés és a differenciális induktivitásmátrix
 
 A telítődés az áram–fluxus kapcsolat munkapontfüggő meredekségében jelenik meg. A modell és a láncszabály levezetését az 5.1.3. szakasz (5.29), (5.34) és (5.35) összefüggései adják meg. A további fizikai értelmezéshez szükséges tömör jelölések:
 $$
@@ -692,13 +692,13 @@ $$
 \tag{5.72}
 $$
 
-A differenciális, más néven növekményi induktivitás tenzor diagonális elemei az adott tengely helyi áram–fluxus meredekségét, kereszttagjai a másik tengely áramának hatását adják meg. A telítődést ezért a munkapont körüli növekményekből, a teljes tenzorral jellemezzük.
+A differenciális, más néven növekményi induktivitásmátrix diagonális elemei az adott tengely helyi áram–fluxus meredekségét, kereszttagjai a másik tengely áramának hatását adják meg. A telítődést ezért a munkapont körüli növekményekből, a teljes mátrixszal jellemezzük.
 
 Ha a két fluxuskapcsolódás ugyanabból a sima, konzervatív koenergiafüggvényből származik, akkor a két kereszttag egyenlő: $L_{dq}=L_{qd}$. Ez a kölcsönösség azt fejezi ki, hogy az $i_q$ áramváltozás $\lambda_d$ fluxusra gyakorolt helyi hatása megegyezik az $i_d$ áramváltozás $\lambda_q$ fluxusra gyakorolt helyi hatásával. Az egyenlőség minden rögzített rotorhelyzetnél érvényes. Mért vagy illesztett térképeknél a két becsült érték mérési zaj, eltérő interpoláció vagy illesztési hiba miatt különbözhet. Veszteséges, frekvenciafüggő mérési eredményekre a konzervatív modell kölcsönösségi feltétele nem alkalmazható automatikusan.
 
-A munkapont körüli pozitív kisjelű energiatárolást a differenciális induktivitás tenzor pozitív definit tulajdonsága fejezi ki. Szimmetrikus $2\times2$ tenzornál ennek feltétele $L_{dd}>0$ és $L_{dd}L_{qq}-L_{dq}^2>0$. Az első a $d$-irányú helyi induktivitás pozitivitását, a második a két tengely együttes energiatárolását jellemzi. E feltételek a mágneses modell helyi tulajdonságai, míg a szabályozókör dinamikáját az 5.2.3. szakasz tárgyalja.
+A munkapont körüli pozitív kisjelű energiatárolást a differenciális induktivitásmátrix pozitív definit tulajdonsága fejezi ki. Szimmetrikus $2\times2$ mátrixnál ennek feltétele $L_{dd}>0$ és $L_{dd}L_{qq}-L_{dq}^2>0$. Az első a $d$-irányú helyi induktivitás pozitivitását, a második a két tengely együttes energiatárolását jellemzi. E feltételek a mágneses modell helyi tulajdonságai, míg a szabályozókör dinamikáját az 5.2.3. szakasz tárgyalja.
 
-A tenzor álló $\alpha\beta$ koordinátarendszerbeli alakját a (5.47) összefüggés adja meg.
+A mátrix álló $\alpha\beta$ koordinátarendszerbeli alakját a (5.47) összefüggés adja meg.
 
 A dinamikus modellben szereplő differenciális induktivitást meg kell különböztetni a látszólagos, szekáns induktivitástól:
 $$
@@ -717,7 +717,7 @@ A szekáns az adott tengely árammetszetén, a másik áram és a szög rögzít
 
 *5-5. ábra: A szekáns és az érintő geometriai értelmezése a $\Delta\lambda/\lambda_0=\tanh(i/I_0)$ elvi telítési görbén. A narancssárga szekáns meredeksége a látszólagos, a zöld érintőé a differenciális induktivitást szemlélteti. A szekáns referenciaértéke a metszet $\lambda(0)$ fluxusa, a másik tengelyáram és a villamos szög rögzítése mellett. Az induktivitás-fogalmak elméleti háttere [[15]](https://doi.org/10.1002/9781118524336).*
 
-A differenciális induktivitás a lokális dinamikát írja le, míg a szekáns egy véges áramváltozáshoz tartozó átlagos meredekség. Az 5.2.3. szakasz előrecsatolása és erősítésütemezése ezért a differenciális tenzort használja. Ugyanez a tenzor adja az 5.1.6. szakasz nagyfrekvenciás áramválaszának modelljét.
+A differenciális induktivitás a lokális dinamikát írja le, míg a szekáns egy véges áramváltozáshoz tartozó átlagos meredekség. Az 5.2.3. szakasz előrecsatolása és erősítésütemezése ezért a differenciális mátrixot használja. Ugyanez a mátrix adja az 5.1.6. szakasz nagyfrekvenciás áramválaszának modelljét.
 
 
 #### Vasveszteségek modellezése
@@ -799,7 +799,7 @@ R_{s,hf}\mathbf i_{\alpha\beta,h}+
 +\dot{\mathbf L}_{\alpha\beta,0}\mathbf i_{\alpha\beta,h}.
 \tag{5.80}
 $$
-A $\dot{\mathbf L}_{\alpha\beta,0}$ tag a munkapont változásával módosuló tenzor hatását írja le. Ha egy gerjesztési szegmens alatt a munkapont közel állandó, ez a tag elhanyagolható:
+A $\dot{\mathbf L}_{\alpha\beta,0}$ tag a munkapont változásával módosuló mátrix hatását írja le. Ha egy gerjesztési szegmens alatt a munkapont közel állandó, ez a tag elhanyagolható:
 $$
 \mathbf u_{\alpha\beta,h}\approx R_{s,hf}\mathbf i_{\alpha\beta,h}
 +\mathbf L_{\alpha\beta,0}\dot{\mathbf i}_{\alpha\beta,h}.
@@ -807,13 +807,13 @@ $$
 $$
 Ez kis amplitúdójú, a munkapont- és szögváltozásnál gyorsabb gerjesztésre érvényes linearizált közelítés.
 
-A hordozó szögfrekvenciája $\omega_h=2\pi f_h$. Szimmetrikus, pozitív definit tenzornál az ohmos tag elhanyagolásához a legkisebb sajátinduktivitást kell figyelembe venni:
+A hordozó szögfrekvenciája $\omega_h=2\pi f_h$. Szimmetrikus, pozitív definit mátrixnál az ohmos tag elhanyagolásához a legkisebb sajátinduktivitást kell figyelembe venni:
 $$
 \omega_h\gg|\omega_e|,\qquad
 \omega_h\lambda_{\min}(\mathbf L_{\alpha\beta,0})\gg R_{s,hf}.
 \tag{5.82}
 $$
-Itt $\lambda_{\min}(\mathbf L)$ a legkisebb sajátérték jelölése, a fluxuskapcsolódástól megkülönböztetve. Az $\omega_h\lambda_{\min}(\mathbf L)$ szorzat a legkisebb induktív reaktancia, amelynek az adott frekvencián értelmezett $R_{s,hf}$ effektív ellenállásnál jóval nagyobbnak kell lennie. A munkapont és a tenzor csak kis mértékben változhat egy gerjesztési szegmens alatt. A hordozófrekvenciát a mintavétel, a PWM időzítése és a mérőlánc sávszélessége is korlátozza.
+Itt $\lambda_{\min}(\mathbf L)$ a legkisebb sajátérték jelölése, a fluxuskapcsolódástól megkülönböztetve. Az $\omega_h\lambda_{\min}(\mathbf L)$ szorzat a legkisebb induktív reaktancia, amelynek az adott frekvencián értelmezett $R_{s,hf}$ effektív ellenállásnál jóval nagyobbnak kell lennie. A munkapont és a mátrix csak kis mértékben változhat egy gerjesztési szegmens alatt. A hordozófrekvenciát a mintavétel, a PWM időzítése és a mérőlánc sávszélessége is korlátozza.
 
 Ha ezek a feltételek teljesülnek, az effektív ohmos feszültség és a munkapontváltozás hatása elhanyagolható ($R_{s,hf}\mathbf i_{\alpha\beta,h}\approx\mathbf 0$), és az induktív közelítés:
 $$
@@ -830,11 +830,11 @@ $$
 $$
 A $T_h$ az egyes gerjesztési szegmensek időtartamát jelöli. Ezt a teljes hordozóperiódustól meg kell különböztetni: zérus középértékű feszültség teljes periódusra vett integrálja ugyanis zérus. A mintavétellel meghatározott áramnövekményt az ugyanazon szegmens alatt ténylegesen kialakuló, PWM utáni feszültséghez kell rendelni.
 
-A (5.84) alapján a teljes inverz differenciális induktivitás tenzorral előre jelezhető a nagyfrekvenciás áramválasz.
+A (5.84) alapján a teljes inverz differenciális induktivitásmátrixszal előre jelezhető a nagyfrekvenciás áramválasz.
 
 #### A kisjelű modell koordinátarendszerei
 
-Anizotrópia esetén a (5.84) tenzora az áramválasz irányát és nagyságát a rotorhelyzettől függően módosítja. A modell koordinátáinak megadásakor az állórészi $\alpha\beta$, a valós $dq$ és egy becsült rotorhelyzethez rendelt referenciarendszert kell megkülönböztetni. Geometriai viszonyukat az 5-8. ábra mutatja.
+Anizotrópia esetén a (5.84) mátrixa az áramválasz irányát és nagyságát a rotorhelyzettől függően módosítja. A modell koordinátáinak megadásakor az állórészi $\alpha\beta$, a valós $dq$ és egy becsült rotorhelyzethez rendelt referenciarendszert kell megkülönböztetni. Geometriai viszonyukat az 5-8. ábra mutatja.
 
 ![5-8. ábra: Becsült és valós dq tengelyek viszonya](<abrak/figures/chapter2/fig_2_8_estimated_axes.png>)
 
@@ -842,7 +842,7 @@ Anizotrópia esetén a (5.84) tenzora az áramválasz irányát és nagyságát 
 
 Ugyanazon áramvektor becsült koordinátái $\mathbf i_{\hat d\hat q}=\mathbf P^T(\hat\theta_e)\mathbf P(\theta_e)\mathbf i_{dq}=\mathbf P(\tilde\theta_e)\mathbf i_{dq}$. Ez a megadott szöghiba-konvencióhoz tartozó forgatás.
 
-A szimmetrikus differenciális tenzor nem zérus $L_{dq}=L_{qd}$ kereszttagjai a mágneses főtengelyeket elfordíthatják a geometriai tengelyektől [[23]](https://doi.org/10.1109/TIA.2006.882646). A kisjelű áramválasz modelljében ezért a két diagonális induktivitás mellett a kereszttagokat is tartalmazó teljes munkapontfüggő tenzort kell megtartani.
+A szimmetrikus differenciális mátrix nem zérus $L_{dq}=L_{qd}$ kereszttagjai a mágneses főtengelyeket elfordíthatják a geometriai tengelyektől [[23]](https://doi.org/10.1109/TIA.2006.882646). A kisjelű áramválasz modelljében ezért a két diagonális induktivitás mellett a kereszttagokat is tartalmazó teljes munkapontfüggő mátrixot kell megtartani.
 
 #### A közelítés fizikai korlátai
 
@@ -850,7 +850,7 @@ A modellben szereplő effektív ellenállás és induktivitás frekvenciafüggő
 
 Az inverter-nemlinearitás és a mintavételi időzítés a modell bemeneti feszültségének és a hozzá tartozó áramnövekménynek a meghatározását befolyásolja [[33]](https://doi.org/10.1109/TIA.2005.844411). A kisjelű modell alkalmazási tartományát így a gerjesztési frekvencia, az árammunkapont és a mérőlánc dinamikája együtt határozza meg.
 
-A motormodell helyzetbecslési felhasználása a szenzor nélküli eljárásokat tárgyaló fejezetekhez tartozik. A következő, 5.2. alfejezet a (5.65) nyomatékmodellből árammunkapontot választ, a (5.36) feszültségegyenletből pedig az áramreferencia követéséhez szükséges feszültséget képezi. A differenciális tenzor, az inverterhiba és a (5.67) mechanikai egyenlet rendre az áramhurok hangolásához, a feszültségkompenzációhoz és az aktív terhelés szabályozásához kapcsolódik.
+A motormodell helyzetbecslési felhasználása a szenzor nélküli eljárásokat tárgyaló fejezetekhez tartozik. A következő, 5.2. alfejezet a (5.65) nyomatékmodellből árammunkapontot választ, a (5.36) feszültségegyenletből pedig az áramreferencia követéséhez szükséges feszültséget képezi. A differenciális mátrix, az inverterhiba és a (5.67) mechanikai egyenlet rendre az áramhurok hangolásához, a feszültségkompenzációhoz és az aktív terhelés szabályozásához kapcsolódik.
 
 ---
 
