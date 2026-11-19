@@ -9,7 +9,7 @@ A fejezet felépítése a jelfeldolgozási lánc sorrendjét követi:
 4. **Nagy sebességű SMO-becslő (8.4. alfejezet):** a keresőtáblás nem ohmos modellfeszültség, a Cayley-forgatású implicit Super-Twisting árammegfigyelő és a véges differenciás fázisdetektor.
 5. **Hibrid koordinátor és tervezési összegzés (8.5–8.6. alfejezet):** a két megfigyelőág közötti hiszterézises átváltás, az inaktív ág előtöltése, az ugrásvédelem és a 7. fejezet korlátaira adott válaszok összefoglalása.
 
-**Saját hozzájárulás.** A fluxustérképre épülő HFI és implicit SMO megfigyelőág, az indulási pólusazonosítás, a hibrid koordinátor, az inaktív ági előtöltés és a ciklusszintű feszültségsúlyozás a szerző saját kidolgozása (a szakirodalmi alapokat hivatkozások jelölik). A szoftveres modell a hurokban (MIL) szimulációs környezet és az elektronikus vezérlőegység (ECU) célhardveres kódja közötti szerkezeti eltéréseket a 12-6. táblázat, a $100\ \mu\text{s}$-os gyors megszakítás lépéseit pedig a 12-3. táblázat foglalja össze.
+**Saját hozzájárulás.** A fluxustérképre épülő HFI és implicit SMO megfigyelőág, az indulási pólusazonosítás, a hibrid koordinátor, az inaktív ági előtöltés és a ciklusszintű feszültségsúlyozás a szerző saját kidolgozása (a szakirodalmi alapokat hivatkozások jelölik). A szoftveres modell a hurokban (MIL) szimulációs környezet és az elektronikus vezérlőegység (ECU) célhardveres kódja közötti szerkezeti eltéréseket a 9-1. táblázat (9.3. alfejezet), a $100\ \mu\text{s}$-os gyors megszakítás lépéseit pedig a 12-3. táblázat foglalja össze.
 
 ---
 
@@ -710,7 +710,7 @@ A végleges beágyazott konfiguráció paramétereit a 12-2. táblázat, a $100\
 
 ## 8.6. Tervezési válaszok a kiinduló korlátokra
 
-A 8-2. táblázat összefoglalja, hogyan válaszol a kidolgozott architektúra a 7. fejezetben feltárt tizenkét korlátra, és jelzi, hol történik az egyes megoldások szimulációs és próbapadi ellenőrzése (a részletes bizonyítéki és korlátmátrixot a 12-4. és 12-5. táblázat tartalmazza).
+A 8-2. táblázat összefoglalja, hogyan válaszol a kidolgozott architektúra a 7. fejezetben feltárt tizenkét korlátra, és jelzi, hol történik az egyes megoldások szimulációs és próbapadi ellenőrzése (a tizenkét tervezési döntés részleteit a 12-4. táblázat tartalmazza).
 
 **8-2. táblázat: A kiinduló korlátokra adott tervezési válaszok és az ellenőrzésük helye.**
 

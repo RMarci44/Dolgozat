@@ -19,7 +19,7 @@ A cél olyan hibrid szenzor nélküli helyzetbecslő kialakítása és zárt hur
 3. Hogyan választható szét a mágneses modell hibájának helyzetbecslési és nyomatékképzési hatása, illetve a harmonikus korrekció önálló hozzájárulása?
 4. Mennyiben támasztják alá a szimulációs és próbapadi adatok a követést, az átváltás minőségét és a beágyazott végrehajthatóságot?
 
-A vizsgálathoz választott mutatókat és eredményeiket a 10-8. táblázat veti össze. A modellkörnyezetben végzett (Model-in-the-Loop, MIL) vizsgálatban a cél $2{,}5^\circ$ alatti beállt effektív szöghiba és legfeljebb $30^\circ$ pillanatnyi szöghiba. Az indulásnál a helyes pólus- és nyomatékirány, az átváltásnál a hibakódmentes működés, a beágyazott végrehajtásnál a $100\ \mu\text{s}$-os ciklusidő betartása a szempont.
+A vizsgálathoz választott mutatókat és eredményeiket a 10-7. táblázat veti össze. A modellkörnyezetben végzett (Model-in-the-Loop, MIL) vizsgálatban a cél $2{,}5^\circ$ alatti beállt effektív szöghiba és legfeljebb $30^\circ$ pillanatnyi szöghiba. Az indulásnál a helyes pólus- és nyomatékirány, az átváltásnál a hibakódmentes működés, a beágyazott végrehajtásnál a $100\ \mu\text{s}$-os ciklusidő betartása a szempont.
 
 ## 4.3. A saját munka és az érvényességi kör
 
@@ -29,7 +29,7 @@ A munka a Budapesti Műszaki és Gazdaságtudományi Egyetem (BME) Automatizál�
 
 ## 4.4. A dolgozat felépítése
 
-A dolgozat felépítése a mérnöki fejlesztés folyamatát és a feladatkiírás nyolc pontját követi (10-6. táblázat):
+A dolgozat felépítése a mérnöki fejlesztés folyamatát és a feladatkiírás nyolc pontját követi (10-5. táblázat):
 * **5. fejezet:** Bemutatja a kéttekercselésű IPMSM fizikai modelljét, a telítéses differenciális induktivitásmátrixot és a mezőorientált szabályozás (FOC) alapösszefüggéseit *(1. kiírási pont)*.
 * **6. fejezet:** Ismerteti az állórész-ellenállás, az állandómágneses fluxus, a nagyfrekvenciás induktivitások és a kétdimenziós fluxustérképek mérési azonosítását.
 * **7. fejezet:** Áttekinti a szenzor nélküli szakirodalmat *(2. kiírási pont)*, a szerző első fejlesztési változatain és összehasonlító vizsgálatain keresztül indokolja a hibrid alapstruktúra kiválasztását *(3. kiírási pont)*, majd levezeti a 8. fejezet megalapozásához nélkülözhetetlen kiinduló becslőt és annak fizikai korlátait.

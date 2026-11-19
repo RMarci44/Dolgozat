@@ -55,14 +55,14 @@
     "9": {
       "words": 13500,
       "display_equations": 15,
-      "figures": 10,
+      "figures": 16,
       "tables": 12,
       "target_pages": 26
     },
     "10": {
       "words": 4700,
       "display_equations": 0,
-      "figures": 6,
+      "figures": 9,
       "tables": 8,
       "target_pages": 12
     }
@@ -120,7 +120,7 @@
     {
       "id": "parameter-sensitivity",
       "source_key": "fejezet_0_osszefoglalo_abstract_fuggelek.md",
-      "contains": "| 1,15 | 39,66 | 15,11 |"
+      "contains": "| 1,15 | 39,66 | 2,44 | 73,90 |"
     },
     {
       "id": "bench-limitations",
@@ -135,7 +135,7 @@
     {
       "id": "archived-hybrid-negative",
       "source_key": "fejezet_0_osszefoglalo_abstract_fuggelek.md",
-      "contains": "| 2,44 | 73,90 | 73,68 |"
+      "contains": "$15{,}11^\\circ$ HFI- és $73{,}68^\\circ$ SMO-szöghiba-RMS-t közöl"
     }
   ]
 }

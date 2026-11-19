@@ -337,13 +337,15 @@ A $(0\ \text{A},0\ \text{A})$ zérus áramú rácspontban a felharmonikus-azonos
 
 Az alfejezet két lépésben mutatja be az azonosítás eredményeit. Először egy rögzített munkapont mért idősora szemlélteti a kétlépcsős algoritmus konvergenciáját, majd a teljes áramsíkon felvett alap- és harmonikus fluxustérképek, a mérések megismételhetősége és a származtatott differenciális induktivitások értékelése következik.
 
-![6-4. ábra: Egy munkapont átlagfluxus- és harmonikus fluxusazonosításának mért konvergenciája](<../abrak/figures/chapter6/fig_6_autotune_point_convergence.png>)
+![6-4. ábra: Egy munkapont átlagfluxus- és harmonikus fluxusazonosításának mért konvergenciája](<../abrak/figures/chapter6/fig_6_autotune_point_convergence_compact.png>)
 
 *6-4. ábra: A kétlépcsős fluxusazonosítás mért lefolyása az $(i_d^*, i_q^*)=(0\ \text{A}, +20\ \text{A})$ munkapontban ($n=1000\ \text{min}^{-1}$, $T=31{,}6\,{}^\circ\text{C}$): (a–b) átlagfluxus-ablakok, (c–d) harmonikus iterációk, (e–f) szinkronátlagolt áramhiba. A szürke sáv az elvetett próbákat, az üres jelölők a nem elfogadott állapotokat jelzik.*
 
 **Egy munkapont kétlépcsős azonosításának mérési igazolása.** A 6-4. ábra a 6.3. és 6.4. alfejezet eljárását egy nemzérus munkapontban mutatja ($\omega_e=418{,}9\ \text{rad/s}$). Az átlagfluxus-fázis (a–b panel) tíz, egyenként egy villamos periódusnyi ($15{,}0\ \text{ms}$) ablakból áll: kezdő állapot, hat elfogadott Gauss–Newton-lépés, a hetedik iteráció teljes és felezett lépésközű próbája, végül a legjobb becslés visszaállítása. Az átlagos áramhiba normája a kezdeti $15{,}91\ \text{A}$-ről a hatodik iteráció legjobb ablakában $3{,}80\ \text{A}$-re csökken, miközben a $d$ irányú fluxus $13{,}24\to 12{,}67\ \text{mWb}$-re ($-4{,}3\ \%$), a $q$ irányú $2{,}05\to 2{,}16\ \text{mWb}$-re módosul. A hetedik iteráció próbái ($5{,}10$ és $4{,}73\ \text{A}$) már nem csökkentik tovább a hibát, ezért a lépésfelezéses megállási szabály a hatodik becslést rögzíti ($\hat{\bar{\boldsymbol\lambda}}=(12{,}669,\ 2{,}156)\ \text{mWb}$). A fekete görbe utolsó pontja a visszaállított becslés új kiértékelése a harmonikus fázis első, három periódusos ablakában ($4{,}77\ \text{A}$).
 
-A 6.3. alfejezetben szereplő $0{,}25\ \text{A}$-es határérték korai kilépési feltétel arra az esetre, ha a kiinduló áramhiba már eleve elhanyagolható. Terhelt munkapontokban az iterációt a lépésfelezéses megállási feltétel zárja le az elérhető legkisebb hibánál (a 12.7.6. alfejezet szerint a rácspontok $97\ \%$-ában, $5{,}87\ \text{A}$ medián végső hibával).
+Két teljes, egyenként $220$ munkapontos átlagfluxus-illesztési futásban ($1000$ és $1500\ \text{min}^{-1}$) a pontonkénti áramhiba kezdeti és végső mediánja $8{,}23\ \text{A}$, illetve $5{,}87\ \text{A}$ volt. A pontok $97\%$-a a hibacsökkenés leállási feltételével zárult, ezért a konvergáltnak minősített pontok darabszáma az iteráció lezárását jellemzi (12.7.6. alfejezet). A munkapontonkénti hibaváltozást a bejárás sorrendjében a 12-16. ábra mutatja.
+
+A következő eredmények az egy munkaponton végzett, kétlépcsős vizsgálat harmonikus fázisához tartoznak.
 
 A harmonikus fázis nyolc iterációja alatt (c–d panel, $45{,}0\ \text{ms}$) a második, negyedik és hatodik rendű fluxusegyüttható normája rendre $0{,}216$, $0{,}043$ és $0{,}230\ \text{mWb}$-re épül fel. Az illesztett áramhiba RMS-értéke közben $1{,}17\to 0{,}07\ \text{A}$-re, $0{,}23\to 0{,}02\ \text{A}$-re, illetve $1{,}73\to 0{,}04\ \text{A}$-re csökken, így mindhárom rendben teljesül a $0{,}075\ \text{A}$-es elfogadási küszöb. Az (e–f) panelen a szinkronátlagolt periodikus áramhiba már az átlagfluxus-beállítás hatására mérséklődik ($\tilde e_{I,d}$: $4{,}00\to 2{,}65\ \text{A}$, $\tilde e_{I,q}$: $1{,}98\to 1{,}39\ \text{A}$), a harmonikus előrecsatolás pedig $0{,}33$, illetve $0{,}22\ \text{A}$-re szorítja vissza a hullámzást.
 
@@ -359,9 +361,9 @@ A harmonikus fázis nyolc iterációja alatt (c–d panel, $45{,}0\ \text{ms}$) 
 
 Az ismételhetőséget a két utolsó $1000\ \text{min}^{-1}$-es bejárás eltérései jellemzik. Az átlagfluxus átlagos változása mindössze $51\ \mu\text{Wb}$, a tizenkét harmonikus együtthatóé $18\ \mu\text{Wb}$, és a legnagyobb helyi eltérés $284\ \mu\text{Wb}$. Eltérő üzemállapotok között is jó a reprodukálhatóság: a referencia közös pontokon számított effektív értékéhez ($8{,}7\ \text{mWb}$ a $d$, $8{,}1\ \text{mWb}$ a $q$ komponensnél) viszonyítva az I. sorozat $\pm1000\ \text{min}^{-1}$ forgásirány-párjában $1{,}63\%$ ($d$) és $1{,}79\%$ ($q$), a II. sorozat negyedik bejárásának $1500$ és $1000\ \text{min}^{-1}$ fordulatszám-párjában pedig $1{,}73\%$ és $2{,}37\%$ az eltérés. A fennmaradó különbséget a tekercshőmérséklet, az ohmos ellenállás és az inverteres feszültségesés munkaponti változása okozza.
 
-![6-7. ábra: Az azonosított differenciális induktivitások](<../abrak/figures/chapter6/fig_6_differential_inductance.png>)
+![6-7. ábra: Az azonosított differenciális induktivitások](<../abrak/figures/chapter6/fig_6_differential_inductance_shared_scales.png>)
 
-*6-7. ábra: A referencia-bejárás szögátlagolt fluxusfelületeinek négy áramderiváltja. A központi differencia csak a két szükséges, $\pm20\ \text{A}$-es szomszéddal rendelkező pontokban értelmezett.*
+*6-7. ábra: A referencia-bejárás szögátlagolt fluxusfelületeinek négy áramderiváltja. A központi differencia csak a két szükséges, $\pm20\ \text{A}$-es szomszéddal rendelkező pontokban értelmezett. A felső sor főátlóbeli elemei közös színskálát, az alsó sor kereszttagjai közös, nullára szimmetrikus színskálát használnak.*
 
 A szögátlagolt fluxusfelületekből számított differenciális induktivitások a 6-7. ábrán $L_{dd}=28\ldots97\ \mu\text{H}$ és $L_{qq}=35\ldots108\ \mu\text{H}$ között változnak. A négy mátrixelem közös, $196$ pontos belső tartományában a determináns mindenütt pozitív, így az $\mathbf L_{dq}$ mátrix mind a $196$ ellenőrzött pontban invertálható.
 

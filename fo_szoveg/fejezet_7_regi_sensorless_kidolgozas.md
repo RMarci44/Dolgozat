@@ -161,7 +161,7 @@ $$
 \tag{7.19}
 $$
 
-A kimeneti szög $\hat\theta_{H,\mathrm{out}}=W(\hat\theta_H+\varphi_\Delta)$, ahol $W(\cdot)$ a szöget a $[0,2\pi)$ tartományba visszahajtó operátor (5.1.2. alfejezet és 12.9. függelék, 12-32. táblázat), $\varphi_\Delta$ pedig egy $30\ \text{A}$-es rácsú, szögátlagolt keresőtáblából származik. A mágneses pólusirányt az indulási teszt a pozitív és negatív $\hat d$-irányú feszültségimpulzus ($\pm 2\ \text{V}$) csúcsáramából választja ki: az állandómágnes irányába mutató impulzus tovább telíti a vasmagot (kisebb $L_d$, nagyobb áramcsúcs), míg az ellentétes irányú lemágnesezi azt [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418). A $20\ \text{ms}$ stabilizálás, $4\ \text{ms}$ pozitív impulzus, $12\ \text{ms}$ várakozás, $4\ \text{ms}$ negatív impulzus és $12\ \text{ms}$ kiértékelési várakozás összesen $52\ \text{ms}$-ig tart kísérletenként ($c_P=0{,}05$ relatív csúcsáram-különbségi küszöbbel, legfeljebb három ismétléssel), és szükség esetén $\pi$ nagyságú szögkorrekciót ad.
+A kimeneti szög $\hat\theta_{H,\mathrm{out}}=W(\hat\theta_H+\varphi_\Delta)$, ahol $W(\cdot)$ a szöget a $[0,2\pi)$ tartományba visszahajtó operátor (5.1.2. alfejezet és 12.9. függelék, 12-16. táblázat), $\varphi_\Delta$ pedig egy $30\ \text{A}$-es rácsú, szögátlagolt keresőtáblából származik. A mágneses pólusirányt az indulási teszt a pozitív és negatív $\hat d$-irányú feszültségimpulzus ($\pm 2\ \text{V}$) csúcsáramából választja ki: az állandómágnes irányába mutató impulzus tovább telíti a vasmagot (kisebb $L_d$, nagyobb áramcsúcs), míg az ellentétes irányú lemágnesezi azt [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418). A $20\ \text{ms}$ stabilizálás, $4\ \text{ms}$ pozitív impulzus, $12\ \text{ms}$ várakozás, $4\ \text{ms}$ negatív impulzus és $12\ \text{ms}$ kiértékelési várakozás összesen $52\ \text{ms}$-ig tart kísérletenként ($c_P=0{,}05$ relatív csúcsáram-különbségi küszöbbel, legfeljebb három ismétléssel), és szükség esetén $\pi$ nagyságú szögkorrekciót ad.
 
 ## 7.5. A nagy sebességű SMO-ág
 
@@ -317,9 +317,9 @@ Mivel az $5\ \text{ms}$-os áttűnés alatt a súly meredeksége nagy ($|\dot w|
 
 A 6.6. alfejezet referencia-bejárása $196$ munkapontban adja meg a differenciális induktivitásmátrix mind a négy elemét (6-7. ábra). A diagonális közelítés (7.18) szerinti $k_H=1-L_{dd}/L_{qq}$ detektormeredeksége ($\eta_H=+1$ mellett) a $196$ pontból $70$ esetben negatív: amikor nagy terhelésen $L_{qq}<L_{dd}$ alakul ki, az előjelváltás $90^\circ$-kal felcseréli a stabil és az instabil egyensúlyi tengelyt a (7.18) detektorban.
 
-![7-3. ábra: A diagonális szaliencia-modell feltételei](<../abrak/figures/chapter7/fig_7_6_tensor_assumptions.png>)
+![7-3. ábra: A diagonális szaliencia-modell feltételei](<../abrak/figures/chapter7/fig_7_6_tensor_assumptions_marked.png>)
 
-*7-3. ábra: A szimmetrizált differenciális induktivitásmátrix főértékeiből ($L_{\max},L_{\min}$) számított a) relatív anizotrópia ($\rho_L$), b) a legkisebb induktivitású főtengely elfordulása ($\rho_L\ge 0{,}02$ mellett), valamint c) az $L_{dd}$, $L_{qq}$ és $(L_{dq}+L_{qd})/2$ elemek lefutása az $i_d=0\ \text{A}$ metszet mentén.*
+*7-3. ábra: A szimmetrizált differenciális induktivitásmátrix (a) relatív anizotrópiája ($\rho_L$), (b) kisebb főértékéhez tartozó főtengelyének elfordulása ($\rho_L\ge0{,}02$), (c) $L_{dd}$, $L_{qq}$ és $(L_{dq}+L_{qd})/2$ az $i_d=0\ \text{A}$ metszeten. A karikák és a pontozott vonal az $i_q=140\ \text{A}$ munkapontot jelölik.*
 
 A 7-3. ábra c) paneljén ($i_d=0\ \text{A}$ metszet) közvetlenül látható a diagonális közelítés összeomlása: a nyomatékképző $i_q$ áram növelésével a keresztirányú $L_{qq}$ induktivitás telítődik, és $i_q=140\ \text{A}$-nél (függőleges pontozott vonal) eléri a hosszirányú $L_{dd}$ értékét ($L_{dd}=50{,}22\ \mu\text{H}$, $L_{qq}=50{,}34\ \mu\text{H}$). Ebben a munkapontban a csak főátlót látó (7.18) detektor meredeksége gyakorlatilag nullára esik ($k_H\approx 0{,}0024$), így a diagonális HFI elveszíti a szögérzékenységét.
 
@@ -338,7 +338,7 @@ A 7.7. alfejezetben feltárt korlátokból (12-4. táblázat) négy tervezési k
 - **Fluxustérképes SMO és normatartó integrálás (8.4. alfejezet):** A nagy sebességű ágnak a hőmérséklet-kompenzált $R_\Sigma(T)$ ellenállást és a holtidő-korrigált feszültséget kell használnia, a megfigyelt feszültséget pedig implicit diszkretizálással és normatartó integrálással kell az induktív és forgási tagot egyaránt tartalmazó fluxustérképes modellhez illesztenie.
 - **Minőségkapuzott átváltás és előtöltés (8.5. alfejezet):** Az átváltást pusztán időzítő helyett minőségkapuzott állapotgépnek, konvergált inaktív ági előtöltésnek és átadási vivőkioltásnak kell vezérelnie, hogy az ágváltás tranziens szögugrás nélkül menjen végbe.
 
-A kiinduló változatok tehát nem bizonyultak feleslegesnek: a rajtuk szerzett tapasztalatok alapozták meg a 8. fejezet teljes fluxustérképes megoldásait (12.3. és 12.10. függelék, 12-2–12-5. táblázat), a kiinduló és a továbbfejlesztett becslő közvetlen, azonos tesztpályákon végzett szimulációs és próbapadi összehasonlítását pedig a 9.6. és a 10.2–10.5. alfejezet mutatja be.
+A kiinduló változatok tehát nem bizonyultak feleslegesnek: a rajtuk szerzett tapasztalatok alapozták meg a 8. fejezet teljes fluxustérképes megoldásait (12.3. és 12.10. függelék, 12-2–12-4. táblázat). A kiinduló becslő MIL-hibaelemzését a 9.5., a továbbfejlesztett becslő szimulációs vizsgálatát és részleges összevetését a 9.6., a próbapadi validációt pedig a 10. fejezet mutatja be.
 
 ## Irodalomjegyzék
 
