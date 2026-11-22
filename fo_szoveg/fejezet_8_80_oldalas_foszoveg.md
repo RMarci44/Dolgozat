@@ -95,7 +95,7 @@ A $10\ \text{kHz}$-es feszültség- és árammintákból meghatározott $2{,}5\ 
 
 ![8-2. ábra: Táblázati főiránykorrekció és nagyfrekvenciás mérési ellenőrzés](<../abrak/figures/chapter8/fig_8_2_inductance_axis_calibration.png>)
 
-*8-2. ábra: Az átlagos induktivitástábla főiránykorrekciója és próbapadi ellenőrzése. Az (a) panel a (8.5) két tagját és összegét, valamint az eltárolt táblákból számított elfordulást mutatja az $i_d=0\ \text{A}$ metszeten. A (b) panel a $2{,}5\ \text{kHz}$-es próbapadi mérések állandósult villamos szöghibáját hasonlítja össze a nyers és a kalibrált keresőtáblával, valamint az MTPA-pályán kiértékelt (8.5) illesztéssel.*
+*8-2. ábra: Az átlagos induktivitástábla főiránykorrekciója az $i_d=0\ \text{A}$ metszeten (a). A nyers és a kalibrált táblával mért villamos szöghiba $2{,}5\ \text{kHz}$-en és az MTPA-pályán kiértékelt (8.5) illesztés (b).*
 
 Ha a keresőtábla főiránya $\Delta\theta_{\mathrm{p}}$-vel eltér a motor tényleges főirányától, a nagyfrekvenciás szögbecslő közel azonos nagyságú, ellentétes irányú szöghibára ($\Delta\theta_e\approx-\Delta\theta_{\mathrm{p}}$) áll be. Ennek kompenzálására a második lépésben a (8.6) szerinti ortogonális hasonlósági transzformáció $\alpha_{\mathrm{kal}}$ szöggel forgatja el a szimmetrizált mátrix főirányát ($\theta_{\mathrm{p,kal}}=\theta_{\mathrm{p},0}+\alpha_{\mathrm{kal}}$). Ha a táblázatot rácspontonként közvetlenül a mért induktivitásokra írnánk felül, a szomszédos szögjelöltekhez tartozó, elforgatott áramvektorok eltérő szögkorrekciót kapnának a rácson, ami nagy áramon lerontaná a szögbecslő érzékenységét. Mivel az áramvektor forgatása megőrzi annak $I_{\mathrm{mag}}=\sqrt{i_d^2+i_q^2}$ normáját, a kizárólag $I_{\mathrm{mag}}$-tól és $i_q$ előjelétől függő $\alpha_{\mathrm{kis}}$ és $\alpha_{\mathrm{nagy}}$ tagok minden szomszédos szögjelöltet azonos szöggel forgatnak el, így a szögérzékenység sértetlen marad. A 8-2. ábra (a) és (b) paneljén látható, hogy a (8.5) szerinti görbe közvetlenül a mért állandósult szöghibára illeszkedik: a kisáramú tag csúcsa $-8{,}5^\circ$, a nagyáramú tag pedig $\pm 6{,}5^\circ$-hoz tart:
 
@@ -141,7 +141,7 @@ $$
 
 ![8-2b. ábra: A hatodik térbeli felharmonikus kompenzáció próbapadi hatása](<../abrak/figures/chapter8/fig_8_2b_sixth_harmonic_compensation.png>)
 
-*8-2b. ábra: A hatodik térbeli felharmonikus ($6\theta_e$) kompenzáció próbapadi ellenőrzése $50\ \text{min}^{-1}$ fordulatszámon. Az (a) panel egy teljes villamos periódus ($\theta_e\in[0^\circ;360^\circ]$) mentén mutatja a hat ciklusú szöghiba-ingadozás elnyomását üresjáratban ($5{,}9^\circ$-ról $0{,}6^\circ$ amplitúdóra). A (b) panel a $6\theta_e$ szöghiba-amplitúdót hasonlítja össze öt terhelési lépcsőn kompenzáció nélkül, a nyers hatodik felharmonikussal és a (8.7) szerint kalibrált táblával.*
+*8-2b. ábra: A hatodik térbeli felharmonikus kompenzációja $50\ \text{min}^{-1}$-en. (a) Üresjárati szöghiba egy villamos periódusban ($5{,}9^\circ$-ról $0{,}6^\circ$-ra csökkenő amplitúdó). (b) A hatodik rendű szöghiba-amplitúdó öt terhelési lépcsőn.*
 
 ---
 
@@ -206,7 +206,7 @@ $$
 
 ![8-2c. ábra: A GTM–ADC mintavételi időzítés, a gyors megszakítás végrehajtási sorrendje és az időbeli feszültségsúlyozás](<../abrak/figures/chapter8/fig_8_2c_isr_timing.png>)
 
-*8-2c. ábra: A $100\ \mu\text{s}$-os végrehajtási és időzítési lánc közös időtengelyen. A felső sáv a motor kapcsain ható PWM-feszültségeket ($\mathbf u_2,\mathbf u_1,\mathbf u_0,\mathbf u[k]$), az $56{,}8\ \mu\text{s}$-os effektív ADC-árammintákat ($\mathbf i_1\to\mathbf i_0$) és a (8.12) szerinti $w_u=0{,}568$ időbeli feszültségsúlyozást, a középső sáv a $+56{,}8\ \mu\text{s}$-nál induló és a $100\ \mu\text{s}$-os periódushatáron átnyúló gyors megszakítás ($\approx 44\ldots 54\ \mu\text{s}$) szakaszait és az előzménytárak eltérő frissítési pontját, az alsó sáv pedig az (5.108) szerinti mezőorientált szabályozási szögelőretartásokat ($\tau_i=89\ \mu\text{s}$, $\tau_u=300\ \mu\text{s}$, $T_{d,\mathrm{kal}}=211\ \mu\text{s}$) mutatja.*
+*8-2c. ábra: A $100\ \mu\text{s}$-os szabályozási ciklus idődiagramja. Felül a PWM-feszültség, az áramminták és a feszültségsúlyozás, középen a gyors megszakítás és az előzménytárak frissítése, alul a szögelőretartások láthatók.*
 
 A fizikai referenciaszenzorhoz viszonyított diagnosztikai szöghiba ($\Delta\theta_{\mathrm{diag}}$) képzésekor az aktuális ciklusban frissített $\hat\theta_e^+$ és $\hat\omega_e^+$ becslésből ugyanígy figyelembe kell venni a megfigyelő $0{,}5\,T_s=50\ \mu\text{s}$ predikciós fázissietését (8.3.4. és 8.4.1. alfejezet), valamint a referenciaszenzor $1{,}0\,T_s=100\ \mu\text{s}$-os soros perifériás illesztőn (SPI) keresztüli kiolvasási késleltetését (összesen $1{,}5\,T_s=150\ \mu\text{s}$):
 
@@ -365,7 +365,7 @@ $$
 
 ![8-3. ábra: Az 5 V-os HFI érzékenységtérkép és a kétjelöltes költségfüggvény](<../abrak/figures/chapter8/fig_8_3_hfi_sensitivity_and_candidates.png>)
 
-*8-3. ábra: (a) A HFI irányérzékenység-térképe ($S_{\mathrm{med}}$) $5\ \text{V}$ injektálásnál, az MTPA-pályával, az $S_{\mathrm{ref}}=0{,}45\ \text{rad}^{-1}$ és $S_{\mathrm{lim}}=0{,}70\ \text{rad}^{-1}$ szintvonalakkal, a $(-66\ \text{A},\ \pm 151\ \text{A})$ minimumhellyel és a (b) panel munkapontjával. (b) A (8.20)–(8.21) szerint, a tárolt induktivitástáblából számított $J_-$, $J_+$ irányhibagörbék ($\mp 5^\circ$-nál minimumokkal) és az $e_0=(J_--J_+)/(2\delta)$ hibajel az $i_d=-20\ \text{A}$, $i_q=80\ \text{A}$ munkapontban. Az $e_0$ nullátmenete $-2{,}4^\circ$-nál van.*
+*8-3. ábra: A HFI irányérzékenység-térképe $5\ \text{V}$ injektálásnál, az MTPA-pályával és az érzékenységi szintvonalakkal (a). A $J_-$ és $J_+$ irányhiba, valamint az $e_0$ hibajel a kijelölt $(-20,\ 80)\ \text{A}$ munkapontban (b).*
 
 A (8.21) két mennyiségének szerepe:
 * **Előjeles hibajel ($e_0$, 8-3. ábra (b) panel):** megmutatja, merre kell korrigálni a becsült szöget. Ha a rotor a $\theta_0$ becslésnél előrébb jár, a $+\delta$ jelölt illeszkedik jobban ($J_+<J_-$), így $e_0>0$, és a hurok előre húzza a becslést. Hátrébb járó rotornál $J_-<J_+$, $e_0<0$, a korrekció visszafelé hat. Pontos becslésnél $e_0=0$. Az ábrázolt munkapontban a tárolt tábla modellje szerint a nullátmenet $-2{,}4^\circ$-nál van.
@@ -439,7 +439,7 @@ A 8-3b. ábra a csillapítási tényezőt mutatja az irányérzékenység függv
 
 ![8-3b. ábra: A HFI-hurok csillapítása az irányérzékenység függvényében](<../abrak/figures/chapter8/fig_8_3b_hfi_loop_dynamics.png>)
 
-*8-3b. ábra: A komplex póluspár csillapítása a folytonos idejű kisjelű modellben, követő üzemmódban, irányváltási rásegítés nélkül. A szürke sávban a kapu letiltja a szögkorrekciót. A függőleges szaggatott vonalak az érzékenységi kapuhatárt ($0{,}12\ \text{rad}^{-1}$), a négyszeres erősítési korlát elérését ($0{,}35\ \text{rad}^{-1}$) és az érzékenységi korlátozás kezdetét ($0{,}70\ \text{rad}^{-1}$) jelölik. A nyitott pont a görbe jobb oldali határértékét mutatja a kapuhatárnál.*
+*8-3b. ábra: A folytonos idejű kisjelű modell komplex póluspárjának csillapítása követő üzemmódban, irányváltási rásegítés nélkül. A szürke sávban a szögkorrekció inaktív. A nyitott pont a kapuhatár jobb oldali határértéke.*
 
 
 ### 8.3.5. Fésűszűrős energiaarányon alapuló pólusmegerősítés
@@ -624,7 +624,7 @@ A 8-4b. ábra (a) panelje az $\alpha\beta$ feszültségsíkban mutatja a $\mathb
 
 ![8-4b. ábra: A feszültségeltérés vetítése a szögérzékenység irányára](<../abrak/figures/chapter8/fig_8_4b_phase_detector_projection.png>)
 
-*8-4b. ábra: Szemléltető vektorábra a fázisdetektorhoz. (a) Az $\alpha\beta$ sík origójából induló $\mathbf v(\theta_c)$ és $\mathbf v_{\mathrm{obs}}$ feszültségvektorok, illetve a végpontjaik közötti $\mathbf r$ feszültségeltérés. (b) A két végpont környezete nagyítva, szemléltető $\delta_s$ lépésközzel. A barna $e_{\mathrm{S}}\mathbf s$ nyíl a szöghibajelnek megfelelő lineáris feszültségkorrekciót jelöli.*
+*8-4b. ábra: Az SMO fázisdetektorának vektorábrája. (a) Modellfeszültség, megfigyelt feszültség és eltérésük az $\alpha\beta$ síkban. (b) Az $e_{\mathrm{S}}\mathbf s$ lineáris feszültségkorrekció nagyítva.*
 
 A radiánban megadott $e_{\mathrm{S}}$ szöghibából a szögkövető fáziszárt hurok (PI-szabályozó és szögintegrátor) állítja elő a frissített $\hat\theta_e^+$ szög- és $\hat\omega_e^+$ sebességbecslést [[78]](https://doi.org/10.1109/41.824128), [[113]](https://doi.org/10.1109/TIE.2024.3423441):
 
@@ -671,7 +671,7 @@ $$
 
 ![8-5. ábra: A nyolcállapotú hibrid koordinátor állapotgépe](<../abrak/figures/chapter8/fig_8_5_state_machine.png>)
 
-*8-5. ábra: A hibrid koordinátor nyolc állapotának átmeneti gráfja a $300 / 400\ \text{min}^{-1}$ sebességhiszterézissel és a 8 ciklusos átváltási előtöltéssel.*
+*8-5. ábra: A hibrid koordinátor nyolc állapotának átmeneti gráfja.*
 
 ### 8.5.2. Inaktív ági előtöltés és ugrásvédelem
 
@@ -716,7 +716,7 @@ A 8-2. táblázat összefoglalja, hogyan válaszol a kidolgozott architektúra a
 
 | Korlát (12-4. táblázat sorszáma) | Tervezési válasz | Részletezés és ellenőrzés |
 |:---|:---|:---|
-| 1–3. A HFI-fázishiba diagonális modellje, izotróp zárás, kereszttelítődés | Teljes $2\times2$-es induktivitásmátrix, $I_{\mathrm{mag}}$-alapú főirány-forgatás, érzékenységi kapu, közös középponti hatodik harmonikus | 8.1.2–8.1.3., 8.3.2–8.3.3., 9.6.2., 9.6.6. és 10.2–10.4. alfejezet |
+| 1–3. A HFI-fázishiba diagonális modellje, izotróp zárás, kereszttelítődés | Teljes $2\times2$-es induktivitásmátrix, $I_{\mathrm{mag}}$-alapú főirány-forgatás, érzékenységi kapu, közös középponti hatodik harmonikus | 8.1.2–8.1.3., 8.3.2–8.3.3., 9.6.2., 9.6.5. és 10.2–10.4. alfejezet |
 | 4. Póluskétértelműség és $q$ tengelyi nyeregpont | $\pm 45^\circ$-os kiléptetés a nyeregpontból, 16 ciklusos $\pm\hat d$ bipoláris impulzus, fésűszűrt energiaarány | 8.3.4–8.3.5., 9.6.2. és 10.5. alfejezet |
 | 5–9. Az SMO modellje, ellenállása, feszültségbemenete és integrátora | Átlagos fluxus- és induktivitástáblák, hőmérséklet-kompenzált ellenállás ($R_s$), $0{,}25$-ös deriváltcsillapítás, közvetlen $\alpha\beta$ feszültségút, Cayley-forgatású implicit megfigyelő | 8.2.3., 8.4.1–8.4.3., 9.6.3–9.6.4. és 10.2–10.4. alfejezet |
 | 10–11. Az átváltás időzítőre épülő kialakítása | Nyolcállapotú koordinátor, ági előtöltések, átadási vivőkioltás, ugrásvédelem | 8.5.1–8.5.2., 9.6.3. és 10.2–10.4. alfejezet |

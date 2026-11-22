@@ -8,13 +8,13 @@ A szabályozó két időléptékű felépítését az 5-3. ábra mutatja. Mivel 
 
 ![5-3. ábra: A mezőorientált szabályozás funkcionális felépítése](<../abrak/figures/chapter2/fig_5_9_foc_cascade_architecture.png>)
 
-*5-3. ábra: A duális háromfázisú EPS-hajtás referencia-generáló és gyors áramszabályozó szintje. A mezőgyengítés a lassabb szint feladata.*
+*5-3. ábra: A kéttekercselésű EPS-hajtás referencia-generáló és áramszabályozó szintje.*
 
 Az 5-4. ábra egy csatorna jelútját mutatja az $\mathbf i^*_{dq}$ referenciától a kapcsolójelekig. A feszültségparancsot a PI-szabályozó és a fluxustérképes előrecsatolás állítja elő, majd az inverz Park-transzformáció és a térvektor-moduláció (SVPWM) alakítja kapcsolójelekké. Szenzor nélküli módban a koordináta-transzformációk és az előrecsatolás a hibrid becslő $\hat\theta_e,\hat\omega_e$ értékeit használják. Kis fordulatszámon a HFI-jel a feszültségparancsra szuperponálódik.
 
 ![5-4. ábra: A mezőorientált és szenzor nélküli szabályozás blokkvázlata](<../abrak/figures/chapter2/fig_5_16_foc_sensorless_block_diagram.png>)
 
-*5-4. ábra: Az áramszabályozó és a hibrid szenzor nélküli helyzetbecslő blokkvázlata. A szaggatott nyíl a HFI-injektálást jelöli a feszültségparancson.*
+*5-4. ábra: Egy tekercsrendszer áramszabályozójának és hibrid helyzetbecslőjének jelútja. A szaggatott nyíl a HFI-injektálást jelöli.*
 
 ### 5.2.2. Áramreferencia és üzemi tartomány
 
@@ -96,7 +96,7 @@ Az 5-5. ábra egy motorfél munkapontgörbéit hasonlítja össze állandó para
 
 ![5-5. ábra: Projektparaméteres állandó modell és szögátlagolt fluxustáblák munkapontgörbéinek összehasonlítása](<../abrak/figures/chapter2/fig_5_10_operating_regions_dq_plane.png>)
 
-*5-5. ábra: Egy motorfél munkapontgörbéi a $dq$ áramsíkon: (a) állandó paraméterű modell, (b) a szögátlagolt fluxustáblákon alapuló nemlineáris modell. A zöld pálya az MTPA, a kék a mezőgyengítés, a narancssárga a feszültségoptimum (MTPV) szakasz. A feszültséghatárok $n=2000$, $3000$ és $4500\ \text{min}^{-1}$ fordulatszámhoz tartoznak, az áramkorlát $230\ \text{A}$.*
+*5-5. ábra: Egy motorfél munkapontgörbéi a $dq$ áramsíkon állandó paraméterű (a) és szögátlagolt fluxustérképes (b) modellel. Zöld az MTPA, kék a mezőgyengítés, narancssárga az MTPV. A feszültséghatárok $2000$, $3000$ és $4500\ \text{min}^{-1}$-hez tartoznak.*
 
 ### 5.2.3. Gyors áramszabályozás
 
@@ -179,7 +179,7 @@ A szögjel időpontjához képest a kalibrált áramoldali előretartás $\tau_i
 
 ![5-6. ábra: A PWM- és a szögjel-időalap illesztése](<../abrak/figures/chapter2/fig_5_17_sampling_and_angle_timing.png>)
 
-*5-6. ábra: A PWM- és a szögjel-időalap illesztése az effektív árammintánál. Az áramoldali $\tau_i$ és a feszültségoldali $\tau_u$ előretartás különbsége a mérés alapján kalibrált $T_{d,\mathrm{kal}}$ késleltetés. A feszültség jelölése a kalibráció szerinti effektív időponthoz tartozik.*
+*5-6. ábra: A PWM és a szögjel időzítése az effektív áramminta és feszültség időpontjához viszonyítva.*
 
 Az áramhurok késleltetését $T_{d,\mathrm{kal}}$ értékű tiszta késleltetéssel közelítve a becsült fáziskésés az 5.2.3. alfejezet szerinti $2222\ \text{rad/s}$ névleges sávszélességnél $\omega_{\mathrm{bw}}T_{d,\mathrm{kal}}\approx27^\circ$ [[16]](https://doi.org/10.1002/9780470876541), [[37]](https://doi.org/10.1109/28.658735).
 

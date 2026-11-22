@@ -66,7 +66,7 @@ A 7.3–7.6. alfejezet a fenti döntések nyomán, a szerző első fejlesztési 
 
 ![7-1. ábra: A kiinduló hibrid helyzetbecslő jelútja](<../abrak/figures/chapter7/fig_7_1_old_sensorless_structure.png>)
 
-*7-1. ábra: A kiinduló HFI–SMO hibrid helyzetbecslő jelútja. A mért áramokból és a feszültségparancsból a kis sebességű HFI-ág ($\hat\theta_H$) és a nagy sebességű Super-Twisting SMO-ág ($\hat\theta_S$) párhuzamosan képez szögjelet, amelyeket az átváltási és áttűnési blokk egyesít a FOC számára ($\hat\theta_M,\hat\omega_M$).*
+*7-1. ábra: A kiinduló HFI–SMO hibrid helyzetbecslő párhuzamos becslőágai és közös visszacsatolása.*
 
 **7-3. táblázat: A kiinduló konfiguráció fő beállításai.**
 
@@ -90,7 +90,7 @@ A kis sebességű becslőág négy egymásra épülő lépésben határozza meg 
 
 ![7-2. ábra: Négyszöghullámú injektálási parancs és hárommintás demoduláció](<../abrak/figures/chapter7/fig_7_2_hfi_timing.png>)
 
-*7-2. ábra: A négyszöghullámú feszültségparancs ($s_k$), a teljes és az alapharmonikus áram lefutása a három mintapozícióval ($\mathbf i_0,\mathbf i_1,\mathbf i_3$), valamint a $w_j\in\{-1,+1{,}5,-0{,}5\}$ demodulációs súlyok a $100\ \mu\text{s}$-os ciklusokban ($\sum w_j=0$, $\sum j\,w_j=0$).*
+*7-2. ábra: A négyszöghullámú feszültségparancs, az áramválasz három mintavételi helye és a hozzájuk tartozó demodulációs súlyok.*
 
 Legyen $\mathbf i_j$ a gerjesztési periódus elejétől számított $j$-edik áramminta (7-2. ábra). A demoduláció a $0$, $1$ és $3$ időindexű mintát súlyozza [[120]](https://doi.org/10.1109/ISIE45552.2021.9576246):
 
@@ -319,7 +319,7 @@ A 6.6. alfejezet referencia-bejárása $196$ munkapontban adja meg a differenci�
 
 ![7-3. ábra: A diagonális szaliencia-modell feltételei](<../abrak/figures/chapter7/fig_7_6_tensor_assumptions_marked.png>)
 
-*7-3. ábra: A szimmetrizált differenciális induktivitásmátrix (a) relatív anizotrópiája ($\rho_L$), (b) kisebb főértékéhez tartozó főtengelyének elfordulása ($\rho_L\ge0{,}02$), (c) $L_{dd}$, $L_{qq}$ és $(L_{dq}+L_{qd})/2$ az $i_d=0\ \text{A}$ metszeten. A karikák és a pontozott vonal az $i_q=140\ \text{A}$ munkapontot jelölik.*
+*7-3. ábra: A szimmetrizált differenciális induktivitásmátrix relatív anizotrópiája (a), a kisebb főértékhez tartozó főtengely elfordulása $\rho_L\ge0{,}02$ esetén (b), valamint a mátrix elemei az $i_d=0\ \text{A}$ metszeten (c).*
 
 A 7-3. ábra c) paneljén ($i_d=0\ \text{A}$ metszet) közvetlenül látható a diagonális közelítés összeomlása: a nyomatékképző $i_q$ áram növelésével a keresztirányú $L_{qq}$ induktivitás telítődik, és $i_q=140\ \text{A}$-nél (függőleges pontozott vonal) eléri a hosszirányú $L_{dd}$ értékét ($L_{dd}=50{,}22\ \mu\text{H}$, $L_{qq}=50{,}34\ \mu\text{H}$). Ebben a munkapontban a csak főátlót látó (7.18) detektor meredeksége gyakorlatilag nullára esik ($k_H\approx 0{,}0024$), így a diagonális HFI elveszíti a szögérzékenységét.
 

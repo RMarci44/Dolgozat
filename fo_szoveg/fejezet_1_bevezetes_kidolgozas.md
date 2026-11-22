@@ -19,7 +19,7 @@ A cél olyan hibrid szenzor nélküli helyzetbecslő kialakítása és zárt hur
 3. Hogyan választható szét a mágneses modell hibájának helyzetbecslési és nyomatékképzési hatása, illetve a harmonikus korrekció önálló hozzájárulása?
 4. Mennyiben támasztják alá a szimulációs és próbapadi adatok a követést, az átváltás minőségét és a beágyazott végrehajthatóságot?
 
-A vizsgálathoz választott mutatókat és eredményeiket a 10-7. táblázat veti össze. A modellkörnyezetben végzett (Model-in-the-Loop, MIL) vizsgálatban a cél $2{,}5^\circ$ alatti beállt effektív szöghiba és legfeljebb $30^\circ$ pillanatnyi szöghiba. Az indulásnál a helyes pólus- és nyomatékirány, az átváltásnál a hibakódmentes működés, a beágyazott végrehajtásnál a $100\ \mu\text{s}$-os ciklusidő betartása a szempont.
+A vizsgálathoz választott mutatókat és eredményeiket a 10-4. táblázat veti össze. A modellkörnyezetben végzett (Model-in-the-Loop, MIL) vizsgálatban a cél $2{,}5^\circ$ alatti beállt effektív szöghiba és legfeljebb $30^\circ$ pillanatnyi szöghiba. Az indulásnál a helyes pólus- és nyomatékirány, az átváltásnál a hibakódmentes működés, a beágyazott végrehajtásnál a $100\ \mu\text{s}$-os ciklusidő betartása a szempont.
 
 ## 4.3. A saját munka és az érvényességi kör
 

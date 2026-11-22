@@ -12,7 +12,7 @@ Az EPS-motor modelljében 12 horony, nyolc beágyazott mágnes és $p=4$ pólusp
 
 ![5-1. ábra: Az EPS-motor keresztmetszete](<../abrak/figures/chapter2/fig_2_1b_eps_motor_cross_section.png>)
 
-*5-1. ábra: A vizsgált motor típusának geometriai modellje. Az ABC és UVW jelölések a két háromfázisú tekercsrendszert, a nyilak a mágnesek mágnesezési irányát jelölik.*
+*5-1. ábra: A vizsgált motor geometriai modellje. A nyilak a mágnesek mágnesezési irányát jelölik.*
 
 Az 5-2. ábrán a kormánykerék és a nyomatékérzékelő nyomatékigénye az elektronikus vezérlőegységhez (ECU) jut. Az ECU futtatja a mezőorientált szabályozást és a szenzor nélküli becslőt. A kétrendszerű inverter $28\ \text{V}$-ról táplálja a motort, amely a kormányáttételen keresztül fejti ki nyomatékát. Az Infineon TLE5014SP16D szögadó szenzor nélküli üzemben csak diagnosztikai referencia (jellemzői: 10.1.2. alfejezet).
 

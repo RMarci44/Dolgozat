@@ -69,7 +69,7 @@ A fázisellenállás $-40\,{}^\circ\text{C}$ és $85\,{}^\circ\text{C}$ között
 
 ![6-2. ábra: Az állórész-ellenállás hőmérsékletfüggése a klímakamrás mérésből](<../abrak/figures/chapter6/fig_6_resistance_temperature.png>)
 
-*6-2. ábra: Az állórész-ellenállás hőmérsékletfüggése a klímakamrás mérésből. A pontok hőmérsékletenként 12 fázisérték átlagát, a hibasávok ezek mintaszórását jelölik. Az egyenes a három hőmérsékleti átlagra illesztett modell.*
+*6-2. ábra: Az állórész-ellenállás hőmérsékletfüggése. A pontok 12 fázisérték átlagát, a hibasávok a mintaszórást jelölik. Az egyenes a lineáris illesztés.*
 
 A próbapadi azonosítás és a szabályozás során az inverter kapocsfeszültsége és a motor belső indukált feszültsége között a tekercsellenálláson ($R_s$) túl a kábelcsatlakozások ($R_{\mathrm{csatl}}=0{,}60\ \text{m}\Omega$, $0{,}78\ \mu\Omega/\text{K}$) és a félvezető-híd ($R_{\mathrm{FET}}=0{,}80\ \text{m}\Omega$, $3{,}0\ \mu\Omega/\text{K}$) vezetési ellenállása is feszültségesést okoz. A feszültségmodell ezért a három tag hőmérsékletfüggő összegét, az $R_\Sigma(T)=R_s(T)+R_{\mathrm{csatl}}(T)+R_{\mathrm{FET}}(T)$ eredő ellenállást használja (a két végfok-hőmérsékletjel szűrt maximumával számítva), amelynek $22\,{}^\circ\text{C}$-os értéke $7{,}82\ \text{m}\Omega$.
 
@@ -339,7 +339,7 @@ Az alfejezet két lépésben mutatja be az azonosítás eredményeit. Először 
 
 ![6-4. ábra: Egy munkapont átlagfluxus- és harmonikus fluxusazonosításának mért konvergenciája](<../abrak/figures/chapter6/fig_6_autotune_point_convergence_compact.png>)
 
-*6-4. ábra: A kétlépcsős fluxusazonosítás mért lefolyása az $(i_d^*, i_q^*)=(0\ \text{A}, +20\ \text{A})$ munkapontban ($n=1000\ \text{min}^{-1}$, $T=31{,}6\,{}^\circ\text{C}$): (a–b) átlagfluxus-ablakok, (c–d) harmonikus iterációk, (e–f) szinkronátlagolt áramhiba. A szürke sáv az elvetett próbákat, az üres jelölők a nem elfogadott állapotokat jelzik.*
+*6-4. ábra: Mért fluxusazonosítás az $(i_d^*,i_q^*)=(0,+20)\ \text{A}$ munkapontban ($1000\ \text{min}^{-1}$, $31{,}6\,{}^\circ\text{C}$). (a–b) Átlagfluxus, (c–d) felharmonikusok, (e–f) szinkronátlagolt áramhiba. Szürke sáv jelzi az elvetett próbákat, üres jelölő a nem elfogadott állapotokat.*
 
 **Egy munkapont kétlépcsős azonosításának mérési igazolása.** A 6-4. ábra a 6.3. és 6.4. alfejezet eljárását egy nemzérus munkapontban mutatja ($\omega_e=418{,}9\ \text{rad/s}$). Az átlagfluxus-fázis (a–b panel) tíz, egyenként egy villamos periódusnyi ($15{,}0\ \text{ms}$) ablakból áll: kezdő állapot, hat elfogadott Gauss–Newton-lépés, a hetedik iteráció teljes és felezett lépésközű próbája, végül a legjobb becslés visszaállítása. Az átlagos áramhiba normája a kezdeti $15{,}91\ \text{A}$-ről a hatodik iteráció legjobb ablakában $3{,}80\ \text{A}$-re csökken, miközben a $d$ irányú fluxus $13{,}24\to 12{,}67\ \text{mWb}$-re ($-4{,}3\ \%$), a $q$ irányú $2{,}05\to 2{,}16\ \text{mWb}$-re módosul. A hetedik iteráció próbái ($5{,}10$ és $4{,}73\ \text{A}$) már nem csökkentik tovább a hibát, ezért a lépésfelezéses megállási szabály a hatodik becslést rögzíti ($\hat{\bar{\boldsymbol\lambda}}=(12{,}669,\ 2{,}156)\ \text{mWb}$). A fekete görbe utolsó pontja a visszaállított becslés új kiértékelése a harmonikus fázis első, három periódusos ablakában ($4{,}77\ \text{A}$).
 
@@ -363,7 +363,7 @@ Az ismételhetőséget a két utolsó $1000\ \text{min}^{-1}$-es bejárás elté
 
 ![6-7. ábra: Az azonosított differenciális induktivitások](<../abrak/figures/chapter6/fig_6_differential_inductance_shared_scales.png>)
 
-*6-7. ábra: A referencia-bejárás szögátlagolt fluxusfelületeinek négy áramderiváltja. A központi differencia csak a két szükséges, $\pm20\ \text{A}$-es szomszéddal rendelkező pontokban értelmezett. A felső sor főátlóbeli elemei közös színskálát, az alsó sor kereszttagjai közös, nullára szimmetrikus színskálát használnak.*
+*6-7. ábra: A referencia-bejárás differenciális induktivitásai a $\pm20\ \text{A}$-es szomszédokkal rendelkező rácspontokban. A főátlóbeli elemek (felül) és a kereszttagok (alul) páronként közös színskálát használnak. Az alsó skála nullára szimmetrikus.*
 
 A szögátlagolt fluxusfelületekből számított differenciális induktivitások a 6-7. ábrán $L_{dd}=28\ldots97\ \mu\text{H}$ és $L_{qq}=35\ldots108\ \mu\text{H}$ között változnak. A négy mátrixelem közös, $196$ pontos belső tartományában a determináns mindenütt pozitív, így az $\mathbf L_{dq}$ mátrix mind a $196$ ellenőrzött pontban invertálható.
 
