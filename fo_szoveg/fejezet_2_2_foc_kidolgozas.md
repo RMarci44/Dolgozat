@@ -4,7 +4,7 @@ Az 5.1. alfejezet a motor áramából és fluxusából vezette le a nyomatékot.
 
 ### 5.2.1. Két időléptékű felépítés
 
-A szabályozó két időléptékű felépítését az 5-3. ábra mutatja. Mivel a kormányrásegítési nyomatékigény és a motor fordulatszámától függő mezőgyengítési munkapont a villamos tranzienseknél lassabban változik, a felső szintű $(i_d^*, i_q^*)$ áramreferencia-generálás $1\ \text{ms}$-os periódussal fut. A kis induktivitású motor fázisáramainak pontos követése és a nagyfrekvenciás helyzetbecslés gyorsabb beavatkozást igényel, ezért a belső áramszabályozó hurok az $f_{\mathrm{PWM}}=10\ \text{kHz}$-es kapcsolási frekvenciával azonos, $T_s=100\ \mu\text{s}$-os mintavételi periódussal működik (az analóg–digitális átalakító mintavétele és a PWM-frissítés időzítését az 5.2.4. alfejezet tárgyalja). Normál üzemben a két háromfázisú tekercsrendszer egyenlő arányban osztozik a nyomatékigényen. Ha az egyik csatorna meghibásodik, az ép tekercsrendszer a saját áram- és hőkorlátjáig (felezett maximális nyomatékkal) önállóan is képes fenntartani a kormányrásegítést [[3]](https://www.iso.org/standard/68383.html).
+A szabályozó két időléptékű felépítését az 5-3. ábra mutatja. Mivel a kormányrásegítési nyomatékigény és a motor fordulatszámától függő mezőgyengítési munkapont a villamos tranzienseknél lassabban változik, a felső szintű $(i_d^*, i_q^*)$ áramreferencia-generálás $1\ \text{ms}$-os periódussal fut. A kis induktivitású motor fázisáramainak pontos követése és a nagyfrekvenciás helyzetbecslés gyorsabb beavatkozást igényel, ezért a belső áramszabályozó hurok az $f_{\mathrm{PWM}}=10\ \text{kHz}$-es kapcsolási frekvenciával azonos, $T_s=100\ \mu\text{s}$-os mintavételi periódussal működik (az analóg–digitális átalakító (ADC) mintavétele és a PWM-frissítés időzítését az 5.2.4. alfejezet tárgyalja). Normál üzemben a két háromfázisú tekercsrendszer egyenlő arányban osztozik a nyomatékigényen. Ha az egyik csatorna meghibásodik, az ép tekercsrendszer a saját áram- és hőkorlátjáig (felezett maximális nyomatékkal) önállóan is képes fenntartani a kormányrásegítést [[3]](https://www.iso.org/standard/68383.html).
 
 ![5-3. ábra: A mezőorientált szabályozás funkcionális felépítése](<../abrak/figures/chapter2/fig_5_9_foc_cascade_architecture.png>)
 
@@ -73,7 +73,7 @@ i_d^*&=\operatorname{sat}_{[i_{d,\min},i_{d,\max}]}
 \tag{5.95}
 $$
 
-Ha $U_{\mathrm{mag}}\le U_{\mathrm{lim}}$, az FW-korrekció nulla, a munkapont MTPA-n marad. Túllépéskor a pozitív erősítésű PI negatívabb $i_d^*$-t ad, $i_q^*$-t az áramkorláthoz igazítja.
+Ha $U_{\mathrm{mag}}\le U_{\mathrm{lim}}$, az FW-korrekció nulla, a munkapont MTPA-n marad. Túllépéskor a pozitív erősítésű PI-szabályozó negatívabb $i_d^*$-t ad, és $i_q^*$-t az áramkorláthoz igazítja.
 
 **Maximális nyomaték/feszültség (MTPV) határpálya.**
 
@@ -92,7 +92,7 @@ Az $i_{q,\mathrm{MTPV}}=\sqrt{C^2-(\Psi_{\mathrm{PM}}+L_di_{d,\mathrm{MTPV}})^2}
 
 **Az állandó paraméterű és a fluxustérképes munkapontgörbék összevetése.**
 
-Az 5-5. ábra egy motorfél munkapontgörbéit hasonlítja össze állandó paraméterekkel ($L_d=84{,}7\ \mu\text{H}$, $L_q=101{,}1\ \mu\text{H}$, $\Psi_{\mathrm{PM}}=12{,}482\ \text{mWb}$), illetve a telítést és kereszttelítést figyelembe vevő szögátlagolt fluxustérképpel. Mindkét panel $U_{\mathrm{DC}}=28\ \text{V}$, $U_{\mathrm{lim}}\approx14{,}4\ \text{V}$ és $\|\mathbf i_{dq}\|_{\max}=230\ \text{A}$ mellett készült. A térképes modellben a nagy $i_q$-hoz tartozó telítés módosítja a nyomatékkontúrokat és az MTPA/MTPV-pályát. A 230 A-es határkörön motorfelenként kb. 14,3 N m adódik, míg a szabályozó korlátja 12 N m/csatorna.
+Az 5-5. ábra egy motorfél munkapontgörbéit hasonlítja össze állandó paraméterekkel ($L_d=84{,}7\ \mu\text{H}$, $L_q=101{,}1\ \mu\text{H}$, $\Psi_{\mathrm{PM}}=12{,}482\ \text{mWb}$), illetve a telítést és kereszttelítést figyelembe vevő szögátlagolt fluxustérképpel. Mindkét panel $U_{\mathrm{DC}}=28\ \text{V}$, $U_{\mathrm{lim}}\approx14{,}4\ \text{V}$ és $\|\mathbf i_{dq}\|_{\max}=230\ \text{A}$ mellett készült. A térképes modellben a nagy $i_q$-hoz tartozó telítés módosítja a nyomatékkontúrokat és az MTPA/MTPV-pályát. A $230\ \text{A}$-es határkörön motorfelenként mintegy $14{,}3\ \text{N}\,\text{m}$ adódik, míg a szimulációs szabályozó korlátja $12\ \text{N}\,\text{m}$/csatorna ($24\ \text{N}\,\text{m}$ összesen).
 
 ![5-5. ábra: Projektparaméteres állandó modell és szögátlagolt fluxustáblák munkapontgörbéinek összehasonlítása](<../abrak/figures/chapter2/fig_5_10_operating_regions_dq_plane.png>)
 
@@ -117,9 +117,9 @@ A $C_x(s)=K_{p,x}+K_{i,x}/s$ PI-szabályozó erősítéseit úgy választja meg,
 
 Az ideális modell a referenciaáram-lépés végértékének körülbelül 63%-át $t_{cc}$ idő alatt éri el, így a kisebb időállandó gyorsabb áramkövetéssel és nagyobb erősítésekkel jár. A szimulációs $t_{cc}=0{,}45\ \text{ms}$ választásnál $\omega_{\mathrm{bw}}=1/t_{cc}\approx2222\ \text{rad/s}$, vagyis $f_{\mathrm{bw}}=\omega_{\mathrm{bw}}/(2\pi)\approx354\ \text{Hz}$. A tényleges áramhurok válaszát a mintavételi és végrehajtási késleltetés is befolyásolja (5.2.4. alfejezet).
 
-Az 5-2. táblázat az állandó szimulációs és ECU-profilértékeket mutatja. 500 min$^{-1}$ felett az ECU arányos erősítése megfelel az IMC-nek, alatta a nagyobb erősítés gyorsítja az áramfelépülést és segít tartani a HFI-munkapontot.
+Az 5-2. táblázat az állandó szimulációs és ECU-profilértékeket mutatja. $500\ \text{min}^{-1}$ felett az ECU arányos erősítése megfelel az IMC-nek, alatta a nagyobb erősítés gyorsítja az áramfelépülést és segít tartani a HFI-munkapontot.
 
-*5-2. táblázat: A belső áramszabályozó PI-erősítései a szimulációs modellben és a beágyazott ECU-szoftverben.*
+**5-2. táblázat: A belső áramszabályozó PI-erősítései a szimulációs modellben és a beágyazott ECU-szoftverben.**
 
 | Változat / fordulatszám-tartomány | $K_{p,d}$ [$\text{V/A}$] | $K_{p,q}$ [$\text{V/A}$] | $K_i$ [$\text{V/(A\,s)}$] |
 |:---|:---:|:---:|:---:|
@@ -164,7 +164,7 @@ Aktív feszültségkorlátozás idején a PI-szabályozó integrátorának túlt
 
 ### 5.2.4. Moduláció, mintavételi késleltetés és holtidő-kompenzáció
 
-A $100\ \mu\text{s}$-os PWM-periódusban az ADC-átalakítás $51{,}8\ \mu\text{s}$-nál indul, az effektív áramminta időpontja közel $56{,}8\ \mu\text{s}$ (5-6. ábra). A feszültségparancs érvényesüléséig a forgórész továbbfordul, ezért a Park-transzformációhoz az áramminta, az inverz Park-transzformációhoz a feszültség érvényesülésének időpontjára kell előretartani a szöget. Az ECU mindkét szöget a szenzor vagy a megfigyelő szög- és sebességjeléből ($\theta_{e,\mathrm{ctrl}}$, $\omega_{e,\mathrm{ctrl}}$) számítja, állandó villamos szögsebességet feltételezve [[16]](https://doi.org/10.1002/9780470876541):
+A $100\ \mu\text{s}$-os PWM-periódusban az analóg–digitális átalakítás $51{,}8\ \mu\text{s}$-nál indul, az effektív áramminta időpontja közel $56{,}8\ \mu\text{s}$ (5-6. ábra). A feszültségparancs érvényesüléséig a forgórész továbbfordul, ezért a Park-transzformációhoz az áramminta, az inverz Park-transzformációhoz a feszültség érvényesülésének időpontjára kell előretartani a szöget. Az ECU mindkét szöget a szenzor vagy a megfigyelő szög- és sebességjeléből ($\theta_{e,\mathrm{ctrl}}$, $\omega_{e,\mathrm{ctrl}}$) számítja, állandó villamos szögsebességet feltételezve [[16]](https://doi.org/10.1002/9780470876541):
 
 $$
 \theta_{e,i}(k)=W

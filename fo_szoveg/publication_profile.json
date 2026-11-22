@@ -48,7 +48,7 @@
     "8": {
       "words": 9000,
       "display_equations": 45,
-      "figures": 8,
+      "figures": 9,
       "tables": 3,
       "target_pages": 16
     },
@@ -56,13 +56,13 @@
       "words": 13500,
       "display_equations": 15,
       "figures": 17,
-      "tables": 12,
+      "tables": 13,
       "target_pages": 26
     },
     "10": {
       "words": 4700,
       "display_equations": 0,
-      "figures": 11,
+      "figures": 10,
       "tables": 8,
       "target_pages": 12
     }

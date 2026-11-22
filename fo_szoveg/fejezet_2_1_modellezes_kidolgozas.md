@@ -1,6 +1,6 @@
 # 5. IPMSM motor modellezése és mezőorientált szabályozása
 
-A szenzor nélküli helyzetbecslő és az áramszabályozó tervezéséhez olyan matematikai motormodellre van szükség, amely a nyomatékképzést, az alapharmonikus feszültségegyensúlyt és a nagyfrekvenciás gerjesztésre adott kisjelű áramválaszt egységes keretben írja le. A fejezet első része (5.1. alfejezet) a vizsgált kéttekercselésű belső állandómágneses szinkronmotor (IPMSM) fizikai felépítéséből kiindulva vezeti le az álló és a forgórészhez rögzített koordináta-rendszerbeli állapotegyenleteket, majd a mágneses telítődést a differenciális induktivitásmátrixszal veszi figyelembe. A második rész (5.2. alfejezet) erre a modellre építve ismerteti a hajtás mezőorientált szabályozását (FOC), a munkaponti áramreferencia-képzést és az inverter nemlinearitásainak hatását.
+A szenzor nélküli helyzetbecslő és az áramszabályozó tervezéséhez olyan matematikai motormodellre van szükség, amely a nyomatékképzést, az alapharmonikus feszültségegyensúlyt és a nagyfrekvenciás gerjesztésre adott kisjelű áramválaszt egységes keretben írja le. A fejezet első része (5.1. alfejezet) a vizsgált kéttekercselésű belső állandómágneses szinkronmotor (IPMSM) fizikai felépítéséből kiindulva vezeti le az álló és a forgórészhez rögzített koordinátarendszerbeli állapotegyenleteket, majd a mágneses telítődést a differenciális induktivitásmátrixszal veszi figyelembe. A második rész (5.2. alfejezet) erre a modellre építve ismerteti a hajtás mezőorientált szabályozását (FOC), a munkaponti áramreferencia-képzést és az inverter nemlinearitásainak hatását.
 
 ## 5.1. IPMSM motorok modellezése
 
@@ -18,11 +18,11 @@ Az 5-2. ábrán a kormánykerék és a nyomatékérzékelő nyomatékigénye az 
 
 ![5-2. ábra: Az EPS hajtáslánca és rendszerarchitektúrája](<../abrak/figures/chapter2/fig_5_15_eps_drivetrain_architecture.png>)
 
-*5-2. ábra: Az elektromos szervokormány hajtáslánca. A szaggatott vonal a referenciaként használt szögérzékelőt jelöli.*
+*5-2. ábra: A villamos szervokormány hajtáslánca. A szaggatott vonal a referenciaként használt szögérzékelőt jelöli.*
 
 A modell eredő ellenállása a tekercs-, csatlakozási és félvezető-híd-ellenállást tartalmazza: $R_\Sigma(T)=R_s(T)+R_{\mathrm{csatl}}(T)+R_{\mathrm{FET}}(T)$ (6.2. alfejezet). A hajtás fő adatait az 5-1. táblázat foglalja össze.
 
-*5-1. táblázat: A vizsgált hajtás és a modell főbb adatai.*
+**5-1. táblázat: A vizsgált hajtás és a modell főbb adatai.**
 
 | Adat | Érték |
 |:---|:---|
@@ -31,7 +31,7 @@ A modell eredő ellenállása a tekercs-, csatlakozási és félvezető-híd-ell
 | Közbenső köri feszültség | $28\ \text{V}$ névleges üzemi érték ($24\ \text{V}$-os haszongépjárműves hálózat generátoros üzemi feszültsége), a 9. fejezet $24\ \text{V}$ és $32\ \text{V}$ értékkel vizsgálja az érzékenységet |
 | Áramhatárok (csatornánként) | Névleges (folyamatos) fázisáram: $55\ \text{A}_{\mathrm{eff}}$ ($\|\mathbf i_{dq}\|\approx 77{,}8\ \text{A}$ csúcs), rövid idejű fázisáram: $130\ \text{A}_{\mathrm{eff}}$ ($\|\mathbf i_{dq}\|\approx 183{,}8\ \text{A}$ csúcs), szoftveres $dq$ áramvektor-korlát: $\|\mathbf i_{dq}\|_{\max}=230\ \text{A}$ ($\approx 162{,}6\ \text{A}_{\mathrm{eff}}$) |
 | Fordulatszám-adatok | Névleges (folyamatos): $1245\ \text{min}^{-1}$, csúcsteljesítményhez tartozó: $2040\ \text{min}^{-1}$, maximális: $4000\ \text{min}^{-1}$ |
-| Teljesítmény és nyomatékhatárok (két tekercsrendszer összege) | Névleges (folyamatos): $1{,}25\ \text{kW}$, $9{,}60\ \text{N}\,\text{m}$, rövid idejű csúcs: $4{,}5\ \text{kW}$, $21{,}09\ \text{N}\,\text{m}$, szabályozói nyomatékkorlát: $24\ \text{N}\,\text{m}$ ($12\ \text{N}\,\text{m}$/csatorna) |
+| Teljesítmény és nyomatékhatárok (két tekercsrendszer összege) | Névleges (folyamatos): $1{,}25\ \text{kW}$, $9{,}60\ \text{N}\,\text{m}$, rövid idejű csúcs: $4{,}5\ \text{kW}$, $21{,}09\ \text{N}\,\text{m}$, szabályozói nyomatékkorlát: $24\ \text{N}\,\text{m}$ ($12\ \text{N}\,\text{m}$/csatorna; a próbapadi ECU-kalibrációban $25\ \text{N}\,\text{m}$, 10-1. táblázat) |
 | Permanensmágnes-fluxuskapcsolódás, $\Psi_{\mathrm{PM}}$ |$12{,}482\ \text{mWb}$ (a 6. fejezet azonosított zérus áramú értéke, a tervezési adatlapon $12{,}62\ \text{mWb}$) |
 | Differenciális induktivitások, $L_{dd}, L_{qq}$ | Zérus áramnál $(0\ \text{A},0\ \text{A})$: $L_{dd}=46{,}7\ \mu\text{H}$, $L_{qq}=84{,}1\ \mu\text{H}$ (mágnes által előmágnesezett), mezőgyengítési munkapontban $(-140\ \text{A},0\ \text{A})$: $L_{dd}=84{,}7\ \mu\text{H}$, $L_{qq}=101{,}1\ \mu\text{H}$ |
 | Tehetetlenségi nyomaték, $J_m$ | $0{,}002\ \text{kg}\,\text{m}^2$ (az adatlap $\approx 0{,}0018\ \text{kg}\,\text{m}^2$ értékének kerekítése) |
@@ -47,7 +47,7 @@ $$
 \tag{5.5}
 $$
 
-Az $L_q>L_d$ viszony telítésfüggő, ezért munkapontonként ellenőrizendő. A szaliencia egyrészt reluktancianyomatékot hoz létre, amely az MTPA (5.2.2. alfejezet) alapja, másrészt álló helyzetben is helyzetinformációt ad [[20]](https://doi.org/10.1109/28.703973). A geometria $\theta_e$ és $\theta_e+\pi$ helyzetben azonos, ezért a szaliencia a $d$ tengely irányát adja meg, a két mágneses pólus megkülönböztetéséhez pedig a telítési aszimmetria szolgáltat információt.
+Az $L_q>L_d$ viszony telítésfüggő, ezért munkapontonként ellenőrizendő. A szaliencia egyrészt reluktancianyomatékot hoz létre, amely a maximális nyomaték/áram (MTPA, 5.2.2. alfejezet) vezérlés alapja, másrészt álló helyzetben is helyzetinformációt ad [[20]](https://doi.org/10.1109/28.703973). A geometria $\theta_e$ és $\theta_e+\pi$ helyzetben azonos, ezért a szaliencia a $d$ tengely irányát adja meg, a két mágneses pólus megkülönböztetéséhez pedig a telítési aszimmetria szolgáltat információt.
 
 ### 5.1.2. Koordinátarendszerek és skálázás
 
@@ -70,7 +70,7 @@ A $W(x)$ operátor a szöget a $[0;2\pi)$, a $W_\pi(x)$ a szögkülönbséget a 
 
 ### 5.1.3. Teljes fluxusmodell és áramdinamika
 
-Egy háromfázisú tekercsrendszer állórészi feszültségegyenlete az $\alpha\beta$ koordináta-rendszerben az ohmos feszültségesés és a $\boldsymbol\lambda_{\alpha\beta}$ fluxuskapcsolódás időderiváltjának összege, $\mathbf u_{\alpha\beta}=R_s\mathbf i_{\alpha\beta}+\dot{\boldsymbol\lambda}_{\alpha\beta}$. A (5.17) Park-transzformációt és a $\dot{\mathbf P}(\theta_e)=\omega_e\mathbf P(\theta_e)\mathbf J$ deriváltat alkalmazva a forgó $dq$ rendszer általános feszültségegyenlete [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541):
+Egy háromfázisú tekercsrendszer állórészi feszültségegyenlete az $\alpha\beta$ koordinátarendszerben az ohmos feszültségesés és a $\boldsymbol\lambda_{\alpha\beta}$ fluxuskapcsolódás időderiváltjának összege, $\mathbf u_{\alpha\beta}=R_s\mathbf i_{\alpha\beta}+\dot{\boldsymbol\lambda}_{\alpha\beta}$. A (5.17) Park-transzformációt és a $\dot{\mathbf P}(\theta_e)=\omega_e\mathbf P(\theta_e)\mathbf J$ deriváltat alkalmazva a forgó $dq$ rendszer általános feszültségegyenlete [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541):
 
 $$
 \mathbf u_{dq}
@@ -92,7 +92,7 @@ $$
 \tag{5.31}
 $$
 
-A $h\in\{2,4,6\}$ harmonikus rendek a $\theta_e$ villamos szögre vonatkoznak, az $\mathbf a_h=[a_{d,h},a_{q,h}]^T$ és $\mathbf b_h=[b_{d,h},b_{q,h}]^T$ pedig a koszinuszos és szinuszos fluxusegyütthatók kételemű vektorai, amelyek kísérleti azonosítását a 6.4. alfejezet tárgyalja. Mivel a $dq$ koordináta-rendszer a $+\theta_e$ alapharmonikussal szinkronban forog, az állórészhez kötött térbeli felharmonikusok és fázisaszimmetriák a forgó keretbe transzformálva páros villamos rendű ($2\theta_e, 4\theta_e, 6\theta_e$) fluxushullámzásként jelennek meg [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541), [[98]](https://doi.org/10.1109/TPEL.2021.3084558):
+A $h\in\{2,4,6\}$ harmonikus rendek a $\theta_e$ villamos szögre vonatkoznak, az $\mathbf a_h=[a_{d,h},a_{q,h}]^T$ és $\mathbf b_h=[b_{d,h},b_{q,h}]^T$ pedig a koszinuszos és szinuszos fluxusegyütthatók kételemű vektorai, amelyek kísérleti azonosítását a 6.4. alfejezet tárgyalja. Mivel a $dq$ koordinátarendszer a $+\theta_e$ alapharmonikussal szinkronban forog, az állórészhez kötött térbeli felharmonikusok és fázisaszimmetriák a forgó keretbe transzformálva páros villamos rendű ($2\theta_e, 4\theta_e, 6\theta_e$) fluxushullámzásként jelennek meg [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541), [[98]](https://doi.org/10.1109/TPEL.2021.3084558):
 - **2. rend ($2\theta_e$):** az állórész fázisai közötti ellenállás-, holtidő- vagy áramszenzor-aszimmetriából eredő, $-\theta_e$ irányban forgó (negatív sorrendű) alapharmonikus összetevő a $+\theta_e$ szögű $dq$ rendszerből szemlélve $2\theta_e$ periódussal változik.
 - **4. rend ($4\theta_e$):** a vizsgált duális tekercselésben egyetlen háromfázisú rendszer (ABC vagy UVW) gerjesztésekor az áramok csak egy $180^\circ$-os állórész-szektort foglalnak el, az ebből és a lokális vasmagtelítésből adódó félkerületi aszimmetria hozza létre a $4\theta_e$ komponenst.
 - **6. rend ($6\theta_e$):** a szimmetrikus háromfázisú tekercselés $-5.$ és $+7.$ térbeli felharmonikusa, valamint a 12 állórészhorony és a 8 pólus ($p=4$) mágneses kölcsönhatása egyaránt $6\theta_e$ periódusú fluxus- és induktivitáshullámzást eredményez (a 12 és 8 legkisebb közös többszöröse 24 horonyperiódus mechanikai fordulatonként, azaz $24/p=6$ periódus villamos periódusonként).
@@ -191,7 +191,7 @@ Itt $T_{e,\Sigma}=T_{e,1}+T_{e,2}$ a két tekercsrendszer eredő nyomatéka (azo
 
 Telítődő vasmagban meg kell különböztetni a véges áramhoz tartozó látszólagos (szekáns) induktivitást (például $L_{q,\mathrm{app}}=\lambda_q/i_q$) és a (5.35) differenciális induktivitásmátrixot [[15]](https://doi.org/10.1002/9781118524336), [[62]](https://doi.org/10.1109/TMAG.2008.2001419). A szekáns induktivitás az origótól a munkapontig vett átlagos meredekséget adja meg, míg az áramdinamikát és a nagyfrekvenciás áramválaszt a fluxus–áram jelleggörbe munkaponti érintője, vagyis a differenciális induktivitás határozza meg. Konzervatív (veszteségmentes) mágneses mezőben a koenergia kétszeres deriváltjainak egyezése miatt a két kereszttag egyenlő ($L_{dq}=L_{qd}$) [[39]](https://doi.org/10.1109/TIA.2003.816538). A passzív kisjelű energiatárolás és az áramdinamikai egyenlet invertálhatóságának feltétele, hogy a szimmetrikus induktivitásmátrix pozitív definit legyen ($L_{dd}>0$ és $L_{dd}L_{qq}-L_{dq}^2>0$). Kísérletileg mért fluxustérképeken az $L_{dq}$ és $L_{qd}$ között az ohmos feszültségesés és az inverter feszültséghibájának pontatlansága miatt látszólagos aszimmetria léphet fel, amelyet a 6.6. és a 8.1.2. alfejezet elemez.
 
-**Inverter holtidő.**
+**Inverter-holtidő.**
 
 Az egy hídághoz tartozó két kapcsoló egyidejű vezetésének megakadályozására a komplementer vezérlőjelek közé holtidőt ($t_d$) iktatnak [[26]](https://doi.org/10.1109/63.486169). Ennek ideje alatt a fázisáram előjele dönti el, melyik sínre záródik a hídág kimenete, ezért a PWM-periódusra átlagolt hídágfeszültség eltér a parancsolttól:
 
@@ -227,7 +227,7 @@ $$
 \tag{5.84}
 $$
 
-Az $\mathbf L_{\alpha\beta,0}^{-1}$ mátrix $2\theta_e$ szerinti irányfüggése miatt az áramnövekmény a mágneses tengely helyzetéről ad információt. Kereszttelítődés esetén a kisebb sajátértékhez tartozó főtengely a geometriai $d$-tengelyhez képest $\psi_{\min}=-\varphi_\Delta$ szöggel fordul el modulo $\pi$, ahol $\varphi_\Delta=\tfrac12\operatorname{atan2}(2L_{dq},L_{qq}-L_{dd})$ a kompenzáló forgatás szöge (7.4. és 8.1.2. alfejezet) [[23]](https://doi.org/10.1109/TIA.2006.882646), [[92]](https://doi.org/10.1109/TEC.2021.3093361). Közel izotróp munkapontban ($L_\Delta\approx 0$, $L_{dq}\approx 0$) a válasz szögérzékenysége gyenge. A kilohertzes választ a vaslemez örvényáramai [[31]](https://doi.org/10.1109/TIA.2008.921380), az inverter holtideje és a mintavétel időzítése [[33]](https://doi.org/10.1109/TIA.2005.844411) is alakítja. A 7–8. fejezet ezeket a hatásokat a HFI jelútján tárgyalja.
+Az $\mathbf L_{\alpha\beta,0}^{-1}$ mátrix $2\theta_e$ szerinti irányfüggése miatt az áramnövekmény a mágneses tengely helyzetéről ad információt. Kereszttelítődés esetén a kisebb sajátértékhez tartozó főtengely a geometriai $d$ tengelyhez képest $\psi_{\min}=-\varphi_\Delta$ szöggel fordul el modulo $\pi$, ahol $\varphi_\Delta=\tfrac12\operatorname{atan2}(2L_{dq},L_{qq}-L_{dd})$ a kompenzáló forgatás szöge (7.4. és 8.1.2. alfejezet) [[23]](https://doi.org/10.1109/TIA.2006.882646), [[92]](https://doi.org/10.1109/TEC.2021.3093361). Közel izotróp munkapontban ($L_\Delta\approx 0$, $L_{dq}\approx 0$) a válasz szögérzékenysége gyenge. A kilohertzes választ a vaslemez örvényáramai [[31]](https://doi.org/10.1109/TIA.2008.921380), az inverter holtideje és a mintavétel időzítése [[33]](https://doi.org/10.1109/TIA.2005.844411) is alakítja. A 7–8. fejezet ezeket a hatásokat a HFI jelútján tárgyalja.
 
 ### Hivatkozott szakirodalom
 
