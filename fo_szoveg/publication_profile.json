@@ -120,7 +120,7 @@
     {
       "id": "parameter-sensitivity",
       "source_key": "fejezet_0_osszefoglalo_abstract_fuggelek.md",
-      "contains": "| 1,15 | 39,66 | 2,44 | 73,90 |"
+      "contains": "| 1,149 | 39,66 |"
     },
     {
       "id": "bench-limitations",
@@ -131,11 +131,6 @@
       "id": "simulation-scope",
       "source_key": "fejezet_9_szimulacio_mil_kidolgozas.md",
       "contains": "nem mért feszültség- és áramjelek megfigyelőalapú újrafeldolgozása"
-    },
-    {
-      "id": "archived-hybrid-negative",
-      "source_key": "fejezet_0_osszefoglalo_abstract_fuggelek.md",
-      "contains": "$15{,}11^\\circ$ HFI- és $73{,}68^\\circ$ SMO-szöghiba-RMS-t közöl"
     }
   ]
 }

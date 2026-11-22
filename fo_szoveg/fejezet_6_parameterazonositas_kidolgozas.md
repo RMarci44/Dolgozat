@@ -137,7 +137,7 @@ $$
 
 A zérus korrekció külön ága elkerüli a nullával osztást. A megvalósításban $\gamma=0{,}05$, $\eta=0{,}5$ és $\Delta\lambda_{\max}=\Psi_{\mathrm{PM}}/10\approx 1{,}26\ \text{mWb}$.
 
-Az átlagfluxus korrekciója munkapontonként legfeljebb $200$ iterációt végez, $0{,}25\ \text{A}$ elfogadási küszöbbel. Egy módosítás után $50$ gyors megszakítási ciklus ($5{,}0\ \text{ms}$) áll rendelkezésre az áram beállására. A részletes leállási feltételeket a 12.7.6. alfejezet ismerteti.
+Az átlagfluxus korrekciója munkapontonként legfeljebb $200$ iterációt végez, $0{,}25\ \text{A}$ elfogadási küszöbbel. Egy módosítás után $50$ gyors megszakítási ciklus ($5{,}0\ \text{ms}$) áll rendelkezésre az áram beállására. A részletes leállási feltételeket a 12.3.1. alfejezet ismerteti.
 
 A korrekció eredményét a 6.2. alfejezetben meghatározott ellenállás pontossága is befolyásolja. Az ellenállás hibája megváltoztatja a számított ohmos feszültségesést, ezt az azonosítás részben a fluxusbecslés módosításával egyenlíti ki. A $\delta R=R_{\text{valós}}-R_{\mathrm{modell}}$ ellenálláshiba és a $\delta\boldsymbol\lambda=\boldsymbol\lambda_{\text{valós}}-\hat{\boldsymbol\lambda}$ fluxuseltérés között az állandósult feszültségegyensúly alapján:
 
@@ -343,7 +343,7 @@ Az alfejezet két lépésben mutatja be az azonosítás eredményeit. Először 
 
 **Egy munkapont kétlépcsős azonosításának mérési igazolása.** A 6-4. ábra a 6.3. és 6.4. alfejezet eljárását egy nemzérus munkapontban mutatja ($\omega_e=418{,}9\ \text{rad/s}$). Az átlagfluxus-fázis (a–b panel) tíz, egyenként egy villamos periódusnyi ($15{,}0\ \text{ms}$) ablakból áll: kezdő állapot, hat elfogadott Gauss–Newton-lépés, a hetedik iteráció teljes és felezett lépésközű próbája, végül a legjobb becslés visszaállítása. Az átlagos áramhiba normája a kezdeti $15{,}91\ \text{A}$-ről a hatodik iteráció legjobb ablakában $3{,}80\ \text{A}$-re csökken, miközben a $d$ irányú fluxus $13{,}24\to 12{,}67\ \text{mWb}$-re ($-4{,}3\ \%$), a $q$ irányú $2{,}05\to 2{,}16\ \text{mWb}$-re módosul. A hetedik iteráció próbái ($5{,}10$ és $4{,}73\ \text{A}$) már nem csökkentik tovább a hibát, ezért a lépésfelezéses megállási szabály a hatodik becslést rögzíti ($\hat{\bar{\boldsymbol\lambda}}=(12{,}669,\ 2{,}156)\ \text{mWb}$). A fekete görbe utolsó pontja a visszaállított becslés új kiértékelése a harmonikus fázis első, három periódusos ablakában ($4{,}77\ \text{A}$).
 
-Két teljes, egyenként $220$ munkapontos átlagfluxus-illesztési futásban ($1000$ és $1500\ \text{min}^{-1}$) a pontonkénti áramhiba kezdeti és végső mediánja $8{,}23\ \text{A}$, illetve $5{,}87\ \text{A}$ volt. A pontok $97\%$-a a hibacsökkenés leállási feltételével zárult, ezért a konvergáltnak minősített pontok darabszáma az iteráció lezárását jellemzi (12.7.6. alfejezet). A munkapontonkénti hibaváltozást a bejárás sorrendjében a 12-16. ábra mutatja.
+Két teljes, egyenként $220$ munkapontos átlagfluxus-illesztési futásban ($1000$ és $1500\ \text{min}^{-1}$) a pontonkénti áramhiba kezdeti és végső mediánja $8{,}23\ \text{A}$, illetve $5{,}87\ \text{A}$ volt. A pontok $97\%$-a a hibacsökkenés leállási feltételével zárult, ezért a konvergáltnak minősített pontok darabszáma az iteráció lezárását jellemzi (12.3.1. alfejezet, 12-3. táblázat). A munkapontonkénti hibaváltozást a bejárás sorrendjében a 12-1. ábra mutatja.
 
 A következő eredmények az egy munkaponton végzett, kétlépcsős vizsgálat harmonikus fázisához tartoznak.
 
