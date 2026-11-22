@@ -42,9 +42,12 @@ A feszültséghatár elérésekor az FW PI-szabályozó negatív $\Delta i_{d,\m
 A $T_s=100\ \mu\text{s}$ periódusú belső áramhurokban a $d$ és $q$ tengelyű $e_x=i_x^*-i_x$ ($x\in\{d,q\}$) áramhibát diszkrét, inkrementális PI-szabályozó dolgozza fel:
 
 $$
+\begin{gathered}
 u_{x,\mathrm{PI}}(k)=u_{x,\mathrm{PI}}(k-1)
 +K_{p,x}[e_x(k)-e_x(k-1)]
-+K_{i,x}T_se_x(k),\qquad x\in\{d,q\}.
++K_{i,x}T_se_x(k),\\
+ x\in\{d,q\}.
+\end{gathered}
 \tag{2.15}
 $$
 
@@ -64,11 +67,12 @@ A belső modellen alapuló (IMC) hangolás $K_{i,x}/K_{p,x}=R_s/L_{xx}$ pólus�
 A $100\ \mu\text{s}$-os PWM-periódusban az analóg–digitális átalakítás $51{,}8\ \mu\text{s}$-nál indul, az effektív áramminta időpontja közel $56{,}8\ \mu\text{s}$ (2-5. ábra). A feszültségparancs érvényesüléséig a forgórész továbbfordul, ezért a Park-transzformációhoz az áramminta, az inverz Park-transzformációhoz a feszültség érvényesülésének időpontjára kell előretartani a szöget. Az ECU mindkét szöget a szenzor vagy a megfigyelő szög- és sebességjeléből ($\theta_{e,\mathrm{ctrl}}$, $\omega_{e,\mathrm{ctrl}}$) számítja, állandó villamos szögsebességet feltételezve [[16]](https://doi.org/10.1002/9780470876541):
 
 $$
+\begin{gathered}
 \theta_{e,i}(k)=W
-[\theta_{e,\mathrm{ctrl}}(k)+\omega_{e,\mathrm{ctrl}}(k)\tau_i],
-\qquad
+[\theta_{e,\mathrm{ctrl}}(k)+\omega_{e,\mathrm{ctrl}}(k)\tau_i],\\
 \theta_{e,u}(k)=W
 [\theta_{e,\mathrm{ctrl}}(k)+\omega_{e,\mathrm{ctrl}}(k)\tau_u].
+\end{gathered}
 \tag{2.16}
 $$
 

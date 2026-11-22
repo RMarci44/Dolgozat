@@ -54,10 +54,11 @@ A kiinduló változat $R_s^r=3{,}75\ \text{m}\Omega$ megfigyelői ellenállása 
 A kis sebességű becslőág a becsült $\hat d$-tengelyen négyütemes ($s_k\in\{+1,+1,-1,-1\}$, $2{,}5\ \text{kHz}$) négyszöghullámú feszültséget injektál [[71]](https://doi.org/10.1109/TIA.2011.2126552). Mivel az áramszabályozó a korrigált és kevert $\hat\theta_M$ szöget használja, a belső $\hat\theta_H$ irányú feszültségvektor a (2.2) forgatással kerül át, miközben az áramszabályozó feszültségkerete $1{,}5U_{\mathrm{inj}}$ értékkel csökken. A $0$, $1$ és $3$ időindexű árammintákból képzett hárommintás demoduláció [[120]](https://doi.org/10.1109/ISIE45552.2021.9576246) aluláteresztő szűrő nélkül oltja ki mind az egyenáramú munkapontot, mind a lineáris alapáram-rámpát (időzítés és köztes levezetés: F.3.4. alfejezet, F-5. ábra):
 
 $$
+\begin{gathered}
 \Delta\mathbf i_{\alpha\beta}
-=\frac32\mathbf i_1-\mathbf i_0-\frac12\mathbf i_3,
-\qquad
+=\frac32\mathbf i_1-\mathbf i_0-\frac12\mathbf i_3,\\
 H_{\mathrm{dem}}(z)=-\frac12+\frac32 z^{-2}-z^{-3}=-\frac12(1-z^{-1})^2(1+2z^{-1}).
+\end{gathered}
 \tag{4.2}
 $$
 
@@ -121,9 +122,11 @@ $$
 $$
 
 $$
-\phi(s_k)=\frac{k_s s_k}{1+|k_s s_k|},\qquad
-z_{k+1}=z_k+T_s K_{2,k}\phi(s_k),\qquad
+\begin{gathered}
+\phi(s_k)=\frac{k_s s_k}{1+|k_s s_k|},\\
+z_{k+1}=z_k+T_s K_{2,k}\phi(s_k),\\
 \hat e_{k+1}=K_1\sqrt{|s_k|}\phi(s_k)+z_{k+1}.
+\end{gathered}
 \tag{4.9}
 $$
 

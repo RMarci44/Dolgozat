@@ -7,14 +7,17 @@ A kiinduló helyzetbecslő egyszerűsített mágneses modellje (4. fejezet) kis 
 A 2.1.3. alfejezetben bevezetett motorleírásban a forgórészhez kötött fluxuskapcsolódás a szögátlagolt alapfelületből és a $\mathcal H=\{2,4,6\}$ rendű térbeli felharmonikusokból épül fel:
 
 $$
+\begin{gathered}
 \boldsymbol\lambda_{dq}(\mathbf i_{dq},\theta_e)
 =\bar{\boldsymbol\lambda}(\mathbf i_{dq})
-+\sum_{h\in\mathcal H}
+\\
+{}+\sum_{h\in\mathcal H}
 \left[
 \mathbf a_h(\mathbf i_{dq})\cos(h\theta_e)
 +\mathbf b_h(\mathbf i_{dq})\sin(h\theta_e)
 \right],
 \qquad \mathcal H=\{2,4,6\},
+\end{gathered}
 \tag{3.1}
 $$
 
@@ -41,11 +44,11 @@ A tárolórács az egyik háromfázisú tekercsrendszer amplitúdóinvariáns $d
 **Klímakamrás ellenállásmérés és hőmérsékletfüggés.** A motor fázisellenállása mindössze néhány milliohm, ezért a négyvezetékes (Kelvin) vonali ellenállásmérés Gossen Metrawatt METRAHIT IM XTRA műszerrel ($200\ \text{mA}$, $30\ \text{m}\Omega$ tartomány, elrendezés: F-2. ábra, F.3.2. alfejezet) készült [[15]](https://doi.org/10.1002/9781118524336), [[60]](https://doi.org/10.1109/TPEL.2018.2856589). Két motor mindkét tekercsrendszerén ($12$ fázis) $-40\,{}^\circ\text{C}$, $22\,{}^\circ\text{C}$ és $85\,{}^\circ\text{C}$ hőmérsékleten rögzített vonali adatokból (F-3. táblázat) lineáris illesztéssel adódik a szoftverben használt névleges fázisellenállás ($R^2=0{,}9985$, 3-1. ábra):
 
 $$
-R_s(T)=R_{s,22}+\beta_s(T-22\,{}^\circ\text{C}),
-\qquad
-R_{s,22}=6{,}43\ \text{m}\Omega,
-\qquad
+\begin{gathered}
+R_s(T)=R_{s,22}+\beta_s(T-22\,{}^\circ\text{C}),\\
+R_{s,22}=6{,}43\ \text{m}\Omega,\\
 \beta_s=22{,}4\ \mu\Omega/\text{K}.
+\end{gathered}
 \tag{3.3}
 $$
 

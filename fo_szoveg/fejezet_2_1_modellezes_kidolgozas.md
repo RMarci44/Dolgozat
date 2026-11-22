@@ -161,11 +161,14 @@ Az áram előjelváltásai miatt a $dq$ rendszerben hatodik rendű feszültségh
 Álló helyzetben és kis fordulatszámon a rotorhelyzet nagyfrekvenciás feszültséginjektálással ($\mathbf u_{\alpha\beta,h}$) becsülhető [[20]](https://doi.org/10.1109/28.703973). Szimmetrikus $\mathbf L_{dq}$ mátrix ($L_{dq}=L_{qd}$) esetén a (2.2) hasonlósági forgatás $2\theta_e$-vel változó állórészi mátrixot ad [[23]](https://doi.org/10.1109/TIA.2006.882646):
 
 $$
+\begin{gathered}
 \mathbf L_{\alpha\beta}(\mathbf i_{dq},\theta_e)
 =\mathbf P(\theta_e)\mathbf L_{dq}\mathbf P^T(\theta_e)
 =L_\Sigma\mathbf I
 +L_\Delta\begin{bmatrix}\cos2\theta_e&\sin2\theta_e\\\sin2\theta_e&-\cos2\theta_e\end{bmatrix}
-+L_{dq}\begin{bmatrix}-\sin2\theta_e&\cos2\theta_e\\\cos2\theta_e&\sin2\theta_e\end{bmatrix},
+\\
+{}+L_{dq}\begin{bmatrix}-\sin2\theta_e&\cos2\theta_e\\\cos2\theta_e&\sin2\theta_e\end{bmatrix},
+\end{gathered}
 \tag{2.11}
 $$
 

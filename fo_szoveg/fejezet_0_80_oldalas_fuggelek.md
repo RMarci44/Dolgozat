@@ -150,12 +150,15 @@ A rövidítések első előfordulásukkor a főszövegben is ki vannak fejtve. A
 **A teljes fluxustérkép és a differenciális induktivitásmátrix kiegészítő alakjai.** A 2.1.3. alfejezetben bevezetett forgórendszerbeli fluxuskapcsolódás a szögátlagolt alapfelületből ($\bar{\boldsymbol\lambda}(\mathbf i_{dq})$) és az áramfüggő térbeli felharmonikusokból ($h\in\{2,4,6\}$) áll össze [[15]](https://doi.org/10.1002/9781118524336), [[98]](https://doi.org/10.1109/TPEL.2021.3084558):
 
 $$
+\begin{gathered}
 \boldsymbol\lambda_{dq}(\mathbf i_{dq},\theta_e)
 =\bar{\boldsymbol\lambda}(\mathbf i_{dq})
-+\sum_{h\in\mathcal H}
+\\
+{}+\sum_{h\in\mathcal H}
 \left[\mathbf a_h(\mathbf i_{dq})\cos(h\theta_e)
 +\mathbf b_h(\mathbf i_{dq})\sin(h\theta_e)\right],
 \qquad \mathcal H=\{2,4,6\}.
+\end{gathered}
 \tag{F.1}
 $$
 
@@ -316,9 +319,12 @@ $$
 Az (F.10) egyenletet $(\omega_e\mathbf J)^{-1}$-gyel balról szorozva és az (F.11)–(F.14) összefüggéseket behelyettesítve:
 
 $$
+\begin{gathered}
 \mathbf U_{c,h}\cos(h\theta_e)+\mathbf U_{s,h}\sin(h\theta_e)
 =\mathbf S^{-1}\bigl[\mathbf e_{c,h}\cos(h\theta_e)+\mathbf e_{s,h}\sin(h\theta_e)\bigr]
-+h\mathbf J^{-1}\mathbf L_{dq}\bigl[-\mathbf e_{c,h}\sin(h\theta_e)+\mathbf e_{s,h}\cos(h\theta_e)\bigr].
+\\
+{}+h\mathbf J^{-1}\mathbf L_{dq}\bigl[-\mathbf e_{c,h}\sin(h\theta_e)+\mathbf e_{s,h}\cos(h\theta_e)\bigr].
+\end{gathered}
 \tag{F.15}
 $$
 
@@ -513,29 +519,31 @@ $$
 A kiterjesztett indukált feszültségmodell (EEMF) [[22]](https://doi.org/10.1109/TIE.2003.809391) mindkét áramderivált együtthatójaként $L_d$-t használja az $\omega_e L_d i_d=\omega_e L_q i_d+\omega_e(L_d-L_q)i_d$ és $L_q\dot i_q=L_d\dot i_q-(L_d-L_q)\dot i_q$ felbontással:
 
 $$
+\begin{gathered}
 \begin{bmatrix}u_d\\u_q\end{bmatrix}
 =\begin{bmatrix}R_s&-\omega_e L_q\\\omega_e L_q&R_s\end{bmatrix}
 \begin{bmatrix}i_d\\i_q\end{bmatrix}
 +L_d\begin{bmatrix}\dot i_d\\\dot i_q\end{bmatrix}
-+\begin{bmatrix}0\\E_{\mathrm{ext}}\end{bmatrix},
-\qquad
++\begin{bmatrix}0\\E_{\mathrm{ext}}\end{bmatrix},\\
 E_{\mathrm{ext}}=\omega_e\bigl[\Psi_{\mathrm{PM}}+(L_d-L_q)i_d\bigr]-(L_d-L_q)\dot i_q.
+\end{gathered}
 \tag{F.27}
 $$
 
 Az állórészi rendszerre áttérve ($\mathbf P(\theta_e)\dot{\mathbf i}_{dq}=\dot{\mathbf i}_{\alpha\beta}-\omega_e\mathbf J\mathbf i_{\alpha\beta}$) a $q$-irányú $E_{\mathrm{ext}}$ a helyzetinformációt hordozó $\mathbf e_{\alpha\beta}$ vektorrá alakul [[22]](https://doi.org/10.1109/TIE.2003.809391), amelyre a (4.6) megfigyelő épül:
 
 $$
+\begin{gathered}
 \mathbf u_{\alpha\beta}
 =R_s\mathbf i_{\alpha\beta}
 +L_d\dot{\mathbf i}_{\alpha\beta}
 -\omega_e(L_d-L_q)\mathbf J\mathbf i_{\alpha\beta}
-+\mathbf e_{\alpha\beta},
-\qquad
++\mathbf e_{\alpha\beta},\\
 \mathbf e_{\alpha\beta}=\mathbf P(\theta_e)
 \begin{bmatrix}0\\E_{\mathrm{ext}}\end{bmatrix}
 =E_{\mathrm{ext}}
 \begin{bmatrix}-\sin\theta_e\\\cos\theta_e\end{bmatrix}.
+\end{gathered}
 \tag{F.28}
 $$
 
@@ -642,7 +650,8 @@ KOORDINATOR_LEPES()
     HFI-befogás:
       ha pólus kész és konvergált → HFI-követés
     HFI-követés, Átváltási előtöltés, Újrazárás:
-      nem megerősített polaritás vagy nem konvergált → Újrazárás
+      nem megerősített polaritás vagy nem konvergált
+        → Újrazárás
       |ω| ≥ ω_high (400 min⁻¹)
         és konvergált HFI → SMO-befogás / SMO-követés
     SMO-ágú állapot: |ω| < ω_low (300 min⁻¹)
@@ -651,7 +660,9 @@ KOORDINATOR_LEPES()
       elvetés, θ_pred visszaállítása:
       ha |ω| ≤ 1200 min⁻¹ → Újrazárás (7 ciklus HFI-előtöltés)
       ha |ω| > 1200 min⁻¹ → SMO_ELOTOLTES(), SMO-befogás
+```
 
+```
 HFI_LEPES()
   // A_eff = 2,5 V, majd 5,0 V
   u_vivő = A_eff · s[k mod 4]
@@ -660,22 +671,33 @@ HFI_LEPES()
     u_d = −1,75 V (k_pol = 4..11)           // 16 ciklus
   m = (i_0 − 3·i_1 + 3·i_2 − i_3) / 4
   θ_0 = W(θ_pred − 1,5·ω·T_s), θ± = θ_0 ± 5°
-  p± = előrejelzés: átlagos LUT(i_dq,±) + közös H6(i_dq,0, 6θ_0)
+  p± = előrejelzés: átlagos LUT(i_dq,±)
+       + közös H6(i_dq,0, 6θ_0)
   s±, J± = legkisebb négyzetes illesztés (m, p±)
   ha S ≤ S_min = 0,12 rad⁻¹: e = 0
   ha kezdeti behúzás és 0,5·(J− + J+) > 3,5·J_lock:
-    θ ← W(θ ± 45°), v = 0, a = 0            // q-tengelyi kiléptetés
-  (θ, ω) = harmadrendű PLL (w_dyn irányváltási erősítéssel, 20 ciklus kapu)
+    θ ← W(θ ± 45°), v = 0, a = 0
+    // q-tengelyi kiléptetés
+  (θ, ω) = harmadrendű PLL (w_dyn irányváltási erősítéssel,
+                           20 ciklus kapu)
+```
 
+```
 SMO_LEPES()
   θ_c = W(θ + 0,5·ω·T_s), i_dq és 0,25-tel csillapított di_dq/dt
   χ = ω · T_s / 2
   z_r = (I − χJ)⁻¹ (I + χJ) z               // Cayley
-  átadási cikluson: i_bar = 0,5·(i_0 + i_2), u_bar = 0,5·(u_1,2 + u_3,4)
-  Δu = u_bar − (L/T_s)(i_bar − i_hat) − 0,5·R_s(i_bar + i_hat) − z_r
-  (L/T_s + 0,5·R_s·I + K_2·T_s/ε·I) e_i^(0) = Δu            // kezdőlépés
-  [L/T_s + 0,5·R_s·I + diag(f')] (e_i − e_i^(0)) = maradék  // 1× Newton
-  z, v_obs frissítése, (θ, ω) = fázisdetektor (θ_c ± 0,33°) + PI-PLL
+  átadási cikluson:
+    i_bar = 0,5·(i_0 + i_2)
+    u_bar = 0,5·(u_1,2 + u_3,4)
+  Δu = u_bar − (L/T_s)(i_bar − i_hat)
+       − 0,5·R_s(i_bar + i_hat) − z_r
+  (L/T_s + 0,5·R_s·I + K_2·T_s/ε·I) e_i^(0) = Δu
+  // kezdőlépés
+  [L/T_s + 0,5·R_s·I + diag(f')] (e_i − e_i^(0)) = maradék
+  // 1× Newton
+  z, v_obs frissítése, (θ, ω) = fázisdetektor (θ_c ± 0,33°)
+                               + PI-PLL
 ```
 
 A pszeudokód nem tartalmazza a hibakezelést, azt az 5.5.2. alfejezet írja le.
@@ -717,12 +739,13 @@ $$
 Az (5.3) szerinti szimmetrizált mátrix főiránya ($\theta_{\mathrm{p}}$), a két tagból álló $\alpha_{\mathrm{kal}}$ forgatási szög és az ebből számított, hasonlósági transzformációval kalibrált $\bar{\mathbf L}_{dq,\mathrm{obs}}$ mátrix:
 
 $$
+\begin{gathered}
 \theta_{\mathrm{p}}(\mathbf L)
-=\frac{1}{2}\operatorname{atan2}\bigl(L_{dq}+L_{qd},\ L_{dd}-L_{qq}\bigr),
-\qquad
+=\frac{1}{2}\operatorname{atan2}\bigl(L_{dq}+L_{qd},\ L_{dd}-L_{qq}\bigr),\\
 \alpha_{\mathrm{kal}}(i_d,i_q)
 =\alpha_{\mathrm{kis}}\bigl(I_{\mathrm{mag}},i_q\bigr)
 +\alpha_{\mathrm{nagy}}\bigl(I_{\mathrm{mag}},i_q\bigr),
+\end{gathered}
 \tag{F.35}
 $$
 
@@ -740,11 +763,12 @@ $$
 A hatodik rendű differenciális induktivitásjárulékok előforgatott tagjaiból ($\tilde{\mathbf H}_{A6},\tilde{\mathbf H}_{B6}$) a próbapadi maradék hullámokra illesztett amplitúdóskálázás ($g_6\in[0{,}65;1{,}20]$) és fáziseltolás ($\phi_6$, legfeljebb $-30^\circ$) alakítja ki az (5.4) táblatagjait [[121]](https://doi.org/10.1109/TIE.2014.2327590):
 
 $$
+\begin{gathered}
 \mathbf H_{A6,\mathrm{kal}}
-=g_6(i_d)\bigl(\tilde{\mathbf H}_{A6}\cos\phi_6-\tilde{\mathbf H}_{B6}\sin\phi_6\bigr),
-\qquad
+=g_6(i_d)\bigl(\tilde{\mathbf H}_{A6}\cos\phi_6-\tilde{\mathbf H}_{B6}\sin\phi_6\bigr),\\
 \mathbf H_{B6,\mathrm{kal}}
 =g_6(i_d)\bigl(\tilde{\mathbf H}_{A6}\sin\phi_6+\tilde{\mathbf H}_{B6}\cos\phi_6\bigr).
+\end{gathered}
 \tag{F.37}
 $$
 
@@ -769,13 +793,15 @@ $$
 ahol $U_{\mathrm{inj,eff}}=2{,}5\ \text{V}$ az indítási $k=0,1$ lépésekben, majd $U_{\mathrm{inj}}=5{,}0\ \text{V}$. A négymintás ablak felezőpontjához képzett $\theta_0$ középszög és a $\pm\delta$ jelöltszögek, valamint a háromintervallumos $\Delta\mathbf i_{\alpha\beta,m}$ válaszokból az (5.11) szűrővel egyenértékű súlyozással képzett $\mathbf p_\pm$ prediktált áramválasz [[62]](https://doi.org/10.1109/TMAG.2008.2001419), [[71]](https://doi.org/10.1109/TIA.2011.2126552), [[115]](https://doi.org/10.1109/TIA.2013.2293000):
 
 $$
+\begin{gathered}
 \theta_0=W\bigl(\theta_{\mathrm{pred}}-1{,}5\,\hat\omega_e T_s\bigr),
-\qquad
+\\
 \theta_-=\theta_0-\delta,
 \qquad
 \theta_+=\theta_0+\delta,
 \qquad
 \delta=5{,}0^\circ,
+\end{gathered}
 \tag{F.39}
 $$
 
@@ -844,25 +870,25 @@ $$
 Az (5.21) nemlineáris implicit egyenlet megoldásához a szoftver rögzített műveletszámmal először a zérus hiba körüli lineáris meredekséggel ($\mathbf f(\mathbf e_i)\approx\frac{K_2 T_s}{\varepsilon}\mathbf e_i$) meghatározza az $\mathbf e_i^{(0)}$ kezdőbecslést, majd egyetlen Newton–Raphson-lépéssel pontosítja azt:
 
 $$
-\begin{aligned}
-\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I+\frac{K_2 T_s}{\varepsilon}\mathbf I\right)\mathbf e_i^{(0)}&=\Delta\mathbf u,\\[4pt]
-\left[\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I+\operatorname{diag}\!\bigl(f'(e_{i,\alpha}^{(0)}),\ f'(e_{i,\beta}^{(0)})\bigr)\right]\bigl(\mathbf e_i-\mathbf e_i^{(0)}\bigr)&=\Delta\mathbf u-\mathbf f\bigl(\mathbf e_i^{(0)}\bigr)\\
-&\quad-\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I\right)\mathbf e_i^{(0)}.
-\end{aligned}
+\begin{gathered}
+\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I+\frac{K_2 T_s}{\varepsilon}\mathbf I\right)\mathbf e_i^{(0)}=\Delta\mathbf u,\\[4pt]
+\left[\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I+\operatorname{diag}\!\bigl(f'(e_{i,\alpha}^{(0)}),\ f'(e_{i,\beta}^{(0)})\bigr)\right]\bigl(\mathbf e_i-\mathbf e_i^{(0)}\bigr)=\\{} \Delta\mathbf u-\mathbf f\bigl(\mathbf e_i^{(0)}\bigr)\\
+{}-\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I\right)\mathbf e_i^{(0)}.
+\end{gathered}
 \tag{F.45}
 $$
 
 HFI üzemmód alatt a koordinátor a legutóbbi négy minta átlagából, keresőtábla-hívás és Newton-lépés nélkül tölti elő az SMO állapotait, a négymintás ablak $1{,}5\,T_s$-os középponti késleltetését pedig a $\chi_{\mathrm{init}}=0{,}75\,\hat\omega_e^+ T_s$ fél szöggel végzett (5.20) Cayley-előforgatással kompenzálja:
 
 $$
-\begin{aligned}
-\hat{\mathbf i}&=\frac{1}{4}\sum_{j=0}^3\mathbf i_j,
-&\qquad
-\mathbf z&=\bigl(\mathbf I-\chi_{\mathrm{init}}\mathbf J\bigr)^{-1}\bigl(\mathbf I+\chi_{\mathrm{init}}\mathbf J\bigr)\!\left(\frac{1}{4}\sum_{j=0}^3\mathbf u_j-R_s\hat{\mathbf i}\right),\\
-\theta_{\mathrm{SMO}}&=\hat\theta_e^+,
-&\qquad
-\xi_{\omega,\mathrm{SMO}}&=\operatorname{sat}_{\omega_{\mathrm{S,max}}}(\hat\omega_e^+).
-\end{aligned}
+\begin{gathered}
+\hat{\mathbf i}=\frac{1}{4}\sum_{j=0}^3\mathbf i_j,
+\\
+\mathbf z=\bigl(\mathbf I-\chi_{\mathrm{init}}\mathbf J\bigr)^{-1}\bigl(\mathbf I+\chi_{\mathrm{init}}\mathbf J\bigr)\!\left(\frac{1}{4}\sum_{j=0}^3\mathbf u_j-R_s\hat{\mathbf i}\right),\\
+\theta_{\mathrm{SMO}}=\hat\theta_e^+,
+\\
+\xi_{\omega,\mathrm{SMO}}=\operatorname{sat}_{\omega_{\mathrm{S,max}}}(\hat\omega_e^+).
+\end{gathered}
 \tag{F.46}
 $$
 

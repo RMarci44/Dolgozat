@@ -33,6 +33,7 @@ A $T_s=100\ \mu\text{s}$ lépésközű megvalósítás a 2.1.2. alfejezet $W$ é
 A (2.3) és (2.5) állórészi feszültségegyenletben a fluxuskapcsolódás forgási tagja $\omega_e\mathbf J\boldsymbol\lambda_{dq}$. A megfigyelő ezt a $90^\circ$-kal elforgatott fluxusvektort $\boldsymbol\lambda^\perp=\mathbf J\boldsymbol\lambda_{dq}$ alakban tárolja. A 3. fejezetben azonosított keresőtáblák az $\mathbf i_{dq}=[i_d,i_q]^T$ áramvektor függvényében, $18\times27$ rácsponton ($i_d\in[-260;+80]\ \text{A}$, $i_q\in[-260;+260]\ \text{A}$, $20\ \text{A}$ lépésközzel) adják meg a forgási fluxuskomponenseket és a differenciális induktivitásmátrix elemeit:
 
 $$
+\begin{gathered}
 \boldsymbol\lambda^\perp(\mathbf i_{dq},\theta)=
 \begin{bmatrix}
 \lambda^\perp_d\\
@@ -42,14 +43,14 @@ $$
 \begin{bmatrix}
 -\lambda_q(\mathbf i_{dq},\theta)\\
 \lambda_d(\mathbf i_{dq},\theta)
-\end{bmatrix},
-\qquad
+\end{bmatrix},\\
 \mathbf L_{dq}(\mathbf i_{dq},\theta)=
 \begin{bmatrix}
 L_{dd} & L_{dq}\\
 L_{qd} & L_{qq}
 \end{bmatrix}
 =\frac{\partial(\lambda_d,\lambda_q)}{\partial(i_d,i_q)}.
+\end{gathered}
 \tag{5.2}
 $$
 
@@ -87,10 +88,14 @@ A 3.4. alfejezetben azonosított $h\in\{2,4,6\}$ térbeli felharmonikus rendek k
 Az átlagos és a hatodik rendű tagok összegéből a megfigyelő szögfüggő differenciális induktivitásmátrixa bármely $\theta_e$ villamos szögnél:
 
 $$
+\begin{gathered}
 \mathbf L_{dq,\mathrm{obs}}(\mathbf i_{dq},\theta_e)
 =\bar{\mathbf L}_{dq,\mathrm{obs}}(\mathbf i_{dq})
-+\mathbf H_{A6,\mathrm{kal}}(\mathbf i_{dq})\cos(6\theta_e)
-+\mathbf H_{B6,\mathrm{kal}}(\mathbf i_{dq})\sin(6\theta_e),
+\\
+{}+\mathbf H_{A6,\mathrm{kal}}(\mathbf i_{dq})\cos(6\theta_e)
+\\
+{}+\mathbf H_{B6,\mathrm{kal}}(\mathbf i_{dq})\sin(6\theta_e),
+\end{gathered}
 \tag{5.4}
 $$
 
@@ -183,7 +188,7 @@ $$
 u_{d,\mathrm{pol}}[k_{\mathrm{pol}}]=
 \begin{cases}
 +0{,}35\,U_{\mathrm{inj}}=+1{,}75\ \text{V}, & k_{\mathrm{pol}}\in\{0,1,2,3\}\cup\{12,13,14,15\},\\[4pt]
--0{,}35\,U_{\mathrm{inj}}=-1{,}75\ \text{V}, & k_{\mathrm{pol}}\in\{4,5,6,7,8,9,10,11\}.
+-0{,}35\,U_{\mathrm{inj}}=-1{,}75\ \text{V}, & k_{\mathrm{pol}}\in\{4,\ldots,11\}.
 \end{cases}
 \tag{5.10}
 $$
@@ -207,11 +212,9 @@ A prediktor mindhárom $100\ \mu\text{s}$-os szakaszon ($\mathbf i_m\to\mathbf i
 
 $$
 \begin{aligned}
-\mathbf i_{dq,m}&=\mathbf P^T(\theta_{\mathrm{H},m})\bar{\mathbf i}_m,
-\qquad
-\mathbf u_{dq,m}=\mathbf P^T(\theta_{\mathrm{H},m})\bar{\mathbf u}_m,
-\qquad
-\Delta\mathbf i_m=\mathbf i_{dq,m}-\bar{\mathbf i}_{dq,\pm},\\
+\mathbf i_{dq,m}&=\mathbf P^T(\theta_{\mathrm{H},m})\bar{\mathbf i}_m,\\
+\mathbf u_{dq,m}&=\mathbf P^T(\theta_{\mathrm{H},m})\bar{\mathbf u}_m,\\
+\Delta\mathbf i_m&=\mathbf i_{dq,m}-\bar{\mathbf i}_{dq,\pm},\\
 \boldsymbol\lambda^\perp_m
 &=\boldsymbol\lambda^\perp+\mathbf J\mathbf L_{dq,\mathrm{obs}}\Delta\mathbf i_m,\\
 \dot{\mathbf i}_{dq,m}
@@ -268,11 +271,11 @@ A pólusmegerősítés üzemmódváltás után is érvényes marad, amíg a konv
 A harmadrendű fáziszárt hurok az $e_{\mathrm H}$ hibajel alapján három állapotot frissít. Az (5.15) egyenletben az $a$ gyorsulás módosítja a $\xi_\omega$ sebességállapotot, a frissített sebesség pedig továbbvezeti a $\hat\theta_e$ becsült szöget. A $K_P e_{\mathrm H}$ tag közvetlenül a szöget korrigálja.
 
 $$
-a^+=a+K_A e_{\mathrm H}T_s,
-\qquad
-\xi_\omega^+=\xi_\omega+(K_I e_{\mathrm H}+a)T_s,
-\qquad
+\begin{gathered}
+a^+=a+K_A e_{\mathrm H}T_s,\\
+\xi_\omega^+=\xi_\omega+(K_I e_{\mathrm H}+a)T_s,\\
 \hat\theta_e^+=W\!\left[\hat\theta_e+(\xi_\omega^++K_P e_{\mathrm H})T_s\right].
+\end{gathered}
 \tag{5.15}
 $$
 
@@ -366,9 +369,10 @@ $$
 **3. Az $\mathbf e_i$ áramhiba meghatározása implicit feszültségmérlegből.** A $T_s$ lépés végi $\hat{\mathbf i}^+=\bar{\mathbf i}+\mathbf e_i$ helyettesítéssel a trapézszabállyal felírt feszültségmérleg közvetlenül $\mathbf e_i$-re rendezhető, ahol $\Delta\mathbf u$ a nulla hiba melletti feszültségmaradék [[103]](https://doi.org/10.1109/VSS.2018.8460395):
 
 $$
-\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I\right)\mathbf e_i+\mathbf f(\mathbf e_i)=\Delta\mathbf u,
-\qquad
+\begin{gathered}
+\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I\right)\mathbf e_i+\mathbf f(\mathbf e_i)=\Delta\mathbf u,\\
 \Delta\mathbf u=\bar{\mathbf u}-\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}(\bar{\mathbf i}-\hat{\mathbf i})-\frac{1}{2}R_s(\bar{\mathbf i}+\hat{\mathbf i})-\mathbf z_r.
+\end{gathered}
 \tag{5.21}
 $$
 
@@ -413,11 +417,11 @@ Az 5-6. ábra (a) panelje az $\alpha\beta$ feszültségsíkban mutatja a $\mathb
 A radiánban megadott $e_{\mathrm{S}}$ szöghibából a szögkövető fáziszárt hurok (PI-szabályozó és szögintegrátor) állítja elő a frissített $\hat\theta_e^+$ szög- és $\hat\omega_e^+$ sebességbecslést [[78]](https://doi.org/10.1109/41.824128), [[113]](https://doi.org/10.1109/TIE.2024.3423441):
 
 $$
-\xi_\omega^+=\operatorname{sat}_{\omega_{\mathrm{S,max}}}\!\bigl(\xi_\omega+K_{I,\mathrm{S}}\,e_{\mathrm{S}} T_s\bigr),
-\qquad
-\omega_{\mathrm{int}}^+=\operatorname{sat}_{\omega_{\mathrm{S,max}}}\!\bigl(\xi_\omega^++K_{P,\mathrm{S}}\,e_{\mathrm{S}}\bigr),
-\qquad
+\begin{gathered}
+\xi_\omega^+=\operatorname{sat}_{\omega_{\mathrm{S,max}}}\!\bigl(\xi_\omega+K_{I,\mathrm{S}}\,e_{\mathrm{S}} T_s\bigr),\\
+\omega_{\mathrm{int}}^+=\operatorname{sat}_{\omega_{\mathrm{S,max}}}\!\bigl(\xi_\omega^++K_{P,\mathrm{S}}\,e_{\mathrm{S}}\bigr),\\
 \hat\theta_e^+=W\bigl(\hat\theta_e+\omega_{\mathrm{int}}^+ T_s\bigr).
+\end{gathered}
 \tag{5.24}
 $$
 
@@ -430,9 +434,10 @@ A hangolt paraméterek $K_{P,\mathrm{S}}=209\ \text{s}^{-1}$, $K_{I,\mathrm{S}}=
 Az 5-7. ábrán látható koordinátor egyetlen $100\ \mu\text{s}$-os ciklusban csak az aktív megfigyelőág keresőtáblás számítását futtatja, míg az inaktív ág kizárólag a belső állapotait frissíti, így a processzorterhelés és az átváltási tranziens is kicsi marad [[79]](https://doi.org/10.1109/TIE.2006.870867), [[87]](https://doi.org/10.3390/electronics15163526), [[96]](https://doi.org/10.1109/TPEL.2022.3151769). A két ág közötti váltást $p=4$ póluspár mellett $300\ \text{min}^{-1}$ és $400\ \text{min}^{-1}$ fordulatszámnak megfelelő villamos szögsebesség-hiszterézis vezérli:
 
 $$
-\omega_{\mathrm{low}}=125{,}66\ \text{rad/s}\ (300\ \text{min}^{-1}),
-\qquad
+\begin{gathered}
+\omega_{\mathrm{low}}=125{,}66\ \text{rad/s}\ (300\ \text{min}^{-1}),\\
 \omega_{\mathrm{high}}=167{,}55\ \text{rad/s}\ (400\ \text{min}^{-1}).
+\end{gathered}
 \tag{5.25}
 $$
 
