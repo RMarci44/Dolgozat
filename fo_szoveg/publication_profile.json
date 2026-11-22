@@ -6,61 +6,61 @@
   "maximum_main_pages": 81,
   "maximum_pre_appendix_pages": 89,
   "target_main_pages": 80,
-  "numbering": "publication-sequential",
-  "chapter_numbering": "template",
+  "numbering": "preserve",
+  "chapter_numbering": "preserve",
   "citation_numbering": "first-appearance",
   "typography": "gpk-single",
-  "table_layout": "content-weighted-10pt",
+  "table_layout": "content-weighted-9.5pt",
   "citation_identity_docx": {
     "path": "Dolgozat\\C9BUSV_diplomamunka_reszletes.docx",
     "sha256": "a38d365640d10dc1ac1f848e58a97c0847901ab0ed101399bcb6f84f0417eafb"
   },
   "bibliography_page_allowance": 2,
   "budgets": {
-    "4": {
+    "1": {
       "words": 1050,
       "display_equations": 0,
       "figures": 0,
       "tables": 1,
       "target_pages": 2
     },
-    "5": {
+    "2": {
       "words": 3350,
       "display_equations": 25,
       "figures": 6,
       "tables": 4,
       "target_pages": 9
     },
-    "6": {
+    "3": {
       "words": 3300,
       "display_equations": 24,
       "figures": 7,
       "tables": 3,
       "target_pages": 5
     },
-    "7": {
+    "4": {
       "words": 4750,
       "display_equations": 19,
       "figures": 3,
       "tables": 3,
       "target_pages": 8
     },
-    "8": {
+    "5": {
       "words": 9000,
       "display_equations": 45,
       "figures": 9,
       "tables": 3,
       "target_pages": 16
     },
-    "9": {
+    "6": {
       "words": 13500,
       "display_equations": 15,
       "figures": 17,
       "tables": 13,
       "target_pages": 26
     },
-    "10": {
-      "words": 4700,
+    "7": {
+      "words": 4985,
       "display_equations": 0,
       "figures": 10,
       "tables": 8,
