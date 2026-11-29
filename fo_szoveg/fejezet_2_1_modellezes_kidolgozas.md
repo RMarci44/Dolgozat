@@ -1,6 +1,6 @@
 # 2. IPMSM motor modellezése és mezőorientált szabályozása
 
-A szenzor nélküli helyzetbecslő és az áramszabályozó tervezéséhez olyan matematikai motormodellre van szükség, amely a nyomatékképzést, az alapharmonikus feszültségegyensúlyt és a nagyfrekvenciás gerjesztésre adott kisjelű áramválaszt egységes keretben írja le. A fejezet első része (2.1. alfejezet) a vizsgált kéttekercselésű belső állandómágneses szinkronmotor (IPMSM) fizikai felépítéséből kiindulva vezeti le az álló és a forgórészhez rögzített koordinátarendszerbeli állapotegyenleteket, majd a mágneses telítődést a differenciális induktivitásmátrixszal veszi figyelembe. A második rész (2.2. alfejezet) erre a modellre építve ismerteti a hajtás mezőorientált szabályozását (FOC), a munkaponti áramreferencia-képzést és az inverter nemlinearitásainak hatását.
+A szenzor nélküli helyzetbecslő és az áramszabályozó tervezéséhez olyan matematikai motormodellre van szükség, amely a nyomatékképzést, az alapharmonikus feszültségegyensúlyt és a nagyfrekvenciás gerjesztésre adott kisjelű áramválaszt egyaránt leírja. A vizsgált belső állandómágneses szinkronmotornak (IPMSM) két háromfázisú tekercsrendszere van (angolul *dual three-phase*, a továbbiakban kéttekercselésű motor). A 2.1. alfejezet a motor felépítéséből vezeti le az állórészhez és a forgórészhez rögzített koordinátarendszerben érvényes állapotegyenleteket. A mágneses telítődés hatását a differenciális induktivitásmátrix írja le. A második rész (2.2. alfejezet) erre a modellre építve ismerteti a hajtás mezőorientált szabályozását (FOC), a munkaponti áramreferencia-képzést és az inverter nemlinearitásainak hatását.
 
 ## 2.1. IPMSM motorok modellezése
 
@@ -8,17 +8,23 @@ A belső állandómágneses szinkronmotorokban a forgórészbe süllyesztett má
 
 ### 2.1.1. A vizsgált motor és a modell feltételei
 
-Az EPS-motor modelljében 12 horony, nyolc beágyazott mágnes és $p=4$ póluspár szerepel (2-1. ábra). Az ABC és UVW háromfázisú tekercsrendszer külön invertert kap, egymással szemközti, $180^\circ$-os mechanikai szektorban helyezkedik el, nyomatékuk a közös forgórészen összeadódik. Közös hornyok hiányában a villamos modell egy rendszerre készül, a szektorok közötti szórt csatolás elhanyagolásával.
+Az EPS-motor modelljében 12 horony, nyolc beágyazott mágnes és $p=4$ póluspár szerepel (2-1. ábra). Az ABC ($H1$) és az UVW ($H2$) háromfázisú tekercsrendszert külön inverter táplálja. A két tekercsrendszer egy-egy $180^\circ$-os, egymással szemközti mechanikai szektort foglal el. Nyomatékuk a közös forgórészen összeadódik. Közös hornyok hiányában a villamos modell egy rendszerre készül, a szektorok közötti szórt csatolás elhanyagolásával.
 
 ![2-1. ábra: Az EPS-motor keresztmetszete](<../abrak/figures/chapter2/fig_2_1b_eps_motor_cross_section.png>)
 
 *2-1. ábra: A vizsgált motor geometriai modellje. A nyilak a mágnesek mágnesezési irányát jelölik.*
 
-A 2-2. ábrán a kormánykerék és a nyomatékérzékelő nyomatékigénye az elektronikus vezérlőegységhez (ECU) jut. Az ECU futtatja a mezőorientált szabályozást és a szenzor nélküli becslőt. A kétrendszerű inverter $28\ \text{V}$-ról táplálja a motort, amely a kormányáttételen keresztül fejti ki nyomatékát. Az Infineon TLE5014SP16D szögadó szenzor nélküli üzemben csak diagnosztikai referencia (jellemzői: 7.1.2. alfejezet).
+A 2-2. ábrán látható hajtásban a nyomatékérzékelő a vezető által a kormánykerékre kifejtett nyomatékról ad jelet az elektronikus vezérlőegységnek (ECU). Az ECU futtatja a mezőorientált szabályozást és a szenzor nélküli becslőt. A kéttekercselésű inverter $28\ \text{V}$-ról táplálja a motort, amely a kormányáttételen keresztül fejti ki nyomatékát. Az Infineon TLE5014SP16D szögadó szenzor nélküli üzemben csak diagnosztikai referencia (jellemzői: 7.1.2. alfejezet).
 
 ![2-2. ábra: Az EPS hajtáslánca és rendszerarchitektúrája](<../abrak/figures/chapter2/fig_5_15_eps_drivetrain_architecture.png>)
 
 *2-2. ábra: A villamos szervokormány hajtáslánca. A szaggatott vonal a referenciaként használt szögérzékelőt jelöli.*
+
+A $2\times3$ fázisú inverter villamos topológiáját a 2-3. ábra szemlélteti. Közös $28\ \text{V}$-os közbenső köri sínről és kondenzátorról két független, hatkapcsolós háromfázisú MOSFET-híd táplálja a csillagba kötött ABC ($H1$) és UVW ($H2$) tekercsrendszereket. A két csillagpont ($N_1$ és $N_2$) villamosan elszigetelt egymástól, mindkét hídkimeneten önálló fázisáram-mérés működik, így egycsatornás hiba esetén az ép tekercsrendszer tovább üzemeltethető.
+
+![2-3. ábra: A 2×3 fázisú inverter és a két csillagba kötött tekercsrendszer topológiája](<../abrak/figures/chapter2/fig_2_3_dual_three_phase_inverter_topology.png>)
+
+*2-3. ábra: A két független háromfázisú MOSFET-híd és az elszigetelt csillagpontú ABC ($H1$), illetve UVW ($H2$) tekercsrendszerek villamos topológiája.*
 
 A modell eredő ellenállása a tekercs-, csatlakozási és félvezető-híd-ellenállást tartalmazza: $R_\Sigma(T)=R_s(T)+R_{\mathrm{csatl}}(T)+R_{\mathrm{FET}}(T)$ (3.2. alfejezet). A hajtás fő adatait a 2-1. táblázat foglalja össze.
 
@@ -51,7 +57,7 @@ Az $L_q>L_d$ viszony telítésfüggő, ezért munkapontonként ellenőrizendő. 
 
 ### 2.1.2. Koordinátarendszerek és skálázás
 
-Az amplitúdóinvariáns Clarke-transzformáció a $120^\circ$-kal eltolt $a,b,c$ mennyiségeket az állórészi, ortogonális $\alpha\beta$ rendszerbe képezi. Szimmetrikus, zérussorrend nélküli áramra ($i_a+i_b+i_c=0$): $i_\alpha=\tfrac23(i_a-\tfrac12i_b-\tfrac12i_c)=i_a$, $i_\beta=\tfrac1{\sqrt3}(i_b-i_c)$. A Park-transzformáció az $\alpha\beta$ rendszert a forgórész $\theta_e=p\theta_m$ villamos szögével forgó $dq$ rendszerbe viszi, ahol az állandósult szinuszos mennyiségek állandó komponensekké válnak:
+Az amplitúdóinvariáns Clarke-transzformáció egy háromfázisú tekercsrendszerre vonatkozik. Az $a,b,c$ fázisok a $H1$, az $u,v,w$ fázisok a $H2$ tekercsrendszerhez tartoznak. A transzformáció a $120^\circ$-kal eltolt fázismennyiségeket az állórészi, ortogonális $\alpha\beta$ rendszerbe képezi. Szimmetrikus, zérussorrend nélküli áramra ($i_a+i_b+i_c=0$): $i_\alpha=\tfrac23(i_a-\tfrac12i_b-\tfrac12i_c)=i_a$, $i_\beta=\tfrac1{\sqrt3}(i_b-i_c)$. A Park-transzformáció az $\alpha\beta$ rendszert a forgórész $\theta_e=p\theta_m$ villamos szögével forgó $dq$ rendszerbe viszi, ahol az állandósult szinuszos mennyiségek állandó komponensekké válnak:
 
 $$
 \mathbf P(\theta_e)=
@@ -80,7 +86,7 @@ $$
 \tag{2.3}
 $$
 
-A telítődés és kereszttelítődés az átlagfluxust ($\bar{\boldsymbol\lambda}(\mathbf i_{dq})$) az áram nemlineáris függvényévé teszi, amelyre a fázisaszimmetriából ($2\theta_e$), az egytekercses gerjesztés félkerületi aszimmetriájából ($4\theta_e$) és a $12$ horony / $8$ pólus kölcsönhatásából ($6\theta_e$) eredő páros rendű térbeli fluxus-felharmonikusok ($h\in\{2,4,6\}$, 3.4. alfejezet, teljes felírás: F.3.1. alfejezet) rakódnak [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541), [[98]](https://doi.org/10.1109/TPEL.2021.3084558). A fluxus időderiváltját a láncszabály $\dot{\boldsymbol\lambda}_{dq}=\mathbf L_{dq}\dot{\mathbf i}_{dq}+\omega_e(\partial\boldsymbol\lambda_{dq}/\partial\theta_e)$ alakban bontja fel, ahol $\mathbf L_{dq}$ a $2\times2$-es differenciális induktivitásmátrix:
+A telítődés és a kereszttelítődés miatt az átlagfluxus ($\bar{\boldsymbol\lambda}(\mathbf i_{dq})$) nemlineárisan függ az áramtól. Erre páros rendű térbeli fluxus-felharmonikusok rakódnak. Forrásuk a fázisaszimmetria ($2\theta_e$), az egytekercses gerjesztés félkerületi aszimmetriája ($4\theta_e$), valamint a $12$ horony és a $8$ pólus kölcsönhatása ($6\theta_e$). A $h\in\{2,4,6\}$ rendű összetevőket a 3.4. alfejezet tárgyalja, a teljes kifejezést az F.3.1. alfejezet adja meg [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541), [[98]](https://doi.org/10.1109/TPEL.2021.3084558). A fluxus időderiváltját a láncszabály $\dot{\boldsymbol\lambda}_{dq}=\mathbf L_{dq}\dot{\mathbf i}_{dq}+\omega_e(\partial\boldsymbol\lambda_{dq}/\partial\theta_e)$ alakban bontja fel, ahol $\mathbf L_{dq}$ a $2\times2$-es differenciális induktivitásmátrix:
 
 $$
 \mathbf L_{dq}=
@@ -143,7 +149,7 @@ Az első tag az $i_q$-val arányos mágnesnyomaték, a második a reluktancianyo
 
 ### 2.1.5. Mágneses telítődés és inverter-nemlinearitások
 
-Telítődő vasmagban a látszólagos (szekáns) induktivitástól ($L_{q,\mathrm{app}}=\lambda_q/i_q$) elválik a (2.4) differenciális induktivitásmátrix [[15]](https://doi.org/10.1002/9781118524336), [[62]](https://doi.org/10.1109/TMAG.2008.2001419). Konzervatív mezőben a mátrix szimmetrikus ($L_{dq}=L_{qd}$) [[39]](https://doi.org/10.1109/TIA.2003.816538) és pozitív definit ($L_{dd}>0$, $L_{dd}L_{qq}-L_{dq}^2>0$), a kísérleti térképekben mutatkozó látszólagos aszimmetria az ellenállás- és inverterhibára utal (3.6. és 5.1.2. alfejezet).
+Telítődő vasmagban a látszólagos (szekáns) induktivitástól ($L_{q,\mathrm{app}}=\lambda_q/i_q$) elválik a (2.4) differenciális induktivitásmátrix [[15]](https://doi.org/10.1002/9781118524336), [[62]](https://doi.org/10.1109/TMAG.2008.2001419). Konzervatív mezőben a mátrix szimmetrikus ($L_{dq}=L_{qd}$) [[39]](https://doi.org/10.1109/TIA.2003.816538) és pozitív definit ($L_{dd}>0$, $L_{dd}L_{qq}-L_{dq}^2>0$). A kísérleti térképeken mutatkozó látszólagos aszimmetria az ellenállás- és inverterhibára utal (3.6. és 5.1.2. alfejezet).
 
 A komplementer hídági kapcsolók közötti $t_d$ holtidő [[26]](https://doi.org/10.1109/63.486169) a fázisáram előjelétől függő átlagos feszültséghibát okoz ($d_{dt}=t_d/T_{\mathrm{PWM}}$):
 

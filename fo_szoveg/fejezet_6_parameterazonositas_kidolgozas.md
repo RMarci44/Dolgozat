@@ -1,6 +1,6 @@
 # 3. Automatikus motorparaméter- és fluxusazonosítás
 
-A kiinduló helyzetbecslő egyszerűsített mágneses modellje (4. fejezet) kis áramok környezetében használható. A fejezet a nagyáramú telítődés és kereszttelítődés leírásához szükséges áram- és szögfüggő fluxustérkép kísérleti azonosítását mutatja be. A mért adatokra az áramszabályozás feszültség-előrecsatolása (2.2.3. alfejezet) és a továbbfejlesztett helyzetbecslő (5. fejezet) egyaránt épít.
+A kiinduló helyzetbecslő egyszerűsített mágneses modellje (4. fejezet) kis áramoknál használható. A fejezet a nagyáramú telítődés és kereszttelítődés leírásához szükséges áram- és szögfüggő fluxustérkép kísérleti azonosítását mutatja be. A mért adatokra az áramszabályozás feszültség-előrecsatolása (2.2.3. alfejezet) és a továbbfejlesztett helyzetbecslő (5. fejezet) egyaránt épít.
 
 ## 3.1. Mérési elv és feltételek
 
@@ -31,11 +31,11 @@ $$
 \tag{3.2}
 $$
 
-Egy adott $(i_d,i_q)$ munkapontban tehát két átlagfluxus-komponenst ($\bar\lambda_d,\bar\lambda_q$) és rendenként négy (összesen tizenkét) felharmonikus Fourier-együtthatót kell kísérletileg meghatározni. Mivel a (3.1) fluxus a kapocsfeszültségből a (2.3) állórészi feszültségegyenlet szerint az ohmos feszültségesés levonásával és a maradék feszültség integrálásával állítható elő, az azonosítás három egymásra épülő lépésből áll: először klímakamrás mérés határozza meg a fázisellenállást és annak hőmérsékletfüggését, majd külső hajtással forgatott motor üresjárási feszültségéből ellenőrizhető a zérus áramú $\Psi_{\mathrm{PM}}$ alapfluxus (3.2. alfejezet), végül fordulatszámot tartó próbapadon történik a terhelésfüggő átlagos és harmonikus fluxustáblák azonosítása (3.3–3.4. alfejezet).
+Egy adott $(i_d,i_q)$ munkapontban tehát két átlagfluxus-komponenst ($\bar\lambda_d,\bar\lambda_q$) és rendenként négy (összesen tizenkét) felharmonikus Fourier-együtthatót kell kísérletileg meghatározni. A (2.3) állórészi feszültségegyenlet szerint a (3.1) fluxus meghatározásához a kapocsfeszültségből le kell vonni az ohmos feszültségesést, majd a különbséget integrálni kell. Ezért az első lépés a fázisellenállás és hőmérsékletfüggésének klímakamrás mérése. Ezután a külső hajtással forgatott motor üresjárási feszültségéből ellenőrizhető a zérus áramhoz tartozó $\Psi_{\mathrm{PM}}$ alapfluxus (3.2. alfejezet). Végül a terhelésfüggő átlagos és harmonikus fluxustáblákat állandó fordulatszámon végzett próbapadi mérésekből lehet azonosítani (3.3–3.4. alfejezet).
 
 A fluxustérképes kísérleti módszerekben a munkapont-előállítás és a kiértékelés feszültségmodellje egyaránt meghatározó [[60]](https://doi.org/10.1109/TPEL.2018.2856589). Az állórész-ellenállás bizonytalansága és az inverter nemlinearitása közvetlenül torzítja a visszaszámított fluxust [[65]](https://doi.org/10.1109/TII.2017.2722470), ezért az IPMSM-azonosítási eljárások a telítődés és a térbeli felharmonikusok mellett az inverter feszültséghibáját is kompenzálják [[98]](https://doi.org/10.1109/TPEL.2021.3084558), vagy a géppel együtt azonosítják [[99]](https://doi.org/10.1109/TEC.2023.3263353). Szabadon forgó tengelynél a térkép gyorsítási–fékezési sorozattal is felvehető [[64]](https://doi.org/10.1109/TEC.2017.2704114), [[97]](https://doi.org/10.1109/TIA.2022.3151039), próbapadon azonban a külső terhelőgéppel állandó fordulatszámon tartott mérés [[63]](https://doi.org/10.1109/TIA.2013.2258876) az egyes $(i_d^*,i_q^*)$ rácspontok stacionárius kiértékelésére ad módot.
 
-A terhelőgép állandó fordulatszámot tart, az állandó fordulatszámú mérési módszerhez hasonlóan [[63]](https://doi.org/10.1109/TIA.2013.2258876). Az azonosítás a fluxustérkép aktuális becsléséből ($\hat{\boldsymbol\lambda}_{dq}$) számítja a feszültségparancsot. A feszültségparancs tisztán előrecsatolt, az algoritmus pedig az így kialakuló árameltérés alapján iterációnként módosítja a fluxusbecslést. Az algoritmus először az átlagáramot igazítja a céláramhoz, majd a periodikus hibából a felharmonikus együtthatókat korrigálja a leállási feltételig.
+A vizsgált próbapadon a terhelőgép tartja a méréshez előírt fordulatszámot [[63]](https://doi.org/10.1109/TIA.2013.2258876). Az azonosítás a fluxustérkép aktuális becsléséből ($\hat{\boldsymbol\lambda}_{dq}$) számítja a feszültségparancsot. A parancs tisztán előrecsatolt. Az algoritmus az így kialakuló árameltérés alapján módosítja a fluxusbecslést minden iterációban. Először az átlagáramot igazítja a céláramhoz, majd a periodikus hibából a felharmonikus együtthatókat korrigálja a leállási feltételig.
 
 A tárolórács az egyik háromfázisú tekercsrendszer amplitúdóinvariáns $dq$ koordinátáiban $18\times27$ ($486$) rácspontból áll ($i_d=-260\ldots80\ \text{A}$ és $i_q=-260\ldots260\ \text{A}$, $20\ \text{A}$ lépésközzel), amelyből az áramkorláton belülre eső üzemi tartomány $246$ mért munkapontot tartalmaz. Minden kijelölt rácspontban áramrámpa, állandósult beállás, átlagfluxus-korrekció, majd a $(0\ \text{A},0\ \text{A})$ zérus áramú pont kivételével a térbeli felharmonikusok azonosítása fut le, nagy áramoknál közbeiktatott hűtési szakaszokkal. A $T_s=100\ \mu\text{s}$-os mintavételi periódus és $1000\ \text{min}^{-1}$ fordulatszám ($p=4$) mellett a három villamos periódust átfogó harmonikus kiértékelési ablak hossza $45\ \text{ms}$ ($450$ minta).
 
@@ -68,7 +68,7 @@ $$
 \tag{3.4}
 $$
 
-Két oszcilloszkópos üresjárási sorozat készült: az első differenciálszondás vonali mérése ($250\ldots4500\ \text{min}^{-1}$) $12{,}521\ldots12{,}646\ \text{mWb}$, a kiegészítő konzisztencia-ellenőrzésként szolgáló második sorozat ($8\ldots4400\ \text{min}^{-1}$) $12{,}457\ldots12{,}682\ \text{mWb}$ értéket adott (3-2. ábra). Az automatikus azonosítás zérus áramú referenciaértéke ($\bar\lambda_d=12{,}482\ \text{mWb}$, $\bar\lambda_q=0{,}065\ \text{mWb}$) hőmérsékletkorrekció nélkül is $0{,}43\%$ és $1{,}53\%$ távolságon belül esik a két sorozat $1000\ \text{min}^{-1}$-ig vett átlagától ($12{,}535$, illetve $12{,}673\ \text{mWb}$), valamint $1{,}1\%$-ra a gyártói adatlap $12{,}62\ \text{mWb}$-es értékétől.
+Itt $E_{1,\mathrm{LL,pk}}$ és $E_{1,\mathrm{LL,rms}}$ a mért vonali üresjárási feszültség alapharmonikusának csúcs-, illetve effektív értéke, $n$ pedig a mechanikai fordulatszám ($\text{min}^{-1}$). Két oszcilloszkópos üresjárási sorozat készült: az első differenciálszondás vonali mérése ($250\ldots4500\ \text{min}^{-1}$) $12{,}521\ldots12{,}646\ \text{mWb}$, a kiegészítő konzisztencia-ellenőrzésként szolgáló második sorozat ($8\ldots4400\ \text{min}^{-1}$) $12{,}457\ldots12{,}682\ \text{mWb}$ értéket adott (3-2. ábra). Az automatikus azonosítás zérus áramú referenciaértéke ($\bar\lambda_d=12{,}482\ \text{mWb}$, $\bar\lambda_q=0{,}065\ \text{mWb}$) hőmérsékletkorrekció nélkül is $0{,}43\%$ és $1{,}53\%$ távolságon belül esik a két sorozat $1000\ \text{min}^{-1}$-ig vett átlagától ($12{,}535$, illetve $12{,}673\ \text{mWb}$), valamint $1{,}1\%$-ra a gyártói adatlap $12{,}62\ \text{mWb}$-es értékétől.
 
 ![3-2. ábra: Az üresjárási mérésekből számított alapfluxus](<../abrak/figures/chapter6/fig_6_pm_flux_speed.png>)
 
@@ -85,7 +85,7 @@ $$
 \tag{3.5}
 $$
 
-A céláram és a mért áramátlag $\mathbf e_I=\mathbf i_{dq}^{*}-\bar{\mathbf i}_{dq}$ hibájából az egyes fluxuskomponensek kis perturbálásával kapott $\mathbf S=\partial\bar{\mathbf i}_{dq}/\partial\bar{\boldsymbol\lambda}$ érzékenységi mátrix alapján regularizált Gauss–Newton-lépés [[68]](https://doi.org/10.1007/978-0-387-40065-5_10), majd iránytartó $\Delta\lambda_{\max}$ lépéskorlátozás módosítja a becslést ($\gamma=0{,}05$, $\eta=0{,}5$, $\Delta\lambda_{\max}=\Psi_{\mathrm{PM}}/10\approx 1{,}26\ \text{mWb}$, $0{,}25\ \text{A}$ elfogadási küszöbbel, legfeljebb $200$ iteráción át):
+A céláram és a mért áramátlag különbsége $\mathbf e_I=\mathbf i_{dq}^{*}-\bar{\mathbf i}_{dq}$. Az egyes fluxuskomponensek kis változtatásával meghatározható a $\mathbf S=\partial\bar{\mathbf i}_{dq}/\partial\bar{\boldsymbol\lambda}$ érzékenységi mátrix. Az algoritmus ebből és az áramhibából regularizált Gauss–Newton-lépést számít [[68]](https://doi.org/10.1007/978-0-387-40065-5_10), majd a korrekció nagyságát az irány megtartásával $\Delta\lambda_{\max}$ szerint korlátozza ($\gamma=0{,}05$, $\eta=0{,}5$, $\Delta\lambda_{\max}=\Psi_{\mathrm{PM}}/10\approx 1{,}26\ \text{mWb}$, $0{,}25\ \text{A}$ elfogadási küszöbbel, legfeljebb $200$ iteráción át):
 
 $$
 (\mathbf S^T\mathbf S+\gamma\mathbf I)
@@ -134,7 +134,7 @@ A 3.3. és 3.4. alfejezet eljárása minden kijelölt rácsponton megadja az át
 
 ## 3.6. Eredmények és a modell használhatósága
 
-**Egy munkapont kétlépcsős azonosításának mérési igazolása.** Az $(i_d^*,i_q^*)=(0,+20)\ \text{A}$ munkapontban ($1000\ \text{min}^{-1}$, $31{,}6\,{}^\circ\text{C}$, idősor: F-3. ábra) az átlagfluxus-fázis hat Gauss–Newton-lépés alatt $15{,}91\ \text{A}$-ről $3{,}80\ \text{A}$-re csökkenti az áramhibát ($\hat{\bar{\boldsymbol\lambda}}=(12{,}669,\ 2{,}156)\ \text{mWb}$), majd a nyolc harmonikus iteráció alatt a 2., 4. és 6. rendű együtthatók normája $0{,}216$, $0{,}043$ és $0{,}230\ \text{mWb}$-re épül fel, az illesztett áramhibák pedig a $0{,}075\ \text{A}$-es küszöb alá ($0{,}07$, $0{,}02$ és $0{,}04\ \text{A}$) csökkennek, a periodikus áramhullámzást $0{,}33$ és $0{,}22\ \text{A}$-re mérsékelve. Két teljes, egyenként $220$ pontos átlagfluxus-futásban ($1000$ és $1500\ \text{min}^{-1}$) a kezdeti és végső medián hiba $8{,}23\ \text{A}$-ről $5{,}87\ \text{A}$-re mérséklődött, és a pontok $97\%$-a a hibacsökkenési leállási feltétellel zárult (F.3.3. alfejezet, F-5. táblázat és F-4. ábra).
+**Egy munkapont kétlépcsős azonosításának mérési igazolása.** Az $(i_d^*,i_q^*)=(0,+20)\ \text{A}$ munkapontban ($1000\ \text{min}^{-1}$, $31{,}6\,{}^\circ\text{C}$, idősor: F-3. ábra) az átlagfluxus korrekciója hat Gauss–Newton-lépésben $15{,}91\ \text{A}$-ről $3{,}80\ \text{A}$-re csökkentette az áramhibát ($\hat{\bar{\boldsymbol\lambda}}=(12{,}669,\ 2{,}156)\ \text{mWb}$). A következő nyolc harmonikus iterációban a 2., 4. és 6. rendű együtthatók normája rendre $0{,}216$, $0{,}043$ és $0{,}230\ \text{mWb}$ volt az utolsó lépésben. Az illesztett áramhibák a $0{,}075\ \text{A}$-es küszöb alá csökkentek ($0{,}07$, $0{,}02$ és $0{,}04\ \text{A}$), a periodikus áramhullámzás pedig $0{,}33$ és $0{,}22\ \text{A}$ értékre mérséklődött. Két teljes, egyenként $220$ pontos átlagfluxus-futásban ($1000$ és $1500\ \text{min}^{-1}$) a kezdeti és végső medián hiba $8{,}23\ \text{A}$-ről $5{,}87\ \text{A}$-re mérséklődött, és a pontok $97\%$-a a hibacsökkenési leállási feltétellel zárult (F.3.3. alfejezet, F-5. táblázat és F-4. ábra).
 
 **A teljes fluxustáblák eredményei.** A referencia a II. sorozat $1000\ \text{min}^{-1}$ fordulatszámú ötödik bejárása. A szögátlagolt fluxus $d$ komponense $-6{,}103\ldots15{,}513\ \text{mWb}$, $q$ komponense $-14{,}154\ldots14{,}579\ \text{mWb}$ tartományt fog át (3-3. ábra). A térbeli felharmonikusok közül a $d$ tengelyen a második rend amplitúdója a legnagyobb ($0{,}746\ \text{mWb}$), míg a $q$ tengelyen a hatodik rend dominál ($0{,}902\ \text{mWb}$, 3-4. ábra), amely a nyomatékképző árammal együtt erősödik.
 
@@ -142,9 +142,13 @@ A 3.3. és 3.4. alfejezet eljárása minden kijelölt rácsponton megadja az át
 
 *3-3. ábra: A referencia-bejárás szögátlagolt hossz- ($\bar\lambda_d$) és keresztirányú ($\bar\lambda_q$) fluxuskapcsolódási felületei az $(i_d,i_q)$ áramsíkon.*
 
-![3-4. ábra: A keresztirányú fluxuskapcsolódás térbeli felharmonikus amplitúdói](<../abrak/figures/chapter6/fig_6_harmonic_amplitudes_q.png>)
+![3-4. ábra, felső panelek](<../abrak/figures/chapter6/fig_6_harmonic_amplitudes_q_felso.png>)
 
-*3-4. ábra: A keresztirányú fluxuskapcsolódás ($\lambda_q$) azonosított 2., 4. és 6. villamos szögrendű térbeli felharmonikus amplitúdói az $(i_d,i_q)$ áramsíkon.*
+*3-4. ábra: A keresztirányú fluxuskapcsolódás ($\lambda_q$) felharmonikusai. A 2. és 4. villamos szögrend amplitúdója az $(i_d,i_q)$ áramsíkon.*
+
+![3-4. ábra, alsó panelek](<../abrak/figures/chapter6/fig_6_harmonic_amplitudes_q_also.png>)
+
+*3-4. ábra (folytatás): A 6. villamos szögrend amplitúdója az áramsíkon (balra) és a három felharmonikus az $i_d=0\ \text{A}$ metszetben (jobbra).*
 
 Az ismételhetőséget a két utolsó $1000\ \text{min}^{-1}$-es bejárás eltérései jellemzik. Az átlagfluxus átlagos változása mindössze $51\ \mu\text{Wb}$, a tizenkét harmonikus együtthatóé $18\ \mu\text{Wb}$, a legnagyobb helyi eltérés pedig $284\ \mu\text{Wb}$. Eltérő üzemállapotok között is jó a reprodukálhatóság: a referencia közös pontokon számított effektív értékéhez ($8{,}7\ \text{mWb}$ a $d$, $8{,}1\ \text{mWb}$ a $q$ komponensnél) viszonyítva az I. sorozat $\pm1000\ \text{min}^{-1}$ forgásirány-párjában $1{,}63\%$ ($d$) és $1{,}79\%$ ($q$), a II. sorozat negyedik bejárásának $1500$ és $1000\ \text{min}^{-1}$ fordulatszám-párjában pedig $1{,}73\%$ és $2{,}37\%$ az eltérés. A fennmaradó különbséget a tekercshőmérséklet, az ohmos ellenállás és az inverteres feszültségesés munkaponti változása okozza.
 
@@ -165,7 +169,7 @@ $$
 \tag{3.9}
 $$
 
-A referencia-bejárásban ($\omega_e=419\ \text{rad/s}$) kapott $\delta R_{\mathrm{eq}}=+1{,}18\ \text{m}\Omega$ a két kereszttag eltérésének ellenálláshibára átszámított értéke. A II. sorozat másik fordulatszámán ez a diagnosztikai mutató közel $30\%$-kal eltér, mivel az ellenálláshiba mellett a numerikus deriválás és az inverter nemlinearitása is megjelenik benne. A kétlépcsős azonosítás tehát jól reprodukálhatóan méri fel a mágneses telítődést, a keresztcsatolást és a domináns térbeli felharmonikusokat. Az így nyert alap- és harmonikus fluxustáblák, valamint az invertálható differenciális induktivitásmező közvetlenül beépíthető modellalapot adnak a 4. fejezet korlátelemzéséhez és az 5–7. fejezet pozícióbecslő és felharmonikus-kompenzációs algoritmusaihoz.
+A referencia-bejárásban ($\omega_e=419\ \text{rad/s}$) kapott $\delta R_{\mathrm{eq}}=+1{,}18\ \text{m}\Omega$ a két kereszttag eltérésének ellenálláshibára átszámított értéke. A II. sorozat másik fordulatszámán ez a diagnosztikai mutató közel $30\%$-kal eltér, mivel az ellenálláshiba mellett a numerikus deriválás és az inverter nemlinearitása is megjelenik benne. A kétlépcsős azonosítás az ismételt mérésekben is kimutatta a mágneses telítődést, a keresztcsatolást és a domináns térbeli felharmonikusokat. Az így nyert alap- és harmonikus fluxustáblák, valamint az invertálható differenciális induktivitásmező alapján a 4. fejezet a kiinduló becslő korlátait vizsgálja. Az 5–7. fejezet ugyanezekre az adatokra építi a helyzetbecslést és a felharmonikusok kompenzációját.
 
 ## Irodalomjegyzék
 
