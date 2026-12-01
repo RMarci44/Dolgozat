@@ -178,6 +178,8 @@ J_m\dot\omega_m=T_{e,\Sigma}-T_L-B\omega_m.
 \tag{F.3}
 $$
 
+Az áram szerinti integrál referenciaértéke zérus áramnál nulla minden szögön. Az áramtól független fogazási nyomatékhoz külön $W_0(\theta_e)$ koenergia-tag tartozna, amelyet az (F.2) alak nem tartalmaz.
+
 **A mezőorientált szabályozás két időléptékű felépítése és munkaponti egyenletei.** A 2.2.1. alfejezetben tárgyalt két időléptékű referencia-generáló ($1\ \text{ms}$) és belső áramszabályozó ($100\ \mu\text{s}$) szint funkcionális felépítését az F-1. ábra mutatja.
 
 ![F-1. ábra: A mezőorientált szabályozás funkcionális felépítése](<../abrak/figures/chapter2/fig_5_9_foc_cascade_architecture.png>)
@@ -249,7 +251,7 @@ $$
 
 ![F-2. ábra: A vonali ellenállás négyvezetékes mérésének sematikus elrendezése](<../abrak/figures/chapter6/fig_6_1_kelvin_measurement_schematic.png>)
 
-*F-2. ábra: A vonali ellenállás négyvezetékes (Kelvin) mérésének sematikus elrendezése.*
+*F-2. ábra: A vonali ellenállás négyvezetékes (Kelvin) mérésének sematikus elrendezése. A kijelzőn szereplő $13{,}03\ \text{m}\Omega$ szemléltető érték.*
 
 **F-3. táblázat: A klímakamrás mérés összevont fázisellenállásai és szórása.**
 
@@ -455,7 +457,7 @@ A 4. fejezetben összefoglalt kiinduló hibrid architektúra az azonos kísérle
 | Super-Twisting SMO és $2\theta$-PLL | Kiinduló SMO-ág | A simított másodrendű korrekció mérsékelte a rezgést, a kétszeres szögű detektor pedig irányváltáskor is stabil maradt. | [[76]](https://doi.org/10.1080/00207179308923053), [[118]](https://doi.org/10.3390/en12071225), [[78]](https://doi.org/10.1109/41.824128) |
 | Négyszöghullámú HFI ($\hat d$-tengely, $2{,}5\ \text{kHz}$) | Kiinduló HFI-ág | A négy-/hatütemes vivő és a hárommintás demoduláció külön aluláteresztő szűrő nélkül adta a hibajelet. | [[71]](https://doi.org/10.1109/TIA.2011.2126552), [[80]](https://doi.org/10.1109/TPEL.2016.2569418), [[120]](https://doi.org/10.1109/ISIE45552.2021.9576246) |
 | Fluxustáblás HFI | A dolgozat saját HFI-ága | Utólagos szögtábla helyett közvetlen áramválasz-előrejelzés a teljes $\mathbf L_{dq}$ mátrixból és a 6. felharmonikusból (5.3. alfejezet). | [[92]](https://doi.org/10.1109/TEC.2021.3093361), [[98]](https://doi.org/10.1109/TPEL.2021.3084558) |
-| Fluxustáblás SMO | A dolgozat saját SMO-ága | Redukált EEMF-modell helyett teljes fluxustérképes, holtidő- és $R_\Sigma(T)$-kompenzált megfigyelő (5.4. alfejezet). | [[13]](https://doi.org/10.1109/TPEL.2017.2783920), [[103]](https://doi.org/10.1109/VSS.2018.8460395) |
+| Fluxustáblás SMO | A dolgozat saját SMO-ága | Redukált EEMF-modell helyett szögátlagolt fluxus- és induktivitástáblát használó megfigyelő holtidő-kompenzált feszültségbemenettel és rögzített összevont modell-ellenállással (5.4. alfejezet). | [[13]](https://doi.org/10.1109/TPEL.2017.2783920), [[103]](https://doi.org/10.1109/VSS.2018.8460395) |
 | Hibrid koordinátor | A dolgozat saját állapotgépe | Időalapú áttűnés helyett minőségkapuzott állapotátadás és előtöltés (5.5. alfejezet). | [[86]](https://doi.org/10.3390/electronics11223747), [[96]](https://doi.org/10.1109/TPEL.2022.3151769) |
 
 1. **Első kis sebességű próbálkozás (állórészi $\alpha$ tengelyen pulzáló szinuszos HFI):** A fejlesztés első lépéseként az állórészi $\alpha$ tengely mentén injektált, $800\ \text{Hz}$-es szinuszos feszültséget ($v_{\alpha h}=U_h\cos\omega_h t$, $v_{\beta h}=0$) vizsgálták [[115]](https://doi.org/10.1109/TIA.2013.2293000). A nagyfrekvenciás áramválasz amplitúdója a rotorhelyzet kétszeresével ($2\theta_e$) változott, az $\alpha$-komponensben azonban a hasznos szalienciajelre egy nagy, pozíciótól független átlagos összetevő is rárakódott. A $2\cos\omega_h t$ vivővel végzett szinkron demoduláció után ezt az eltolást külön, nagy időállandójú aluláteresztő szűrővel (LPF) kellett leválasztani a PLL előtt, a mágneses polaritást pedig kis $\hat d$-irányú egyenáram-impulzus hatására fellépő amplitúdóváltozás jelölte ki [[115]](https://doi.org/10.1109/TIA.2013.2293000). A két egymás utáni szűrés $\approx 57\ \text{Hz}$-re szűkítette a PLL sávszélességét, a $800\ \text{Hz}$-es vivő pedig csak $\approx 100\ \text{min}^{-1}$-ig (a $2040\ \text{min}^{-1}$-es csúcsteljesítmény-fordulatszám $\approx 5\%$-áig, illetve az $1245\ \text{min}^{-1}$-es névleges fordulatszám $\approx 8\%$-áig) biztosított tiszta frekvenciaszétválasztást. Próbapadon ($0\ \text{N}\,\text{m}$ és $\pm 6\ \text{N}\,\text{m}$, $\pm 100\ \text{min}^{-1}$) a becslés $\pm 0{,}5\ \text{rad}$ ($\approx\pm 28{,}6^\circ$) szöghibát és terhelésfüggő eltolódást, $1\ \text{N}\,\text{m}$-es és $3\ \text{N}\,\text{m}$-es nyomatéklépcsőknél pedig $-0{,}4\ldots+0{,}2\ \text{rad}$, illetve $-0{,}5\ldots+0{,}25\ \text{rad}$ tranziens kilengést mutatott, így a módszer dinamikája nem bizonyult elegendőnek.
@@ -681,6 +683,11 @@ HFI_LEPES()
     // q-tengelyi kiléptetés
   (θ, ω) = harmadrendű PLL (w_dyn irányváltási erősítéssel,
                            20 ciklus kapu)
+  a 16 ciklusos pólusteszt végén:
+    η_pol = (E_+d − E_−d) / (E_+d + E_−d)
+    ha η_pol < −0,004·b: θ ← W(θ + π)
+    egyébként a pólusirány marad
+    pólus megerősítése, a nyomatékzár feloldása
 ```
 
 ```
@@ -991,9 +998,9 @@ A 6.6.4. alfejezet 18 futása (kilenc forgatókönyv, két profil) az aktuális 
 
 Az aktuális kódállapoton a $4\times$ ADC-kvantálás kivételével minden esetben $2{,}5^\circ$ alatti a beállt hiba mindkét profilban, míg a korábbi állapoton a $0{,}9$-es fluxus- és induktivitásskálázás, valamint a $4\times$ ADC-kvantálás lépi át a határt. A névleges beállt hiba az aktuális kódállapoton nagyobb ($1{,}100^\circ$ és $1{,}270^\circ$ a korábbi $0{,}16^\circ$ és $0{,}21^\circ$ helyett), ami a (6.7) holtidő-modell és a MIL C nyelvű kitöltésvisszaszámításos kompenzációjának maradék eltérésével áll összhangban. Kikapcsolt holtidő-modellel és kompenzációval a HFI-profil névleges beállt hibája $0{,}149^\circ$, a $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 0{,}9$ eset $34{,}3^\circ$, a $4\times$ ADC-kvantálás pedig $114{,}4^\circ$ RMS lett. A HFI-profil rámpaideje $0{,}15\ \text{s}$, a hibrid profilé $0{,}25\ \text{s}$. Az átlagnyomaték-eltérés a munkapontonként átlagolt össznyomaték és a nyomatékreferencia közötti abszolút különbség maximuma, a $30^\circ$-ot meghaladó szöghiba mintaaránya a teljes futásra vonatkozik.
 
-**F-14. táblázat: A vizsgált MIL-szoftverváltozat 18 paraméter-perturbációs futásának részletes eredményei és a holtidő-kompenzáció előtti kódállapot beállt RMS-szöghibája. A két tekercsrendszer értékei azonosak.**
+**F-14. táblázat: A vizsgált MIL-szoftverváltozat 18 paraméter-perturbációs futásának részletes eredményei és a holtidő-kompenzáció előtti kódállapot beállt RMS-szöghibája. A két tekercsrendszer eredményei azonosak. A tr. a tranziens ablakot jelöli, $\lvert\Delta\bar T\rvert$ az átlagnyomaték abszolút eltérése.**
 
-| Profil | Perturbáció | Beállt RMS [°] | Korábbi kód RMS [°] | Beállt max. [°] | Tranziens RMS [°] | Max. átlagnyomaték-eltérés [N m] | Max. $\Delta n$ [min⁻¹] | $\lvert\Delta\theta_e\rvert>30^\circ$ [%] |
+| Profil | Perturbáció | Beállt RMS [°] | Korábbi kód RMS [°] | Beállt max. [°] | Tr. RMS [°] | Max. $\lvert\Delta\bar T\rvert$ [N m] | Max. $\Delta n$ [min⁻¹] | $\lvert\Delta\theta_e\rvert>30^\circ$ [%] |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **HFI (0 min⁻¹, 20 N m)** | Névleges eset | 1,100 | 0,16 | 1,574 | 1,488 | 0,351 | 3,26 | 0 |
 | **HFI (0 min⁻¹, 20 N m)** | $R_s\times 0{,}7$ ($-30\%$) | 0,814 | 0,28 | 1,253 | 1,371 | 0,345 | 3,26 | 0 |

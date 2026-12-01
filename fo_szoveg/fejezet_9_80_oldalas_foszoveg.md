@@ -328,7 +328,7 @@ A két sorozatban eltér a motormodell, a gerjesztés előzménye és a kiérté
 | Vizsgálati szempont | Kiinduló becslő (6.5. alfejezet) | Továbbfejlesztett becslő (6.6. alfejezet) |
 |:---|:---|:---|
 | Indulási polaritás | $18/45$ ($40{,}0\%$) nyílt hurkú HFI-ponton fordított pólus | Alapváltozat: $9/16$, javítási jelölt: $12/12$ és $10/10$ sikeres ($19{,}5\ldots 29{,}1\ \text{ms}$) |
-| Nagy terhelésű HFI-követés | $19/27$ zárt hurkú összeomlás ($\pm 20\ \text{N}\,\text{m}$-en $10/10$, $4$ leállás) | $46/46$ megfelelő pont ($3/3$, $9/9$, $34/34$), csúcshiba $<2{,}21^\circ$ |
+| Nagy terhelésű HFI-követés | $19/27$ zárt hurkú összeomlás ($\pm 20\ \text{N}\,\text{m}$-en $10/10$, $4$ leállás) | $46/46$ megfelelő pont ($3/3$, $9/9$, $34/34$) a motor és a becslő együttes harmonikus módosításával, csúcshiba $<2{,}21^\circ$ |
 | Ellentétes nyomatékirány | $29/84$ ($34{,}5\%$) terhelt zárt hurkú pont ($19/36$ HFI, $10/24$ SMO) | $0$ eset a vizsgált terhelt sorozatokban (a $4\times$ ADC-eset kivételével) |
 | Terhelt átváltás és helyreállás | $8/8$ sikertelen terhelt átváltás ($63{,}07^\circ\ldots 102{,}53^\circ$ RMS, $2$ leállás) | Stabil átadás ($1{,}27^\circ$ RMS), $15/15$ zavarelhárítási pont ($15{,}6\ldots 127{,}4\ \text{ms}$) |
 | Paraméterérzékenység | Nincs külön vizsgálat ($R_s$-eltérés névlegesen is átbillenéshez vezetett) | $16/18$ futás $<2{,}5^\circ$ RMS, $0{,}90$-es fluxusskálázásnál HFI $0{,}355^\circ$ RMS |

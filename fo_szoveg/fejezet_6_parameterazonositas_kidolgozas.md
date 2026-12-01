@@ -31,7 +31,7 @@ $$
 \tag{3.2}
 $$
 
-Egy adott $(i_d,i_q)$ munkapontban tehát két átlagfluxus-komponenst ($\bar\lambda_d,\bar\lambda_q$) és rendenként négy (összesen tizenkét) felharmonikus Fourier-együtthatót kell kísérletileg meghatározni. A (2.3) állórészi feszültségegyenlet szerint a (3.1) fluxus meghatározásához a kapocsfeszültségből le kell vonni az ohmos feszültségesést, majd a különbséget integrálni kell. Ezért az első lépés a fázisellenállás és hőmérsékletfüggésének klímakamrás mérése. Ezután a külső hajtással forgatott motor üresjárási feszültségéből ellenőrizhető a zérus áramhoz tartozó $\Psi_{\mathrm{PM}}$ alapfluxus (3.2. alfejezet). Végül a terhelésfüggő átlagos és harmonikus fluxustáblákat állandó fordulatszámon végzett próbapadi mérésekből lehet azonosítani (3.3–3.4. alfejezet).
+Egy adott $(i_d,i_q)$ munkapontban tehát két átlagfluxus-komponenst ($\bar\lambda_d,\bar\lambda_q$) és rendenként négy (összesen tizenkét) felharmonikus Fourier-együtthatót kell kísérletileg meghatározni. Az állórészhez rögzített koordinátarendszerben a kapocsfeszültség és az ohmos feszültségesés különbsége a fluxus időderiváltja. A forgó rendszerben a (2.3) egyenlet $\omega_e\mathbf J\boldsymbol\lambda_{dq}$ forgási tagja is része a feszültségmérlegnek. Az azonosítás ezt a mérleget használja az előrecsatolt feszültség számításához, majd a mért áramhibából iteratívan módosítja a fluxustérképet. Ezért az első lépés a fázisellenállás és hőmérsékletfüggésének klímakamrás mérése. Ezután a külső hajtással forgatott motor üresjárási feszültségéből ellenőrizhető a zérus áramhoz tartozó $\Psi_{\mathrm{PM}}$ alapfluxus (3.2. alfejezet). Végül a terhelésfüggő átlagos és harmonikus fluxustáblákat állandó fordulatszámon végzett próbapadi mérésekből lehet azonosítani (3.3–3.4. alfejezet).
 
 A fluxustérképes kísérleti módszerekben a munkapont-előállítás és a kiértékelés feszültségmodellje egyaránt meghatározó [[60]](https://doi.org/10.1109/TPEL.2018.2856589). Az állórész-ellenállás bizonytalansága és az inverter nemlinearitása közvetlenül torzítja a visszaszámított fluxust [[65]](https://doi.org/10.1109/TII.2017.2722470), ezért az IPMSM-azonosítási eljárások a telítődés és a térbeli felharmonikusok mellett az inverter feszültséghibáját is kompenzálják [[98]](https://doi.org/10.1109/TPEL.2021.3084558), vagy a géppel együtt azonosítják [[99]](https://doi.org/10.1109/TEC.2023.3263353). Szabadon forgó tengelynél a térkép gyorsítási–fékezési sorozattal is felvehető [[64]](https://doi.org/10.1109/TEC.2017.2704114), [[97]](https://doi.org/10.1109/TIA.2022.3151039), próbapadon azonban a külső terhelőgéppel állandó fordulatszámon tartott mérés [[63]](https://doi.org/10.1109/TIA.2013.2258876) az egyes $(i_d^*,i_q^*)$ rácspontok stacionárius kiértékelésére ad módot.
 
@@ -110,7 +110,7 @@ $$
 \tag{3.7}
 $$
 
-Az ellenállásmodell $\delta R=R_{\text{valós}}-R_{\mathrm{modell}}$ hibája arányos fluxuseltérést okoz a visszaszámított táblában:
+Az ellenállásmodell $\delta R=R_{\text{valós}}-R_{\mathrm{modell}}$ hibája arányos fluxuseltérést okoz a visszaszámított táblában. Itt $\delta\boldsymbol\lambda=\boldsymbol\lambda-\hat{\boldsymbol\lambda}$ a tényleges és az azonosított fluxus különbsége:
 
 $$
 \delta\boldsymbol\lambda
