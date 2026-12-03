@@ -68,7 +68,7 @@ $$
 \tag{2.2}
 $$
 
-A forgó rendszer deriváltja $\mathrm d\mathbf P/\mathrm dt=\omega_e\mathbf P\mathbf J$, ahol $\mathbf J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ a $+90^\circ$-os forgató mátrix. A mechanikai és villamos mennyiségek kapcsolata $\theta_e=p\theta_m$, $\omega_e=p\omega_m$. A $\tfrac23$-os Clarke-normálás miatt a $dq$ vektor hossza a fázismennyiség csúcsértéke. A teljesítményben ezért $\tfrac32$ szorzó szerepel: $p_{\mathrm{el}}=\tfrac32(u_di_d+u_qi_q)=\tfrac32\mathbf u_{dq}^T\mathbf i_{dq}$ [[16]](https://doi.org/10.1002/9780470876541).
+A forgó rendszer deriváltja $\mathrm d\mathbf P/\mathrm dt=\omega_e\mathbf P\mathbf J$, ahol $\mathbf J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ a $+90^\circ$-os forgatómátrix. A mechanikai és villamos mennyiségek kapcsolata $\theta_e=p\theta_m$, $\omega_e=p\omega_m$. A $\tfrac23$-os Clarke-normálás miatt a $dq$ vektor hossza a fázismennyiség csúcsértéke. A teljesítményben ezért $\tfrac32$ szorzó szerepel: $p_{\mathrm{el}}=\tfrac32(u_di_d+u_qi_q)=\tfrac32\mathbf u_{dq}^T\mathbf i_{dq}$ [[16]](https://doi.org/10.1002/9780470876541).
 
 A $W(x)$ operátor a szöget a $[0;2\pi)$, a $W_\pi(x)$ a szögkülönbséget a $[-\pi;\pi)$ tartományba hajtja vissza (a fő rövidítéseket és jelöléseket az F.2. függelék F-1. és F-2. táblázata foglalja össze).
 
@@ -158,7 +158,7 @@ $$
 \tag{2.10}
 $$
 
-Az áram előjelváltásai miatt a $dq$ rendszerben hatodik rendű feszültséghullámosság is megjelenik, amely kis sebességen és azonosításkor külön kompenzációt igényel.
+ahol $T_{\mathrm{PWM}}=1/f_{\mathrm{PWM}}$ a kapcsolási periódusidő, $U_{\mathrm{DC}}$ pedig a közbenső köri feszültség. Az áram előjelváltásai miatt a $dq$ rendszerben hatodik rendű feszültséghullámosság is megjelenik, amely kis sebességen és azonosításkor külön kompenzációt igényel.
 
 ### 2.1.6. A nagyfrekvenciás áramválasz
 
@@ -190,17 +190,17 @@ Kereszttelítődéskor ($L_{dq}\ne 0$) a kisebb induktivitású főtengely $\psi
 
 ### Hivatkozott szakirodalom
 
-* **[[15]](https://doi.org/10.1002/9781118524336)** P. C. Krause, O. Wasynczuk, S. D. Sudhoff és S. Pekarek: *Analysis of Electric Machinery and Drive Systems*. 3. kiadás, IEEE Press / Wiley, 2013, doi: [10.1002/9781118524336](https://doi.org/10.1002/9781118524336).
-* **[[16]](https://doi.org/10.1002/9780470876541)** S.-K. Sul: *Control of Electric Machine Drive Systems*. Wiley, 2011.
-* **[[17]](https://doi.org/10.1109/TIA.1986.4504786)** T. M. Jahns, G. B. Kliman és T. W. Neumann: „Interior Permanent-Magnet Synchronous Motors for Adjustable-Speed Drives”. *IEEE Transactions on Industry Applications*, IA-22(4), 738–747, 1986.
-* **[[19]](https://doi.org/10.1109/TIA.2002.803013)** W. L. Soong és N. Ertugrul: „Field-weakening performance of interior permanent-magnet motors”. *IEEE Transactions on Industry Applications*, 38(5), 1251–1258, 2002.
-* **[[20]](https://doi.org/10.1109/28.703973)** M. J. Corley és R. D. Lorenz: „Rotor position and velocity estimation for a salient-pole permanent magnet synchronous machine at standstill and high speeds”. *IEEE Transactions on Industry Applications*, 34(4), 784–789, 1998.
+* **[[15]](https://doi.org/10.1002/9781118524336)** P. C. Krause, O. Wasynczuk, S. D. Sudhoff és S. Pekarek: *Analysis of Electric Machinery and Drive Systems*. 3. kiadás, IEEE Press / Wiley, Hoboken, NJ, 2013, doi: [10.1002/9781118524336](https://doi.org/10.1002/9781118524336).
+* **[[16]](https://doi.org/10.1002/9780470876541)** S.-K. Sul: *Control of Electric Machine Drive Systems*. Wiley, 2011, doi: [10.1002/9780470876541](https://doi.org/10.1002/9780470876541).
+* **[[17]](https://doi.org/10.1109/TIA.1986.4504786)** T. M. Jahns, G. B. Kliman és T. W. Neumann: „Interior Permanent-Magnet Synchronous Motors for Adjustable-Speed Drives”. *IEEE Transactions on Industry Applications*, IA-22(4), 738–747, 1986, doi: [10.1109/TIA.1986.4504786](https://doi.org/10.1109/TIA.1986.4504786).
+* **[[19]](https://doi.org/10.1109/TIA.2002.803013)** W. L. Soong és N. Ertugrul: „Field-weakening performance of interior permanent-magnet motors”. *IEEE Transactions on Industry Applications*, 38(5), 1251–1258, 2002, doi: [10.1109/TIA.2002.803013](https://doi.org/10.1109/TIA.2002.803013).
+* **[[20]](https://doi.org/10.1109/28.703973)** M. J. Corley és R. D. Lorenz: „Rotor position and velocity estimation for a salient-pole permanent magnet synchronous machine at standstill and high speeds”. *IEEE Transactions on Industry Applications*, 34(4), 784–789, 1998, doi: [10.1109/28.703973](https://doi.org/10.1109/28.703973).
 * **[[23]](https://doi.org/10.1109/TIA.2006.882646)** P. Guglielmi, M. Pastorelli és A. Vagati: „Cross-Saturation Effects in IPM Motors and Related Impact on Sensorless Control”. *IEEE Transactions on Industry Applications*, 42(6), 1516–1522, 2006, doi: [10.1109/TIA.2006.882646](https://doi.org/10.1109/TIA.2006.882646).
-* **[[24]](https://doi.org/10.1109/IAS.1998.732255)** N. Bianchi és S. Bolognani: „Magnetic models of saturated interior permanent magnet motors based on finite element analysis”. *Conference Record of the 1998 IEEE Industry Applications Conference (IAS)*, 1, 27–34, 1998.
-* **[[26]](https://doi.org/10.1109/63.486169)** J.-W. Choi és S.-K. Sul: „Inverter output voltage synthesis using novel dead time compensation”. *IEEE Transactions on Power Electronics*, 11(2), 221–227, 1996.
+* **[[24]](https://doi.org/10.1109/IAS.1998.732255)** N. Bianchi és S. Bolognani: „Magnetic models of saturated interior permanent magnet motors based on finite element analysis”. *Conference Record of the 1998 IEEE Industry Applications Conference (IAS)*, 1, 27–34, 1998, doi: [10.1109/IAS.1998.732255](https://doi.org/10.1109/IAS.1998.732255).
+* **[[26]](https://doi.org/10.1109/63.486169)** J.-W. Choi és S.-K. Sul: „Inverter output voltage synthesis using novel dead time compensation”. *IEEE Transactions on Power Electronics*, 11(2), 221–227, 1996, doi: [10.1109/63.486169](https://doi.org/10.1109/63.486169).
 * **[[31]](https://doi.org/10.1109/TIA.2008.921380)** F. Briz, M. W. Degner, J. M. Guerrero és A. B. Diez: „Temperature Estimation in Inverter-Fed Machines Using High-Frequency Carrier Signal Injection”. *IEEE Transactions on Industry Applications*, 44(3), 799–808, 2008, doi: [10.1109/TIA.2008.921380](https://doi.org/10.1109/TIA.2008.921380).
 * **[[33]](https://doi.org/10.1109/TIA.2005.844411)** J. M. Guerrero, M. Leetmaa, F. Briz, A. Zamarrón és R. D. Lorenz: „Inverter Nonlinearity Effects in High-Frequency Signal-Injection-Based Sensorless Control Methods”. *IEEE Transactions on Industry Applications*, 41(2), 618–626, 2005, doi: [10.1109/TIA.2005.844411](https://doi.org/10.1109/TIA.2005.844411).
-* **[[39]](https://doi.org/10.1109/TIA.2003.816538)** B. Štumberger, G. Štumberger, D. Dolinar, A. Hamler és M. Trlep: „Evaluation of saturation and cross-magnetization effects in interior permanent-magnet synchronous motor”. *IEEE Transactions on Industry Applications*, 39(5), 1264–1271, 2003.
+* **[[39]](https://doi.org/10.1109/TIA.2003.816538)** B. Štumberger, G. Štumberger, D. Dolinar, A. Hamler és M. Trlep: „Evaluation of saturation and cross-magnetization effects in interior permanent-magnet synchronous motor”. *IEEE Transactions on Industry Applications*, 39(5), 1264–1271, 2003, doi: [10.1109/TIA.2003.816538](https://doi.org/10.1109/TIA.2003.816538).
 * **[[57]](https://doi.org/10.1109/CDC.2014.7040330)** A. K. Jebai, P. Combes, F. Malrait, P. Martin és P. Rouchon: „Energy-based modeling of electric motors”. *53rd IEEE Conference on Decision and Control (CDC)*, 6009–6016, 2014, doi: [10.1109/CDC.2014.7040330](https://doi.org/10.1109/CDC.2014.7040330).
 * **[[62]](https://doi.org/10.1109/TMAG.2008.2001419)** K. J. Meessen, P. Thelin, J. Soulard és E. A. Lomonova: „Inductance Calculations of Permanent-Magnet Synchronous Machines Including Flux Change and Self- and Cross-Saturations”. *IEEE Transactions on Magnetics*, 44(10), 2324–2331, 2008, doi: [10.1109/TMAG.2008.2001419](https://doi.org/10.1109/TMAG.2008.2001419).
 * **[[71]](https://doi.org/10.1109/TIA.2011.2126552)** Y.-D. Yoon, S.-K. Sul, S. Morimoto és K. Ide: „High-Bandwidth Sensorless Algorithm for AC Machines Based on Square-Wave-Type Voltage Injection”. *IEEE Transactions on Industry Applications*, 47(3), 1361–1370, 2011, doi: [10.1109/TIA.2011.2126552](https://doi.org/10.1109/TIA.2011.2126552).
