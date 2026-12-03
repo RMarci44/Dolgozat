@@ -155,7 +155,7 @@ Az $1000\ \text{min}^{-1}$-es, $+5\ \text{N}\,\text{m}$-es SMO-próbában a kere
 
 ### 6.5.2. A teljes munkaponti mátrix eredményei
 
-**HFI-munkapontok.** A $45$ nyílt hurkú futásból $18$-ban (forgás közben $17/36$, álló helyzetben $1/9$) közel $180^\circ$-os teljes RMS-szöghiba adódott, miközben a tengelyhiba legfeljebb $6{,}05^\circ$ maradt (6-3. ábra). A $36$ terhelt zárt hurkú pontból $19$-ben fordult meg az átlagnyomaték (mindegyiknél $|T|\ge10\ \text{N}\,\text{m}$, köztük mind a $10$ darab $\pm20\ \text{N}\,\text{m}$-es ponton). A nyílt hurokban helyes $27$ pontból zárt hurokban $4$ leállt, $15$-ben pedig a tengelyhiba elérte a $39{,}43^\circ$-ot.
+**HFI-munkapontok.** A kiinduló HFI fő gyengesége forgó indításnál a pólusvesztés, nagy nyomatéknál pedig a zárt hurkú tengelyvesztés (6-3. ábra). A $45$ nyílt hurkú próbából $18$-ban ($17/36$ forgó indításnál) fordított pólusra állt a becslő, miközben a tengelyhiba $6{,}05^\circ$ alatt maradt. Zárt hurokban ez a $36$ terhelt pontból $19$-ben ellentétes irányú átlagnyomatékot okozott (köztük minden $\pm20\ \text{N}\,\text{m}$-es ponton), a nyílt hurokban helyes $27$ esetből pedig $4$ numerikusan leállt és $15$-ben akár $39{,}4^\circ$-ra nőtt a tengelyhiba.
 
 ![A HFI-munkapontok villamos RMS-szöghibája nyílt és zárt hurokban](<../abrak/figures/chapter9/comparison/comparison_hfi_angle_rms_open_closed.png>)
 
@@ -163,7 +163,7 @@ Az $1000\ \text{min}^{-1}$-es, $+5\ \text{N}\,\text{m}$-es SMO-próbában a kere
 
 Nagy nyomatékon az $\mathbf L_{dq}^{\mathrm{HF}}$ relatív anizotrópiája erős marad ($\rho_L=0{,}263\to0{,}344$, 4-2. ábra). Ugyanakkor $\pm20\ \text{N}\,\text{m}$-nél ($i_d^*=-14{,}4\ \text{A}$, $i_q^*=\pm138{,}8\ \text{A}$) a telítődés miatt $L_{qq}=63{,}5\ \mu\text{H} < L_{dd}=67{,}2\ \mu\text{H}$ alakul ki. Ennek következtében a (4.4) diagonális detektor meredeksége előjelet vált ($k_H=+0{,}416\to -0{,}058$), miközben $L_{dq}=\mp22{,}4\ \mu\text{H}$ miatt $\varphi_\Delta=\mp47{,}4^\circ$-kal elfordul a főtengely (4.5). Zárt hurokban ez pozitív visszacsatolást hoz létre, amelyet a $30\ \text{A}$-es $\varphi_\Delta$ utótábla nem stabilizál (indokolva az 5.3.2–5.3.3. alfejezet teljes mátrixos előrejelzését és érzékenységi kapuját).
 
-**SMO-munkapontok.** Üresjáratban $\pm500$, $\pm1000$ és $\pm2000\ \text{min}^{-1}$-en az RMS-szöghiba $0{,}57^\circ$, $1{,}96^\circ$ és $4{,}25^\circ$. Ez megfelel az egy lépés alatti $1{,}20^\circ$, $2{,}40^\circ$ és $4{,}80^\circ$ elfordulásból fakadó feszültség-, diszkretizációs és ütemezési késésnek, amelyet az 5.2.1., 5.2.3. és 5.4.2. alfejezet $w_u=0{,}568$ súlyozással és Cayley-forgatással szüntet meg. Terhelésen a nyílt hurkú hiba $\le 13{,}84^\circ$ maradt, zárt hurokban viszont a $24$ motoros pontból $10$-ben megfordult az átlagnyomaték (nyolcban $95{,}3^\circ\ldots134{,}9^\circ$, két $\pm1000\ \text{min}^{-1}$-es, $\pm10\ \text{N}\,\text{m}$-es ponton $28{,}72^\circ$ és $29{,}00^\circ$ RMS-hibával), míg mind a $24$ generátoros pont helyes maradt (6-4. ábra).
+**SMO-munkapontok.** Üresjáratban a szöghiba a fordulatszámmal arányosan nő ($\pm500$, $\pm1000$ és $\pm2000\ \text{min}^{-1}$-en $0{,}57^\circ$, $1{,}96^\circ$ és $4{,}25^\circ$ RMS), ami az egy ciklus alatti elfordulásból fakadó feszültség-, diszkretizációs és ütemezési késésre vezethető vissza. Ezt az új becslő a $w_u=0{,}568$ súlyozással és a Cayley-forgatással szünteti meg (5.2.3. és 5.4.2. alfejezet). Terhelésen a generátoros pontok mind helyesek maradtak ($24/24$), a $24$ motoros zárt hurkú pontból viszont $10$-ben megfordult az átlagnyomaték (részletek: 6-4. ábra).
 
 ![Az SMO-munkapontok villamos RMS-szöghibája nyílt és zárt hurokban](<../abrak/figures/chapter9/comparison/comparison_smo_angle_rms_open_closed.png>)
 
@@ -238,7 +238,7 @@ i_{\mathrm{peak}}\le 200\ \text{A}.
 \tag{6.8}
 $$
 
-A térbeli felharmonikusok ($h\in\{2,4,6\}$) figyelembevétele döntő hatásúnak bizonyult (6-7. ábra). Felharmonikusok nélkül a három próba csak részlegesen teljesült: a zajos állóhelyzeti sorozat $1/3$ ($0$ és $20\ \text{N}\,\text{m}$-nél $5{,}2\ldots5{,}4\ \text{rad/s}$ sebességhiba), a kilencpontos irányváltás $8/9$ (egy pólusvesztés), a négynegyedes rámpasorozat pedig $33/34$ pontban felelt meg ($-400\ \text{min}^{-1}$-en $15{,}8\ \text{rad/s}$ sebességhiba). A három felharmonikus együttes bevonásával mindhárom sorozat $100\%$-osan teljesült ($3/3$, $9/9$ és $34/34$ munkapont, $-20\ \text{N}\,\text{m}$-es álló pontokon a nyomatékmodell eltérése miatt $\approx -21{,}85\ \text{N}\,\text{m}$ átlagnyomatékkal).
+A térbeli felharmonikusok ($h\in\{2,4,6\}$) bevonása minden dinamikus HFI próbában megbízhatóvá tette a követést (6-7. ábra). Felharmonikusok nélkül mindhárom sorozatban akadt határsértés (a zajos állóhelyzetben csak $1/3$, az irányváltásban $8/9$ egy pólusvesztéssel, a rámpasorozatban $33/34$ munkapont felelt meg). A három felharmonikussal viszont az összes tesztpont ($3/3$, $9/9$ és $34/34$) $100\%$-osan teljesült.
 
 ![6-7. ábra, felső panelek](<../abrak/figures/chapter9/fig_9_hfi_profile_point_diagnostics_felso.png>)
 
@@ -264,7 +264,7 @@ A zavarelhárítási profil $15$ munkapontban összesen hat $\pm90^\circ$-os sz�
 
 ### 6.6.4. Paraméterérzékenységi és robusztussági vizsgálat
 
-**Paraméterérzékenységi szűrés.** Az állóhelyzeti HFI ($0\to20\ \text{N}\,\text{m}$, $0{,}6\ \text{s}$/pont) és a terhelt HFI–SMO átváltási ($0\to600\ \text{min}^{-1}$, $10\ \text{N}\,\text{m}$, $0{,}8\ \text{s}$/pont) profil nyolc perturbációval együtt $18$ futást adott, az utolsó $0{,}15\ \text{s}$-on értékelve, aktív (6.7) holtidőmodellel és C nyelvű kompenzációval (F-12. táblázat). A $18$ futásból $16$ teljesült $<2{,}5^\circ$ RMS hibával (6-10. ábra). Kizárólag a $4\times$-es ADC kvantálás ($\approx0{,}62\ \text{A}$) nyomta el a HFI irányinformációt ($46{,}50^\circ$ és $91{,}47^\circ$ RMS). A mágneses táblák $\pm10\%$-os skálázásánál az állóhelyzeti HFI hiba $1{,}15^\circ$ és $1{,}30^\circ$ maradt, de az átlagnyomaték $1{,}69$ és $2{,}34\ \text{N}\,\text{m}$-rel eltért.
+**Paraméterérzékenységi szűrés.** A robusztussági vizsgálat azt mutatta, hogy a továbbfejlesztett becslő széles ellenállás-, tápfeszültség-, zaj- és fluxuseltérés mellett is stabil marad: a $18$ perturbált futásból $16$ teljesítette a $<2{,}5^\circ$-os RMS célt (6-10. ábra, F-12. táblázat, állóhelyzeti HFI $0\to20\ \text{N}\,\text{m}$ és hibrid átváltás $0\to600\ \text{min}^{-1}$, $10\ \text{N}\,\text{m}$, aktív (6.7) holtidő-kompenzációval). Egyedül a $4\times$ durvább ADC kvantálás ($\approx0{,}62\ \text{A}$ lépésköz) nyomta el a HFI irányinformációt ($46{,}5^\circ$ és $91{,}5^\circ$ RMS), ami az árammérés felbontásának fontosságát jelzi. A mágneses táblák $\pm10\%$-os eltérésénél a HFI szögkövetése stabil maradt ($1{,}15^\circ$ és $1{,}30^\circ$), a nyomaték azonban $1{,}69\ldots2{,}34\ \text{N}\,\text{m}$-rel eltért a kéréstől.
 
 ![A beállt villamos RMS-szöghiba a két üzemi profilon](<../abrak/figures/chapter9/fig_9_perturbation_matrix.png>)
 

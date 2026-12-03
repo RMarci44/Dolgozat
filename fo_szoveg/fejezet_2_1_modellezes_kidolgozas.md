@@ -128,7 +128,7 @@ $$
 \tag{2.7}
 $$
 
-Ekkor a (2.5) egyenlet $u_d=R_si_d+L_d\dot i_d-\omega_eL_qi_q$ és $u_q=R_si_q+L_q\dot i_q+\omega_eL_di_d+\omega_e\Psi_{\mathrm{PM}}$ alakú, és nagy fordulatszámon az $\omega_e\Psi_{\mathrm{PM}}$ feszültségnövekedés miatt negatív $i_d$ áramú mezőgyengítés szükséges.
+Ekkor a (2.5) egyenlet $u_d=R_si_d+L_d\dot i_d-\omega_eL_qi_q$ és $u_q=R_si_q+L_q\dot i_q+\omega_eL_di_d+\omega_e\Psi_{\mathrm{PM}}$ alakú, és nagy fordulatszámon az $\omega_e\Psi_{\mathrm{PM}}$ feszültségnövekedés miatt negatív $i_d$ áramú mezőgyengítés szükséges. A vizsgált nagy áramsűrűségű EPS-motoron azonban ez a lineáris kép nagy nyomatéknál felborul: a keresztirányú $L_{qq}$ differenciális induktivitás a vasmag telítődése miatt a harmadára eshet vissza, a kereszttelítődés ($L_{dq}$) pedig akár $\pm45^\circ$-kal elforgatja az anizotrópia főtengelyét (3.6. és 4.7. alfejezet). A szenzor nélküli becslő ezért a teljes (2.4)–(2.6) nemlineáris leírást igényli.
 
 ### 2.1.4. Nyomaték és mechanika
 

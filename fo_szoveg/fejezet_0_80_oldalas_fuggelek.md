@@ -786,7 +786,7 @@ Az F-8. táblázat a kiinduló helyzetbecslő $111$ munkaponti és átváltási 
 
 **F-9. táblázat: A kiinduló helyzetbecslő előzetes MIL-próbáinak eredményei (6.5. alfejezet).** A HFI- és SMO-munkapontok értékelési ablaka $0{,}4\ldots0{,}5\ \text{s}$, az átváltási rámpáé $0\ldots2{,}2\ \text{s}$. A gondolatjel a nem közölt értékeket jelöli.
 
-| Eset és hurok | Szöghiba RMS [°] | Tengelyhiba RMS [°] | Sebességhiba RMS [min⁻¹] | Nyomatékhiba RMS [N m] | Átlag $n$ [min⁻¹] | Átlagnyomaték [N m] |
+| Eset és hurok | Szöghiba RMS [°] | Tengelyhiba RMS [°] | Sebességhiba RMS [min⁻¹] | Nyomaték RMS [N m] | Átlag $n$ [min⁻¹] | Átlag $T$ [N m] |
 |---|---:|---:|---:|---:|---:|---:|
 | HFI, állóhelyzet, nyílt | 3,336 | — | 6,420 | 0,014 | — | — |
 | HFI, 100 min⁻¹, +5 N m, nyílt | 179,205 | 0,995 | 6,339 | 0,532 | 100,929 | 5,532 |
@@ -846,7 +846,7 @@ A 6.6. alfejezetben és a 7. fejezetben vizsgált négy egymásra épülő szoft
 | 180 | nincs újrairányítás | 0,00 | 359,7 → 179,7 | 1,81 | 20,13 |
 | 210 | 11,5 → 30,0 | 0,00 | 11,5 → 210,0 | 0,93 | 21,02 |
 | 240 | 23,7 → 60,0 | 0,00 | 23,7 → 240,0 | 2,30 | 21,68 |
-| 270 (kontroll) | 344,7 → 270,0 | 21,52 | 344,7 → 270,0 | 3,06 | 21,52 |
+| 270 (ref.) | 344,7 → 270,0 | 21,52 | 344,7 → 270,0 | 3,06 | 21,52 |
 
 ![A pólusmegerősítés ideje, a szöghiba és az átlagnyomaték a kezdeti rotorszög függvényében](<../abrak/figures/chapter9/fig_9_initial_angle_diagnostics.png>)
 
@@ -864,7 +864,7 @@ A 6.6.4. alfejezet $18$ paraméter-perturbációs futásának részletes eredmé
 
 **F-12. táblázat: A vizsgált MIL szoftverváltozat 18 paraméter-perturbációs futásának részletes eredményei és a holtidő-kompenzáció előtti kódállapot beállt szöghiba RMS értéke (profil: fordulatszám min⁻¹-ben, nyomaték). A két tekercsrendszer eredményei azonosak. A tr. a tranziens ablakot jelöli, $\lvert\Delta\bar T\rvert$ az átlagnyomaték abszolút eltérése.**
 
-| Profil | Perturbáció | Beállt RMS [°] | Korábbi kód RMS [°] | Beállt max. [°] | Tr. RMS [°] | Max. $\lvert\Delta\bar T\rvert$ [N m] | Max. $\Delta n$ [min⁻¹] | $\lvert\Delta\theta_e\rvert>30^\circ$ [%] |
+| Profil | Perturbáció | Beállt RMS [°] | Korábbi kód RMS [°] | Beállt max. [°] | Tr. RMS [°] | Max. $\lvert\Delta\bar T\rvert$ [N m] | Max. $\Delta n$ [min⁻¹] | $\lvert\Delta\theta_e\rvert>30^\circ$ [%] |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **HFI (0, 20 N·m)** | Névleges eset | 1,100 | 0,16 | 1,574 | 1,488 | 0,351 | 3,26 | 0 |
 | **HFI (0, 20 N·m)** | $R_s\times 0{,}7$ ($-30\%$) | 0,814 | 0,28 | 1,253 | 1,371 | 0,345 | 3,26 | 0 |
