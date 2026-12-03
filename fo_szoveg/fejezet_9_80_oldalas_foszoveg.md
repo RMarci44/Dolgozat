@@ -110,7 +110,6 @@ A kiinduló becslő (4. fejezet) próbái a külön LF/HF modellen, holtidőment
 
 | Beállítás vagy próbatípus | Érték és alkalmazás |
 |:---|:---|
-| **Villamos alapbeállítások** | |
 | Névleges közbenső köri feszültség | $28\ \text{V}$ |
 | Állórész-ellenállás a motormodellben | $8{,}0\ \text{m}\Omega$, állandó |
 | Az impulzusszélesség-moduláció (PWM) frekvenciája | $10\ \text{kHz}$ |
