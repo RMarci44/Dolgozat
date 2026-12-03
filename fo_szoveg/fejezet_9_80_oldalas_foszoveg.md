@@ -6,11 +6,11 @@ A 2–3. fejezet a motor mágneses modelljét és a mezőorientált szabályozá
 
 ### 6.1.1. Vizsgálati cél és a saját fejlesztés határa
 
-A szenzor nélküli szabályozás a becsült rotorszöggel transzformálja az áramokat és a feszültségeket, ezért a szöghiba közvetlenül módosítja a tengelynyomatékot, és egy pólustévesztés vagy átváltási tranziens még nyílt hurokban pontos követés mellett is fékező nyomatéklökést válthat ki. A modell a hurokban (MIL) környezet feladata a zárt hurkú működés próbapadi vizsgálat előtti ellenőrzése és a becslő-, modell- és mérőlánchibák elkülönítése. A kiinduló környezetből származik az aktív terhelésű hajtásmodell, a 2. fejezet referencia-generátora, a C nyelvű motorvezérlő és a 4. fejezet becslője, míg a dolgozat saját fejlesztése a mérési fluxustáblákra épülő motormodellek (3. fejezet), az inverter-holtidő modellje, a teljes fluxustérképes becslő integrációja (5. fejezet), valamint a nyílt és zárt hurkú próbák és párosított kontrollok közös kerete.
+A szenzor nélküli szabályozás a becsült rotorszöggel transzformálja az áramokat és a feszültségeket, így a szöghiba közvetlenül módosítja a tengelynyomatékot. Egy pólustévesztés vagy átváltási tranziens még olyan esetben is fékező nyomatéklökést válthat ki, amikor a becslő nyílt hurokban pontosan követi a szöget. A modell a hurokban (MIL) környezet feladata a zárt hurkú működés próbapadi vizsgálat előtti ellenőrzése és a becslő-, modell- és mérőlánchibák elkülönítése. A kiinduló környezetből származik az aktív terhelésű hajtásmodell, a 2. fejezet referencia-generátora, a C nyelvű motorvezérlő és a 4. fejezet helyzetbecslője. A dolgozat saját fejlesztései a mérési fluxustáblákra épülő motormodellek (3. fejezet), az inverter-holtidő modellje, a teljes fluxustérképes becslő integrációja (5. fejezet), valamint a nyílt és zárt hurkú próbák és párosított kontrollok közös vizsgálati kerete.
 
 ### 6.1.2. A teljes jelút
 
-A hajtásmodellben (6-1. ábra) az EPS-motor nyomatékszabályozásban működik. A közös tengely fordulatszámát a terhelőgép diszkrét PID-szabályozója tartja az alapjel közelében (2.2.5. alfejezet). Emiatt a fordulatszám akkor is követheti az alapjelet, ha az EPS-motor nyomatéka a kéréssel ellentétes irányú. A referencia-generátor áramreferenciái alapján a C nyelvű FOC nyílt hurokban a motormodell, zárt hurokban a becslő szögével számítja a két inverter feszültségparancsát, a kiértékelés pedig a két háromfázisú tekercsrendszer összegzett elektromágneses nyomatékát vizsgálja.
+A hajtásmodellben (6-1. ábra) az EPS-motor nyomatékszabályozásban működik. A közös tengely fordulatszámát a terhelőgép diszkrét PID-szabályozója tartja az alapjel közelében (2.2.5. alfejezet). Emiatt a fordulatszám akkor is követheti az alapjelet, ha az EPS-motor nyomatéka a kéréssel ellentétes irányú. A referencia-generátor áramreferenciái alapján a C nyelvű FOC nyílt hurokban a motormodell, zárt hurokban a becslő szögével számítja a két inverter feszültségparancsát. A kiértékelés a két háromfázisú tekercsrendszer összegzett elektromágneses nyomatékát vizsgálja.
 
 ![A kéttekercselésű hajtás és az aktív mechanikai terhelés](<../abrak/figures/chapter9/fig_9_1_mil_dual_winding_architecture.png>)
 
@@ -38,7 +38,7 @@ A három MIL-motormodell (áttekintés: F-8. ábra, F.4.1. alfejezet) a feszült
 Az örökölt modell a (2.3) és (2.2) szerint állandó $L_d, L_q$, $R_s$ és $\Psi_{\mathrm{PM}}$ paraméterekkel számol:
 
 $$
-\dot{\boldsymbol\lambda}_{dq}
+\frac{\mathrm d\boldsymbol\lambda_{dq}}{\mathrm dt}
 =\mathbf u_{dq}-R_s\mathbf i_{dq}-\omega_e\mathbf J\boldsymbol\lambda_{dq},
 \qquad
 i_d=\frac{\lambda_d-\Psi_{\mathrm{PM}}}{L_d},
@@ -49,15 +49,15 @@ $$
 
 ### 6.2.2. Külön kis- és nagyfrekvenciás modellág
 
-A második modell az alapharmonikus (LF) és a nagyfrekvenciás (HF) feszültséget $f_c=500\ \text{Hz}$-es elsőrendű szűrőpárral választja szét ($\mathbf u_{dq}^{\mathrm{HF}}=\mathbf u_{dq}-\mathbf u_{dq}^{\mathrm{LF}}$, adatutak: F-10. ábra). Az LF-ág a (2.3) egyenletet integrálva kétdimenziós inverz keresőtáblából ($\mathbf g_{\mathrm{LF}}$), a HF-ág a (2.6) és (2.12) nagyfrekvenciás egyenletéből és az $1850\ \text{Hz}$-es próbapadi mérésből származó $\mathbf L_{dq}^{\mathrm{HF}}(\mathbf i_{dq}^{\mathrm{LF}})$ mátrixból számítja az áramot ($12\times21$-es rácson, $i_d\in[-200;+20]\ \text{A}$, $i_q\in[-200;+200]\ \text{A}$):
+A második modell az alapharmonikus (LF) és a nagyfrekvenciás (HF) feszültséget $f_c=500\ \text{Hz}$-es elsőrendű szűrőpárral választja szét ($\mathbf u_{dq}^{\mathrm{HF}}=\mathbf u_{dq}-\mathbf u_{dq}^{\mathrm{LF}}$, adatutak: F-9. ábra). Az LF-ág a (2.3) egyenlet integrálása után kétdimenziós inverz keresőtáblából ($\mathbf g_{\mathrm{LF}}$) határozza meg az alapharmonikus áramot. A HF-ág a (2.6) és (2.12) nagyfrekvenciás egyenleteiből, valamint az $1850\ \text{Hz}$-es próbapadi mérésből származó $\mathbf L_{dq}^{\mathrm{HF}}(\mathbf i_{dq}^{\mathrm{LF}})$ mátrixból számítja a nagyfrekvenciás áramot ($12\times21$-es rácson, $i_d\in[-200;+20]\ \text{A}$, $i_q\in[-200;+200]\ \text{A}$):
 
 $$
 \begin{aligned}
-\dot{\boldsymbol\lambda}_{dq}^{\mathrm{LF}}
+\frac{\mathrm d\boldsymbol\lambda_{dq}^{\mathrm{LF}}}{\mathrm dt}
 &=\mathbf u_{dq}^{\mathrm{LF}}-R_s\mathbf i_{dq}^{\mathrm{LF}}-\omega_e\mathbf J\boldsymbol\lambda_{dq}^{\mathrm{LF}}, &
 \mathbf i_{dq}^{\mathrm{LF}}
 &=\mathbf g_{\mathrm{LF}}\!\left(\boldsymbol\lambda_{dq}^{\mathrm{LF}}\right),\\[4pt]
-\dot{\mathbf i}_{dq}^{\mathrm{HF}}
+\frac{\mathrm d\mathbf i_{dq}^{\mathrm{HF}}}{\mathrm dt}
 &=\left[\mathbf L_{dq}^{\mathrm{HF}}\!\left(\mathbf i_{dq}^{\mathrm{LF}}\right)\right]^{-1}
 \!\left(\mathbf u_{dq}^{\mathrm{HF}}-R_s\mathbf i_{dq}^{\mathrm{HF}}\right), &
 \mathbf i_{dq}
@@ -68,10 +68,10 @@ $$
 
 ### 6.2.3. Közös fluxusállapotú, harmonikus motor
 
-A harmadik modell közös fluxusállapotban egyesíti a telítődést, a térbeli felharmonikusokat ($\mathcal H=\{2,4,6\}$) és a nagyfrekvenciás választ a 3. fejezet táblái és a (3.1)–(3.2) egyenletek alapján [[23]](https://doi.org/10.1109/TIA.2006.882646), [[57]](https://doi.org/10.1109/CDC.2014.7040330), [[62]](https://doi.org/10.1109/TMAG.2008.2001419). Az áramot a (3.1) térkép tíz lépéses csillapított Newton-inverziója ($\mathbf g_\lambda$) állítja elő (F-9. ábra):
+A harmadik modell közös fluxusállapotban egyesíti a telítődést, a térbeli felharmonikusokat ($\mathcal H=\{2,4,6\}$) és a nagyfrekvenciás választ a 3. fejezet táblái és a (3.1)–(3.2) egyenletek alapján [[23]](https://doi.org/10.1109/TIA.2006.882646), [[57]](https://doi.org/10.1109/CDC.2014.7040330), [[62]](https://doi.org/10.1109/TMAG.2008.2001419). Az áramot a (3.1) térkép tíz lépéses csillapított Newton-inverziója ($\mathbf g_\lambda$) állítja elő (F-10. ábra):
 
 $$
-\dot{\boldsymbol\lambda}_{dq}
+\frac{\mathrm d\boldsymbol\lambda_{dq}}{\mathrm dt}
 =\mathbf u_{dq}-R_s\mathbf i_{dq}-\omega_e\mathbf J\boldsymbol\lambda_{dq},
 \qquad
 \mathbf i_{dq}
@@ -141,47 +141,47 @@ A $180^\circ$-hoz közeli $\theta_{\mathrm{RMS}}$ és a kicsi $\tilde\theta_{\ma
 
 ## 6.5. A kiinduló helyzetbecslő MIL-vizsgálata és hibadiagnosztikája
 
-A 4. fejezetben levezetett korlátokat a $111$ munkaponti és átváltási esetre (F-11. táblázat, F.4.1. alfejezet) tartozó nyílt és zárt hurkú futások ellenőrizték ($0{,}5\ \text{s}$-os állandó alapjeleken a $0{,}4\ldots0{,}5\ \text{s}$ ablak, az $500\ \text{min}^{-1}/\text{s}$ rámpákon a teljes $2{,}2\ \text{s}$ kiértékelésével). Mindkét esetben zárt az áramhurok: nyílt hurokban a szabályozó a motormodell szögét, zárt hurokban a becslő kimenetét használja, így elkülöníthető a tengelyvesztéshez, nyomatékmegforduláshoz vagy leálláshoz vezető visszacsatolási hatás.
+A 4. fejezetben levezetett korlátokat $111$ munkaponti és átváltási esetre (F-8. táblázat, F.4.1. alfejezet) futtatott nyílt és zárt hurkú szimulációk ellenőrizték. Az értékelés a $0{,}5\ \text{s}$-os állandó alapjeleknél a $0{,}4\ldots0{,}5\ \text{s}$ ablakra, az $500\ \text{min}^{-1}/\text{s}$-os rámpáknál pedig a teljes $2{,}2\ \text{s}$-os futásra vonatkozott. Mindkét esetben zárt az áramhurok: nyílt hurokban a szabályozó a motormodell szögét, zárt hurokban a becslő kimenetét használja, így elkülöníthető a tengelyvesztéshez, nyomatékmegforduláshoz vagy leálláshoz vezető visszacsatolási hatás.
 
 ### 6.5.1. Előzetes HFI-, SMO- és átváltási próbák
 
-A munkaponti mátrix előtti négy alappróbát az F-12. táblázat foglalja össze. Terheletlen álló helyzetben a nyílt hurkú HFI $3{,}34^\circ$ RMS-hibát adott. A $100\ \text{min}^{-1}$-es, $+5\ \text{N}\,\text{m}$-es HFI-próbában viszont mindkét hurokban a rossz pólust választotta az $52\ \text{ms}$-os pólusteszt (6-2. ábra): a (4.3) szerinti $\pi$-periodikus detektor megtartotta a hibás irányt, így nyílt hurokban a tengelyhiba $1{,}00^\circ$, a teljes hiba $179{,}21^\circ$ lett ($\bar T=+5{,}532\ \text{N}\,\text{m}$, az állandó paraméteres MTPA és az LF-tábla eltéréséből eredő $+0{,}532\ \text{N}\,\text{m}$ többlettel), míg zárt hurokban az elfordult koordinátarendszer miatt a nyomaték megfordult ($\bar T=-4{,}643\ \text{N}\,\text{m}$, $27{,}08^\circ$ tengelyhiba).
+A munkaponti mátrix előtti négy alappróbát az F-9. táblázat foglalja össze. Terheletlen álló helyzetben a nyílt hurkú HFI $3{,}34^\circ$ RMS-hibát adott. A $100\ \text{min}^{-1}$-es, $+5\ \text{N}\,\text{m}$-es HFI-próbában viszont mindkét hurokban a rossz pólust választotta az $52\ \text{ms}$-os pólusteszt (6-2. ábra). A (4.3) szerinti $\pi$-periodikus detektor megtartotta a hibás irányt. Nyílt hurokban így a tengelyhiba $1{,}00^\circ$, a teljes szöghiba $179{,}21^\circ$ lett ($\bar T=+5{,}532\ \text{N}\,\text{m}$, az állandó paraméteres MTPA és az LF-tábla eltéréséből adódó $+0{,}532\ \text{N}\,\text{m}$ többlettel). Zárt hurokban az elfordult koordinátarendszer miatt a nyomaték megfordult ($\bar T=-4{,}643\ \text{N}\,\text{m}$, $27{,}08^\circ$ tengelyhiba).
 
 ![A terhelt HFI-próba nyílt és zárt hurkú futásának összehasonlítása](<../abrak/figures/chapter9/pilot/pilot_hfi_open_closed_100rpm_5nm.png>)
 
 *6-2. ábra: A terhelt nyílt és zárt hurkú HFI-próba visszahajtás nélküli villamos szöghibája (balra) és össznyomatéka (jobbra). A pontozott vonalak a végső pólusdöntéseket, az árnyékolás az RMS-kiértékelés ablakát jelöli.*
 
-Az $1000\ \text{min}^{-1}$-es, $+5\ \text{N}\,\text{m}$-es SMO-próbában a kereszttelítődési és ellenálláshiba ($0{,}15\ \text{V}$) kicsi maradt az $5{,}23\ \text{V}$-os mozgási feszültséghez képest, így a (4.6) megfigyelő $0{,}383^\circ$ (nyílt) és $0{,}472^\circ$ (zárt) RMS-hibával stabilan működött. A terheletlen $200\to600\to200\ \text{min}^{-1}$ átváltási rámpa ($500\ \text{min}^{-1}/\text{s}$, F-13. ábra) $10{,}791^\circ$ és $10{,}838^\circ$ RMS-szöghibát adott ($1{,}129$ és $1{,}047\ \text{N}\,\text{m}$ nyomatékhiba mellett): a $350\ \text{min}^{-1}$-es visszaváltáskor $\Delta\theta_{HS}=-1{,}63^\circ$ szögeltérés a (4.11) képlet szerint $13{,}6\ \text{min}^{-1}$-es látszólagos sebességugrást és $63{,}8\ \text{min}^{-1}$-es, illetve $8{,}72^\circ$-os tranziens hibacsúcsot okozott.
+Az $1000\ \text{min}^{-1}$-es, $+5\ \text{N}\,\text{m}$-es SMO-próbában a kereszttelítődési és ellenálláshiba ($0{,}15\ \text{V}$) kicsi maradt az $5{,}23\ \text{V}$-os mozgási feszültséghez képest, így a (4.6) megfigyelő $0{,}383^\circ$ (nyílt) és $0{,}472^\circ$ (zárt) RMS-hibával stabilan működött. A terheletlen $200\to600\to200\ \text{min}^{-1}$ átváltási rámpa ($500\ \text{min}^{-1}/\text{s}$, F-11. ábra) $10{,}791^\circ$ és $10{,}838^\circ$ RMS-szöghibát adott ($1{,}129$ és $1{,}047\ \text{N}\,\text{m}$ nyomatékhiba mellett). A $350\ \text{min}^{-1}$-es visszaváltáskor fellépő $\Delta\theta_{HS}=-1{,}63^\circ$-os szögeltérés a (4.11) képlet szerint $13{,}6\ \text{min}^{-1}$-es látszólagos sebességugrást, valamint $63{,}8\ \text{min}^{-1}$-es és $8{,}72^\circ$-os tranziens hibacsúcsot okozott.
 
 ### 6.5.2. A teljes munkaponti mátrix eredményei
 
-**HFI-munkapontok.** A $45$ nyílt hurkú futásból $18$-ban (forgás közben $17/36$, álló helyzetben $1/9$) közel $180^\circ$-os teljes RMS-szöghiba adódott, miközben a tengelyhiba legfeljebb $6{,}05^\circ$ maradt (6-3. ábra). A $36$ terhelt zárt hurkú pontból $19$-ben fordult meg az átlagnyomaték (mind $|T|\ge10\ \text{N}\,\text{m}$, köztük mind a $10$ darab $\pm20\ \text{N}\,\text{m}$-es ponton), a nyílt hurokban helyes $27$ pontból zárt hurokban $4$ leállt és $15$-ben a tengelyhiba elérte a $39{,}43^\circ$-ot.
+**HFI-munkapontok.** A $45$ nyílt hurkú futásból $18$-ban (forgás közben $17/36$, álló helyzetben $1/9$) közel $180^\circ$-os teljes RMS-szöghiba adódott, miközben a tengelyhiba legfeljebb $6{,}05^\circ$ maradt (6-3. ábra). A $36$ terhelt zárt hurkú pontból $19$-ben fordult meg az átlagnyomaték (mindegyiknél $|T|\ge10\ \text{N}\,\text{m}$, köztük mind a $10$ darab $\pm20\ \text{N}\,\text{m}$-es ponton). A nyílt hurokban helyes $27$ pontból zárt hurokban $4$ leállt, $15$-ben pedig a tengelyhiba elérte a $39{,}43^\circ$-ot.
 
 ![A HFI-munkapontok villamos RMS-szöghibája nyílt és zárt hurokban](<../abrak/figures/chapter9/comparison/comparison_hfi_angle_rms_open_closed.png>)
 
 *6-3. ábra: A kiinduló becslő HFI-munkapontjainak villamos RMS-szöghibája a $0{,}4\ldots0{,}5\ \text{s}$-os ablakban. Balra a nyílt, jobbra a zárt hurkú próbák eredményei láthatók. A szürke cella numerikus leállást, a vörös keret a kéréssel ellentétes előjelű átlagnyomatékot jelöl.*
 
-Nagy nyomatékon az $\mathbf L_{dq}^{\mathrm{HF}}$ relatív anizotrópiája erős marad ($\rho_L=0{,}263\to0{,}344$, 4-2. ábra), ám $\pm20\ \text{N}\,\text{m}$-nél ($i_d^*=-14{,}4\ \text{A}$, $i_q^*=\pm138{,}8\ \text{A}$) a telítődés miatt $L_{qq}=63{,}5\ \mu\text{H} < L_{dd}=67{,}2\ \mu\text{H}$ alakul ki, így a (4.4) diagonális detektor meredeksége előjelet vált ($k_H=+0{,}416\to -0{,}058$), miközben $L_{dq}=\mp22{,}4\ \mu\text{H}$ miatt $\varphi_\Delta=\mp47{,}4^\circ$-kal elfordul a főtengely (4.5). Zárt hurokban ez pozitív visszacsatolást hoz létre, amelyet a $30\ \text{A}$-es $\varphi_\Delta$ utótábla nem stabilizál (indokolva az 5.3.2–5.3.3. alfejezet teljes mátrixos előrejelzését és érzékenységi kapuját).
+Nagy nyomatékon az $\mathbf L_{dq}^{\mathrm{HF}}$ relatív anizotrópiája erős marad ($\rho_L=0{,}263\to0{,}344$, 4-2. ábra). Ugyanakkor $\pm20\ \text{N}\,\text{m}$-nél ($i_d^*=-14{,}4\ \text{A}$, $i_q^*=\pm138{,}8\ \text{A}$) a telítődés miatt $L_{qq}=63{,}5\ \mu\text{H} < L_{dd}=67{,}2\ \mu\text{H}$ alakul ki. Ennek következtében a (4.4) diagonális detektor meredeksége előjelet vált ($k_H=+0{,}416\to -0{,}058$), miközben $L_{dq}=\mp22{,}4\ \mu\text{H}$ miatt $\varphi_\Delta=\mp47{,}4^\circ$-kal elfordul a főtengely (4.5). Zárt hurokban ez pozitív visszacsatolást hoz létre, amelyet a $30\ \text{A}$-es $\varphi_\Delta$ utótábla nem stabilizál (indokolva az 5.3.2–5.3.3. alfejezet teljes mátrixos előrejelzését és érzékenységi kapuját).
 
-**SMO-munkapontok.** Üresjáratban $\pm500$, $\pm1000$ és $\pm2000\ \text{min}^{-1}$-en az RMS-szöghiba $0{,}57^\circ$, $1{,}96^\circ$ és $4{,}25^\circ$ (az egy lépés alatti $1{,}20^\circ$, $2{,}40^\circ$, $4{,}80^\circ$ elfordulással összhangban lévő feszültség-, diszkretizációs és ütemezési késés miatt, amelyet az 5.2.1., 5.2.3. és 5.4.2. alfejezet $w_u=0{,}568$ súlyozással és Cayley-forgatással szüntet meg). Terhelésen a nyílt hurkú hiba $\le 13{,}84^\circ$ maradt, zárt hurokban viszont a $24$ motoros pontból $10$-ben megfordult az átlagnyomaték (nyolcban $95{,}3^\circ\ldots134{,}9^\circ$, két $\pm1000\ \text{min}^{-1}$-es, $\pm10\ \text{N}\,\text{m}$-es ponton $28{,}72^\circ$ és $29{,}00^\circ$ RMS-hibával), míg mind a $24$ generátoros pont helyes maradt (6-4. ábra).
+**SMO-munkapontok.** Üresjáratban $\pm500$, $\pm1000$ és $\pm2000\ \text{min}^{-1}$-en az RMS-szöghiba $0{,}57^\circ$, $1{,}96^\circ$ és $4{,}25^\circ$. Ez megfelel az egy lépés alatti $1{,}20^\circ$, $2{,}40^\circ$ és $4{,}80^\circ$ elfordulásból fakadó feszültség-, diszkretizációs és ütemezési késésnek, amelyet az 5.2.1., 5.2.3. és 5.4.2. alfejezet $w_u=0{,}568$ súlyozással és Cayley-forgatással szüntet meg. Terhelésen a nyílt hurkú hiba $\le 13{,}84^\circ$ maradt, zárt hurokban viszont a $24$ motoros pontból $10$-ben megfordult az átlagnyomaték (nyolcban $95{,}3^\circ\ldots134{,}9^\circ$, két $\pm1000\ \text{min}^{-1}$-es, $\pm10\ \text{N}\,\text{m}$-es ponton $28{,}72^\circ$ és $29{,}00^\circ$ RMS-hibával), míg mind a $24$ generátoros pont helyes maradt (6-4. ábra).
 
 ![Az SMO-munkapontok villamos RMS-szöghibája nyílt és zárt hurokban](<../abrak/figures/chapter9/comparison/comparison_smo_angle_rms_open_closed.png>)
 
 *6-4. ábra: A kiinduló becslő SMO-munkapontjainak villamos RMS-szöghibája a $0{,}4\ldots0{,}5\ \text{s}$-os ablakban. Balra a nyílt, jobbra a zárt hurkú próbák eredményei láthatók. A vörös keret a kéréssel ellentétes előjelű átlagnyomatékot jelöl.*
 
-Motoros üzemben három modellhiba azonos irányba tolja el a fázist: az alulbecsült $R_s^r=3{,}75\ \text{m}\Omega$ ($20\ \text{N}\,\text{m}$-nél $\Delta u_R=0{,}59\ \text{V}$, azaz $500\ \text{min}^{-1}$-en $12{,}8^\circ$, $1000\ \text{min}^{-1}$-en $6{,}5^\circ$ elfordulás), a $k_s=0{,}001\ \text{A}^{-1}$ miatti ezredére gyengült (4.9) integrátor (amely a (4.7)-ból elhagyott csatolással együtt torzít), valamint a (4.6) megfigyelő ($L_{dq}=0$) és a (4.10) $\vartheta_{\mathrm{flux}}$ korrekció ellentmondása ($20\ \text{N}\,\text{m}$-nél $+12{,}5^\circ$). A nyomaték felfutásakor ezek együtt átléphetik a $2\theta$-detektor $\pm90^\circ$-os vonzási tartományát, így a HFI és az SMO $84$ terhelt zárt hurkú próbájából $29$ adott ellentétes nyomatékot.
+Motoros üzemben három modellhiba azonos irányba tolja el a fázist: az alulbecsült $R_s^r=3{,}75\ \text{m}\Omega$ ($20\ \text{N}\,\text{m}$-nél $\Delta u_R=0{,}59\ \text{V}$, azaz $500\ \text{min}^{-1}$-en $12{,}8^\circ$, $1000\ \text{min}^{-1}$-en $6{,}5^\circ$ elfordulás), a $k_s=0{,}001\ \text{A}^{-1}$ miatti ezredére gyengült (4.9) integrátor (amely a (4.7)-ből elhagyott csatolással együtt torzít), valamint a (4.6) megfigyelő ($L_{dq}=0$) és a (4.10) $\vartheta_{\mathrm{flux}}$ korrekció ellentmondása ($20\ \text{N}\,\text{m}$-nél $+12{,}5^\circ$). A nyomaték felfutásakor ezek együtt átléphetik a $2\theta$-detektor $\pm90^\circ$-os vonzási tartományát, így a HFI és az SMO $84$ terhelt zárt hurkú próbájából $29$ adott ellentétes nyomatékot.
 
-**HFI–SMO átváltás.** Mind a négy terheletlen zárt hurkú rámpa végigfutott ($4{,}16^\circ\ldots11{,}40^\circ$ RMS), ám mind a nyolc terhelt zárt hurkú átváltás sikertelen lett: kettő leállt, hat pedig $63{,}07^\circ\ldots102{,}53^\circ$ RMS-szöghibát adott (F-11. ábra).
+**HFI–SMO átváltás.** Mind a négy terheletlen zárt hurkú rámpa végigfutott ($4{,}16^\circ\ldots11{,}40^\circ$ RMS), ám mind a nyolc terhelt zárt hurkú átváltás sikertelen lett: kettő leállt, hat pedig $63{,}07^\circ\ldots102{,}53^\circ$ RMS-szöghibát adott (F-12. ábra).
 
 ### 6.5.3. Az eredeti üzemi profilok
 
-A mérsékelt tartományban a becslő mind az öt kormányzási profilon végig működött (zárt hurkú RMS-szöghiba: $2{,}70^\circ\ldots6{,}74^\circ$). A három célzott terhelési próbában a munkaponti vizsgálatok során azonosított hibák ismét jelentkeztek (F-14. és F-12. ábra). Kis sebességen a diagonális HFI elvesztette a követést, így zárt hurokban $113{,}62^\circ$ szöghiba és $16{,}14\ \text{N}\,\text{m}$ nyomatékhiba adódott. A $350\ \text{min}^{-1}$-ről induló nagy sebességű profilon az SMO átvette és megtartotta a fordított pólust ($175{,}15^\circ$ nyílt, $103{,}91^\circ$ és $18{,}28\ \text{N}\,\text{m}$ zárt hurokban). A terhelt átváltási próba $t=7{,}13\ \text{s}$-nál túlcsordulás miatt leállt.
+A mérsékelt tartományban a becslő mind az öt kormányzási profilon végig működött (zárt hurkú RMS-szöghiba: $2{,}70^\circ\ldots6{,}74^\circ$). A három célzott terhelési próbában a munkaponti vizsgálatok során azonosított hibák ismét jelentkeztek (F-13. és F-14. ábra). Kis sebességen a diagonális HFI elvesztette a követést, így zárt hurokban $113{,}62^\circ$ szöghiba és $16{,}14\ \text{N}\,\text{m}$ nyomatékhiba adódott. A $350\ \text{min}^{-1}$-ről induló nagy sebességű profilon az SMO átvette és megtartotta a fordított pólust ($175{,}15^\circ$ nyílt, $103{,}91^\circ$ és $18{,}28\ \text{N}\,\text{m}$ zárt hurokban). A terhelt átváltási próba $t=7{,}13\ \text{s}$-nál túlcsordulás miatt leállt.
 
 ### 6.5.4. A polaritáshiba célzott diagnosztikája
 
 A $100\ \text{min}^{-1}$-es, $+5\ \text{N}\,\text{m}$-es nyomatékmegfordulás okát külön kontrollok tisztázták (6-5. ábra). A rögzített tengelyű teszt álló helyzetben és terhelve még helyesen döntött ($\theta_{\mathrm{RMS}}=1{,}15^\circ$, $\bar T=+5{,}54\ \text{N}\,\text{m}$), $100\ \text{min}^{-1}$-en viszont már terheletlenül is félfordulatos hibát adott ($178{,}50^\circ$ teljes, $1{,}59^\circ$ tengelyhiba). Terhelt forgásnál a rögzített és a PLL-sebességgel mozgatott próbatengely egyaránt $-4{,}64\ \text{N}\,\text{m}$-es átlagnyomatékot és $\approx 152{,}8^\circ$ RMS-hibát okozott. Amikor viszont a modellből ismert valódi sebesség kizárólag a próbatengelyt mozgatta (miközben a szabályozás a becsült szöget használta), a követés és a nyomatékirány azonnal helyreállt ($\theta_{\mathrm{RMS}}=0{,}60^\circ$, $\bar T=+5{,}53\ \text{N}\,\text{m}$).
 
-Ennek oka, hogy a $16\ \text{ms}$ különbséggel indított két ellentétes impulzus között a rotor $100\ \text{min}^{-1}$-en $38{,}4^\circ$-ot, $300\ \text{min}^{-1}$-en $115{,}2^\circ$-ot fordul el (a teljes $52\ \text{ms}$-os ciklus alatt $124{,}8^\circ$, illetve $374{,}4^\circ$), így a két impulzus iránya nem ellentétes, ráadásul nyomatékzár nélkül a pozitív impulzus túllépte az LF-tábla $i_d=+20\ \text{A}$ vágási határát. Az 5.3.4–5.3.5. alfejezet ezért $16$ ciklusra ($1{,}6\ \text{ms}$) rövidíti a mintánként követett tengelyű bipoláris pólusimpulzust, $\mathbf i_{\mathrm{ref}}=\mathbf 0$ nyomatékzárral és $\pm45^\circ$-os nyeregpont-kiléptetéssel.
+Ennek oka, hogy a $16\ \text{ms}$ különbséggel indított két ellentétes impulzus között a rotor $100\ \text{min}^{-1}$-en $38{,}4^\circ$-ot, $300\ \text{min}^{-1}$-en $115{,}2^\circ$-ot fordul el (a teljes $52\ \text{ms}$-os ciklus alatt $124{,}8^\circ$, illetve $374{,}4^\circ$), így a két impulzus iránya már nem ellentétes. Nyomatékzár nélkül ráadásul a pozitív impulzus túllépte az LF-tábla $i_d=+20\ \text{A}$ vágási határát. Az 5.3.4–5.3.5. alfejezet ezért $16$ ciklusra ($1{,}6\ \text{ms}$) rövidíti a mintánként követett tengelyű bipoláris pólusimpulzust, $\mathbf i_{\mathrm{ref}}=\mathbf 0$ nyomatékzárral és $\pm45^\circ$-os nyeregpont-kiléptetéssel.
 
 ![A polaritáskontrollok szöghibája és előjeles átlagnyomatéka](<../abrak/figures/chapter9/fig_9_polarity_control_results.png>)
 
@@ -203,17 +203,17 @@ A 6.5.1–6.5.4. alfejezet eredményei igazolják a kétágú HFI–SMO felépí
 
 ## 6.6. A teljes fluxustérképes helyzetbecslő MIL-vizsgálata
 
-A szimulációk azt vizsgálták, hogy a továbbfejlesztett becslő hogyan kezeli a 6.5. alfejezetben feltárt hibákat. A próbák az archivált alapváltozattal, az indulási javítási jelölttel és a holtidő-kompenzált C-változattal készültek. E változatok és a végleges ECU eltéréseit a 6-1. és az F-15. táblázat, valamint az F.4.3. alfejezet ismerteti. Az állóhelyzeti indítást (6.6.2. alfejezet) az átváltási és zavarelhárítási próbák (6.6.3. alfejezet), majd a paraméterérzékenységi vizsgálat és a párosított kontrollok követik (6.6.4–6.6.5. alfejezet).
+A szimulációk azt vizsgálták, hogy a továbbfejlesztett becslő hogyan kezeli a 6.5. alfejezetben feltárt hibákat. A próbák az archivált alapváltozattal, az indulási javítási jelölttel és a holtidő-kompenzált C-változattal készültek. E változatok és a végleges ECU eltéréseit a 6-1. és az F-10. táblázat, valamint az F.4.2. alfejezet ismerteti. Az állóhelyzeti indítást (6.6.2. alfejezet) az átváltási és zavarelhárítási próbák (6.6.3. alfejezet), majd a paraméterérzékenységi vizsgálat és a párosított kontrollok követik (6.6.4–6.6.5. alfejezet).
 
 ### 6.6.1. Inverter-holtidő és feszültségrekonstrukció a MIL-ben
 
-A MIL-modell a (6.1) névleges $d_x$ kitöltés helyett a kapcsolók holtidejét ($D_{\mathrm{dead}}=0{,}02425$, telítési határ $I_{\mathrm{slope}}=5{,}0\ \text{A}$, fél vivőperiódusos áramátlag $\bar i_x$) az effektív $d_{x,\mathrm{eff}}$ értékkel veszi figyelembe (F-18. ábra) [[26]](https://doi.org/10.1109/63.486169), [[33]](https://doi.org/10.1109/TIA.2005.844411):
+A MIL-modell a (6.1) névleges $d_x$ kitöltés helyett a kapcsolók holtidejét ($D_{\mathrm{dead}}=0{,}02425$, telítési határ $I_{\mathrm{slope}}=5{,}0\ \text{A}$, fél vivőperiódusos áramátlag $\bar i_x$) az effektív $d_{x,\mathrm{eff}}$ értékkel veszi figyelembe (F-15. ábra) [[26]](https://doi.org/10.1109/63.486169), [[33]](https://doi.org/10.1109/TIA.2005.844411):
 
 $$
 d_{x,\mathrm{eff}}
 =d_x-\frac{D_{\mathrm{dead}}}{2}\,\operatorname{sat}_{[-1;\,1]}\!\left(\frac{\bar i_x}{I_{\mathrm{slope}}}\right),
 \qquad
-x\in\{a,b,c\},
+x\in\{a,b,c\}.
 \tag{6.7}
 $$
 
@@ -221,13 +221,13 @@ A C-kód a PWM-kitöltésekből és a holtidő-korrekcióból állítja elő a m
 
 ### 6.6.2. Állóhelyzeti indulás, kezdőszög-függés és dinamikus HFI-rámpák
 
-**Állóhelyzeti indítás.** A $16$ kezdeti rotorszögön (becslő mindig $0^\circ$-on, $0{,}15\ \text{s}$-os végablakban megerősített pólussal, normál állapottal és $\le 30^\circ$ hibával minősítve) az alapváltozat $9/16$ esetben volt sikeres, míg hét szögön az ellenkező póluson maradt (F-16. ábra, F-13. táblázat) [[88]](https://doi.org/10.1109/TIA.2008.921418). A javítási jelölt $24$ szöget vizsgál. Ha $C_\mathrm{p}<1{,}0$ mellett az ellenpólus költsége $C_\mathrm{o}<0{,}5\,C_\mathrm{p}$, $180^\circ$-kal átfordítja a becsült szöget, így a rövid sorozat $12/12$, a $20\ \text{N}\,\text{m}$-es terheléslépcsős teljes profil pedig $10/10$ indulással sikerült $19{,}5\ldots29{,}1\ \text{ms}$ beállási idővel és $\le 1{,}10^\circ$ beállt hibával (6-6. ábra, F-15. ábra). Négy kezdőszögön ($45^\circ$, $90^\circ$, $240^\circ$, $270^\circ$) $\le 0{,}68^\circ$ hiba mellett $21{,}52\ldots21{,}92\ \text{N}\,\text{m}$ átlagnyomaték adódott az állandó paraméteres MTPA-referencia (2.2.2.) és a szögfüggő fluxustérkép eltérése miatt (a végleges ECU aktív pólusimpulzusát az 5.3.5. és 7.5. alfejezet tárgyalja).
+**Állóhelyzeti indítás.** A $16$ kezdeti rotorszögön ($0^\circ$-os becslőkezdőszöggel, a $0{,}15\ \text{s}$-os végablakban megerősített pólussal, normál állapottal és $\le 30^\circ$ hibával minősítve) az alapváltozat $9/16$ esetben volt sikeres, míg hét szögön az ellenkező póluson maradt (F-16. ábra, F-11. táblázat) [[88]](https://doi.org/10.1109/TIA.2008.921418). A javítási jelölt $24$ szöget vizsgál: ha $C_\mathrm{p}<1{,}0$ mellett az ellenpólus költsége $C_\mathrm{o}<0{,}5\,C_\mathrm{p}$, $180^\circ$-kal átfordítja a becsült szöget. Ezzel a rövid sorozat $12/12$, a $20\ \text{N}\,\text{m}$-es terheléslépcsős teljes profil pedig $10/10$ indulással sikerült, $19{,}5\ldots29{,}1\ \text{ms}$ beállási idővel és $\le 1{,}10^\circ$ beállt hibával (6-6. ábra, F-17. ábra). Négy kezdőszögön ($45^\circ$, $90^\circ$, $240^\circ$, $270^\circ$) $\le 0{,}68^\circ$ hiba mellett $21{,}52\ldots21{,}92\ \text{N}\,\text{m}$ átlagnyomaték adódott az állandó paraméteres MTPA-referencia (2.2.2. alfejezet) és a szögfüggő fluxustérkép eltérése miatt. A végleges ECU aktív pólusimpulzusát az 5.3.5. és a 7.5. alfejezet tárgyalja.
 
 ![Az állóhelyzeti indulás sikeressége a rotor kezdeti villamos szöge szerint](<../abrak/figures/chapter9/fig_9_21_startup_angle_sweep.png>){width=90%}
 
 *6-6. ábra: Beállt villamos csúcsszöghiba a kezdeti rotorszög szerint, az első tekercsrendszeren.*
 
-**Terheléses HFI-próbák és munkaponti feltételek.** A három zárt hurkú HFI-próba (zajos állóhelyzet $270^\circ$-on $0{,}1\ \text{A}$ áramzajjal, kilencpontos irányváltás az F-17. ábrán és $34$ pontos négynegyedes rámpasorozat) $0{,}2\ \text{s}$ türelmi idő után mindkét tekercsrendszeren vizsgálja a pólusfeltételt és az alábbi határokat ($5\ \text{rad/s}\approx 11{,}9\ \text{min}^{-1}$, $\Delta M=\bar T-T_{\mathrm{ref}}$ külön rögzítve):
+**Terheléses HFI-próbák és munkaponti feltételek.** A három zárt hurkú HFI-próba (zajos állóhelyzet $270^\circ$-on $0{,}1\ \text{A}$ áramzajjal, kilencpontos irányváltás az F-18. ábrán és $34$ pontos négynegyedes rámpasorozat) $0{,}2\ \text{s}$ türelmi idő után mindkét tekercsrendszeren vizsgálja a pólusfeltételt és az alábbi határokat ($5\ \text{rad/s}\approx 11{,}9\ \text{min}^{-1}$, $\Delta M=\bar T-T_{\mathrm{ref}}$ külön rögzítve):
 
 $$
 |\Delta\theta_e|\le 10{,}0^\circ,
@@ -264,7 +264,7 @@ A $15$ pontos, hat $\pm90^\circ$-os szöglökést és három vivőkimaradást ta
 
 ### 6.6.4. Paraméter-érzékenységi és robusztussági vizsgálat
 
-**Paraméter-érzékenységi szűrés.** Az állóhelyzeti HFI- ($0\to20\ \text{N}\,\text{m}$, $0{,}6\ \text{s}$/pont) és a terhelt HFI–SMO átváltási ($0\to600\ \text{min}^{-1}$, $10\ \text{N}\,\text{m}$, $0{,}8\ \text{s}$/pont) profil nyolc perturbációval együtt $18$ futást adott, az utolsó $0{,}15\ \text{s}$-on értékelve, aktív (6.7) holtidő-modellel és C nyelvű kompenzációval (részletek: F-14. táblázat). A $18$ futásból $16$ teljesült $<2{,}5^\circ$ RMS-hibával (6-10. ábra). Kizárólag a $4\times$-es ADC-kvantálás ($\approx0{,}62\ \text{A}$) nyomta el a HFI-irányinformációt ($46{,}50^\circ$ és $91{,}47^\circ$ RMS). A mágneses táblák $\pm10\%$-os skálázásánál az állóhelyzeti HFI-hiba $1{,}15^\circ$ és $1{,}30^\circ$ maradt, de az átlagnyomaték $1{,}69$ és $2{,}34\ \text{N}\,\text{m}$-rel eltért.
+**Paraméter-érzékenységi szűrés.** Az állóhelyzeti HFI- ($0\to20\ \text{N}\,\text{m}$, $0{,}6\ \text{s}$/pont) és a terhelt HFI–SMO átváltási ($0\to600\ \text{min}^{-1}$, $10\ \text{N}\,\text{m}$, $0{,}8\ \text{s}$/pont) profil nyolc perturbációval együtt $18$ futást adott, az utolsó $0{,}15\ \text{s}$-on értékelve, aktív (6.7) holtidő-modellel és C nyelvű kompenzációval (részletek: F-12. táblázat). A $18$ futásból $16$ teljesült $<2{,}5^\circ$ RMS-hibával (6-10. ábra). Kizárólag a $4\times$-es ADC-kvantálás ($\approx0{,}62\ \text{A}$) nyomta el a HFI-irányinformációt ($46{,}50^\circ$ és $91{,}47^\circ$ RMS). A mágneses táblák $\pm10\%$-os skálázásánál az állóhelyzeti HFI-hiba $1{,}15^\circ$ és $1{,}30^\circ$ maradt, de az átlagnyomaték $1{,}69$ és $2{,}34\ \text{N}\,\text{m}$-rel eltért.
 
 ![A beállt villamos RMS-szöghiba a két üzemi profilon](<../abrak/figures/chapter9/fig_9_perturbation_matrix.png>)
 
@@ -292,7 +292,7 @@ A rögzített motormodellű (három felharmonikussal és Hermite-interpolációs
 | 1400 / 20 | SMO | 0,833 | — | 0,960 |
 | 0 / 0 (visszatérés) | HFI | 3,443 | — | 3,453 |
 
-Az SMO hatodik harmonikus korrekciója $800$ és $1400\ \text{min}^{-1}$-en ($20\ \text{N}\,\text{m}$) $79{,}26\%$-kal és $83{,}03\%$-kal csökkentette a szöghiba hatodik harmonikusát (F-16. táblázat), ám a teljes RMS-hiba legfeljebb $0{,}52^\circ$-kal, az átlagos nyomatékhiba csak $0{,}0060\ldots0{,}0065\ \text{N}\,\text{m}$-rel változott, ami alátámasztja az átlagfluxus-tábla használatát az ECU-n futó SMO-ban (6-1. táblázat, 5.4.1. alfejezet). A HFI-prediktor kontrolljában üresjáratban az Euler-, $20\ \text{N}\,\text{m}$-en az RK4-változat pontosabb (a két csúcshiba $1{,}047^\circ$ és $3{,}386^\circ$, az ECU az (5.12) középponti prediktort használja). A $120^\circ/\text{s}$-os parkolási profil első $1{,}6\ \text{s}$-án ($25{,}9\ \text{ms}$ behúzással) a névleges becslő $[0{,}2;1{,}6]\ \text{s}$-ban $1{,}017^\circ$ RMS-, $2{,}49^\circ$ csúcshibát és $0{,}482\ \text{N}\,\text{m}$ nyomaték-MAE-t ért el (indulással együtt $1{,}117^\circ$ RMS, $4{,}47^\circ$ csúcs).
+Az SMO hatodik harmonikus korrekciója $800$ és $1400\ \text{min}^{-1}$-en ($20\ \text{N}\,\text{m}$) $79{,}26\%$-kal és $83{,}03\%$-kal csökkentette a szöghiba hatodik harmonikusát (F-13. táblázat). A teljes RMS-hiba azonban legfeljebb $0{,}52^\circ$-kal, az átlagos nyomatékhiba pedig csak $0{,}0060\ldots0{,}0065\ \text{N}\,\text{m}$-rel változott, ami alátámasztja az átlagfluxus-tábla alkalmazását az ECU-n futó SMO-ban (6-1. táblázat, 5.4.1. alfejezet). A HFI-prediktor kontrolljában üresjáratban az Euler-, $20\ \text{N}\,\text{m}$-en az RK4-változat pontosabb (a két csúcshiba $1{,}047^\circ$ és $3{,}386^\circ$, az ECU az (5.12) középponti prediktort használja). A $120^\circ/\text{s}$-os parkolási profil első $1{,}6\ \text{s}$-án ($25{,}9\ \text{ms}$ behúzással) a névleges becslő $[0{,}2;1{,}6]\ \text{s}$-ban $1{,}017^\circ$ RMS-, $2{,}49^\circ$ csúcshibát és $0{,}482\ \text{N}\,\text{m}$ nyomaték-MAE-t ért el (indulással együtt $1{,}117^\circ$ RMS, $4{,}47^\circ$ csúcs).
 
 ### 6.6.6. A kiinduló és a továbbfejlesztett eljárás MIL-összevetése
 

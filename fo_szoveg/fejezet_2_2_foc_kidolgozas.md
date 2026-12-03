@@ -1,6 +1,6 @@
 ## 2.2. IPMSM mezőorientált szabályozása
 
-A 2.1. alfejezet a motor áramából és fluxusából vezette le a nyomatékot. A mezőorientált szabályozás (FOC) a nyomatékigényhez választ áramreferenciát az üzemi korlátok között. A forgórésszel együtt forgó $dq$ rendszerben az állórész szinuszos áramainak alapösszetevője állandósult üzemben egyenmennyiség. A két tengely áramhibájából arányos–integráló (PI) szabályozó képez feszültségkorrekciót [[16]](https://doi.org/10.1002/9780470876541). A forgási indukált feszültséget és a mágneses csatolást a fluxustérképből számított előrecsatolás kezeli.
+A 2.1. alfejezet a motor áramából és fluxusából vezette le a nyomatékot. A mezőorientált szabályozás (FOC) a nyomatékigényhez választ áramreferenciát az üzemi korlátok között. A forgórésszel együtt forgó $dq$ rendszerben az állórész szinuszos áramainak alapösszetevője állandósult üzemben konstans. A két tengely áramhibájából arányos–integráló (PI) szabályozó képez feszültségkorrekciót [[16]](https://doi.org/10.1002/9780470876541). A forgási indukált feszültséget és a mágneses csatolást a fluxustérképből számított előrecsatolás kezeli.
 
 ### 2.2.1. Két időléptékű felépítés
 
@@ -23,7 +23,7 @@ i_{d,\mathrm{MTPA}}=
 \tag{2.13}
 $$
 
-**Feszültségkorlát és mezőgyengítés (FW).** SVPWM mellett a lineáris modulációs tartományban elérhető legnagyobb fázisfeszültség-csúcsérték $U_{\max}=U_{\mathrm{DC}}/\sqrt3=16{,}17\ \text{V}$ ($U_{\mathrm{DC}}=28\ \text{V}$). A 2.2.1. alfejezetben bevezetett, $1\ \text{ms}$-os ciklusú áramreferencia-generátor $k_v=0{,}89$ feszültségkihasználási tényezővel $U_{\mathrm{lim}}=k_v U_{\max}\approx14{,}4\ \text{V}$ feszültségkorlátot engedélyez, hogy $11\%$-os tartalék maradjon a belső áramszabályozó dinamikus beavatkozására, az inverter-holtidőre, a félvezető-feszültségesésre és a kis sebességű HFI-injektálásra. Nagy fordulatszámon, állandósult üzemben az eredő állórész-ellenállás ($R_\Sigma$) és az áramderiváltak elhanyagolásával az állandóparaméterű feszültségellipszis középpontja a $(-\Psi_{\mathrm{PM}}/L_d,0)$ pontban fekszik ($I_{\mathrm{ch}}=\Psi_{\mathrm{PM}}/L_d\approx147\ \text{A}$, $L_d=84{,}7\ \mu\text{H}$ mellett), a szabályozó $U_{\mathrm{lim}}$ korlátjával [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013):
+**Feszültségkorlát és mezőgyengítés (FW).** SVPWM mellett a lineáris modulációs tartományban elérhető legnagyobb fázisfeszültség-csúcsérték $U_{\max}=U_{\mathrm{DC}}/\sqrt3=16{,}17\ \text{V}$. A 2.2.1. alfejezetben bevezetett, $1\ \text{ms}$-os ciklusú áramreferencia-generátor $k_v=0{,}89$ feszültségkihasználási tényezővel $U_{\mathrm{lim}}=k_v U_{\max}\approx14{,}4\ \text{V}$ feszültségkorlátot engedélyez, hogy $11\%$-os tartalék maradjon a belső áramszabályozó dinamikus beavatkozására, az inverter-holtidőre, a félvezető-feszültségesésre és a kis sebességű HFI-injektálásra. Nagy fordulatszámon, állandósult üzemben az eredő állórész-ellenállás ($R_\Sigma$) és az áramderiváltak elhanyagolásával az állandó paraméterű feszültségellipszis középpontja a $(-\Psi_{\mathrm{PM}}/L_d,0)$ pontban fekszik ($I_{\mathrm{ch}}=\Psi_{\mathrm{PM}}/L_d\approx147\ \text{A}$ karakterisztikus áram, $L_d=84{,}7\ \mu\text{H}$ mellett), a szabályozó $U_{\mathrm{lim}}$ korlátjával [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013):
 
 $$
 \left(\Psi_{\mathrm{PM}}+L_di_d\right)^2+\left(L_qi_q\right)^2
@@ -35,11 +35,11 @@ A feszültséghatár elérésekor az FW PI-szabályozó negatív $\Delta i_{d,\m
 
 ![2-5. ábra: Projektparaméteres állandó modell és szögátlagolt fluxustáblák munkapontgörbéinek összehasonlítása](<../abrak/figures/chapter2/fig_5_10_operating_regions_dq_plane.png>)
 
-*2-5. ábra: Egy motorfél munkapontgörbéi a $dq$ áramsíkon állandó paraméterű (a) és szögátlagolt fluxustérképes (b) modellel. Zöld az MTPA, kék a mezőgyengítés, narancssárga az MTPV. A feszültséghatárok $2000$, $3000$ és $4500\ \text{min}^{-1}$-hez tartoznak.*
+*2-5. ábra: Egy motorfél munkapontgörbéi a $dq$ áramsíkon, állandó paraméterű (a) és szögátlagolt fluxustérképes (b) modellel.*
 
 ### 2.2.3. Gyors áramszabályozás
 
-A $T_s=100\ \mu\text{s}$ periódusú belső áramhurokban a $d$ és $q$ tengelyű $e_x=i_x^*-i_x$ ($x\in\{d,q\}$) áramhibát diszkrét, inkrementális PI-szabályozó dolgozza fel:
+A $T_s=100\ \mu\text{s}$ periódusú belső áramhurokban a $d$ és $q$ tengelyű $e_x=i_x^*-i_x$ áramhibát diszkrét, inkrementális PI-szabályozó dolgozza fel:
 
 $$
 \begin{gathered}
@@ -53,7 +53,7 @@ $$
 
 A belső modellen alapuló (IMC) hangolás $K_{i,x}/K_{p,x}=R_s/L_{xx}$ pólus–zérus kiejtéssel $K_{p,x}=L_{xx}/t_{cc}$, $K_{i,x}=R_s/t_{cc}$ erősítéseket ad (szimulációs $t_{cc}=0{,}45\ \text{ms}$ mellett $f_{\mathrm{bw}}\approx354\ \text{Hz}$, 2-2. táblázat) [[37]](https://doi.org/10.1109/28.658735). Az áramhurok kimenetét a (2.5) motormodellből származó teljes fluxustérképes előrecsatolás és az iránytartó $U_{\mathrm{lim}}$ feszültségkorlátozás egészíti ki telítésgátlással [[16]](https://doi.org/10.1002/9780470876541). A referencia és az előrecsatolás egyenleteit az F.3.1. alfejezet részletezi. A zárt hurkú áramkövetést a 7.3. alfejezet 7-5. ábrája mutatja be a próbapadon mért $(i_d, i_q)$ áramkomponensek alapján.
 
-**2-2. táblázat: A belső áramszabályozó PI-erősítései a szimulációs modellben és a beágyazott ECU-szoftverben.**
+**2-2. táblázat: A belső áramszabályozó PI-erősítései a szimulációs modellben és az ECU-szoftverben.**
 
 | Változat / fordulatszám-tartomány | $K_{p,d}$ [$\text{V/A}$] | $K_{p,q}$ [$\text{V/A}$] | $K_i$ [$\text{V/(A\,s)}$] |
 |:---|:---:|:---:|:---:|
@@ -64,7 +64,7 @@ A belső modellen alapuló (IMC) hangolás $K_{i,x}/K_{p,x}=R_s/L_{xx}$ pólus�
 
 ### 2.2.4. Moduláció, mintavételi késleltetés és holtidő-kompenzáció
 
-A $100\ \mu\text{s}$-os, középpontos (szimmetrikus) PWM-periódusban az analóg–digitális átalakítás a $50\ \mu\text{s}$-os periódusközép után $1{,}8\ \mu\text{s}$-os eltolással, $51{,}8\ \mu\text{s}$-nál indul, hogy a kapcsolási tranziensek és a holtidő okozta áramlengések lecsengjenek a mintavétel előtt. Az effektív áramminta időpontja a szűrési és átalakítási késleltetéssel együtt közel $56{,}8\ \mu\text{s}$ (2-6. ábra). A feszültségparancs érvényesüléséig a forgórész továbbfordul, ezért a Park-transzformációhoz az áramminta, az inverz Park-transzformációhoz a feszültség érvényesülésének időpontjára kell előretartani a szöget. Az ECU mindkét szöget a szenzor vagy a megfigyelő szög- és sebességjeléből ($\theta_{e,\mathrm{ctrl}}$, $\omega_{e,\mathrm{ctrl}}$) számítja, állandó villamos szögsebességet feltételezve [[16]](https://doi.org/10.1002/9780470876541):
+A $100\ \mu\text{s}$-os, középpontos (szimmetrikus) PWM-periódusban az analóg–digitális átalakítás az $50\ \mu\text{s}$-os periódusközép után $1{,}8\ \mu\text{s}$-os eltolással, $51{,}8\ \mu\text{s}$-nál indul, hogy a kapcsolási tranziensek és a holtidő okozta áramlengések lecsengjenek a mintavétel előtt. Az effektív áramminta időpontja a szűrési és átalakítási késleltetéssel együtt közel $56{,}8\ \mu\text{s}$ (2-6. ábra). A feszültségparancs érvényesüléséig a forgórész továbbfordul, ezért a Park-transzformációhoz az áramminta, az inverz Park-transzformációhoz a feszültség érvényesülésének időpontjára kell előretartani a szöget. Az ECU mindkét szöget a szenzor vagy a megfigyelő szög- és sebességjeléből ($\theta_{e,\mathrm{ctrl}}$, $\omega_{e,\mathrm{ctrl}}$) számítja, állandó villamos szögsebességet feltételezve [[16]](https://doi.org/10.1002/9780470876541):
 
 $$
 \begin{gathered}
