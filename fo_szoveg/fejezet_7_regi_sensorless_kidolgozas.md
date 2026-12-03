@@ -91,12 +91,12 @@ $$
 
 A $180^\circ$-os mágneses pólusirányt induláskor egy $52\ \text{ms}$-os, $\pm 2\ \text{V}$-os $\pm\hat d$ feszültségimpulzus-teszt választja ki [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418).
 
-## 4.5. A nagy sebességű SMO-ág
+## 4.5. A nagy sebességű SMO becslőág
 
 A nagy sebességű becslőág a (2.5) egyenlet lineáris, kereszttelítődést és térbeli felharmonikusokat elhanyagoló kiterjesztett indukált feszültségmodelljéből (EEMF, részletezés: F.3.4. alfejezet) [[22]](https://doi.org/10.1109/TIE.2003.809391) képzi az állórészáram-megfigyelőt:
 
 $$
-L_d^r\frac{\mathrm d\hat{\mathbf i}_{\alpha\beta}}{\mathrm dt}
+L_d^r\dot{\hat{\mathbf i}}_{\alpha\beta}
 =\mathbf u_{\alpha\beta}^{*}
 -R_s^r\hat{\mathbf i}_{\alpha\beta}
 +\hat\omega_S(L_d^r-L_q^r)\mathbf J\hat{\mathbf i}_{\alpha\beta}
@@ -104,12 +104,12 @@ L_d^r\frac{\mathrm d\hat{\mathbf i}_{\alpha\beta}}{\mathrm dt}
 \tag{4.6}
 $$
 
-Itt $(\cdot)^r$ a redukált modell paramétereit ($L_d^r,L_q^r$ az átlagos $L_{dd},L_{qq}$ táblából, $L_{dq}=0$, $R_s^r=3{,}75\ \text{m}\Omega$), $\mathbf u_{\alpha\beta}^{*}$ az SVPWM előtti feszültségparancsot, $\hat\omega_S$ az SMO-PLL becsült sebességét jelöli. A tényleges EEMF-egyenlet és a (4.6) megfigyelő különbségéből, a sebességi keresztcsatolás elhanyagolásával adódik a hibadinamika:
+Itt $(\cdot)^r$ a redukált modell paramétereit ($L_d^r,L_q^r$ az átlagos $L_{dd},L_{qq}$ táblából, $L_{dq}=0$, $R_s^r=3{,}75\ \text{m}\Omega$), $\mathbf u_{\alpha\beta}^{*}$ az SVPWM előtti feszültségparancsot, $\hat\omega_S$ az SMO fáziszárt hurkának becsült sebességét jelöli. A tényleges EEMF egyenlet és a (4.6) megfigyelő különbségéből, a sebességi keresztcsatolás elhanyagolásával adódik a hibadinamika:
 
 $$
 \mathbf s=\hat{\mathbf i}_{\alpha\beta}-\mathbf i_{\alpha\beta},
 \qquad
-L_d^r\frac{\mathrm d\mathbf s}{\mathrm dt}\approx -R_s^r\mathbf s+\mathbf e_{\alpha\beta}-\hat{\mathbf e}_{\alpha\beta}.
+L_d^r\dot{\mathbf s}\approx -R_s^r\mathbf s+\mathbf e_{\alpha\beta}-\hat{\mathbf e}_{\alpha\beta}.
 \tag{4.7}
 $$
 
@@ -117,7 +117,7 @@ A visszacsatolt $\hat{\mathbf e}_{\alpha\beta}$ feszültséget a Super-Twisting 
 
 $$
 \hat e=K_1\sqrt{|s|}\operatorname{sgn}(s)+z,
-\qquad \frac{\mathrm dz}{\mathrm dt}=K_2\operatorname{sgn}(s),
+\qquad \dot z=K_2\operatorname{sgn}(s),
 \tag{4.8}
 $$
 
@@ -143,21 +143,21 @@ A két eltérő motormodell ellentmondása azonban terhelésen $+0{,}60\ \text{r
 
 ## 4.6. Hiszterézises átváltás
 
-A hiszterézis $|n_H|>450\ \text{min}^{-1}$ fölött az SMO, $|n_S|<350\ \text{min}^{-1}$ alatt a HFI felé kapcsol [[96]](https://doi.org/10.1109/TPEL.2022.3151769). Átváltáskor a $w\in[0;1]$ súly (és vele $U_{\mathrm{inj}}=w U_{\mathrm{inj}}^*$) $5\ \text{ms}$ alatt fut át a két végérték között. A kimenet a rövidebb köríves $\Delta\theta_{HS}=W_\pi(\hat\theta_{H,\mathrm{out}}-\hat\theta_S)$ szögkeveréssel készül, miközben az SMO-integrátor állandósult indukált feszültséggel töltődik elő (visszaváltáskor $\hat\omega_H=\hat\omega_S$ és $\hat\theta_H=W(\hat\theta_S-\varphi_\Delta)$ adódik át, pontos egyenletek: F.3.4. alfejezet). Mivel a szögkeverés a $\Delta\theta_{HS}=\hat\theta_{H,\mathrm{out}}-\hat\theta_S$ eltérést $5\ \text{ms}$ alatt hidalja át, a kimeneti szög időderiváltjában megjelenik a zavaró áttűnési tag:
+A hiszterézis $|n_H|>450\ \text{min}^{-1}$ fölött az SMO, $|n_S|<350\ \text{min}^{-1}$ alatt a HFI felé kapcsol [[96]](https://doi.org/10.1109/TPEL.2022.3151769). Átváltáskor a $w\in[0;1]$ súly (és vele $U_{\mathrm{inj}}=w U_{\mathrm{inj}}^*$) $5\ \text{ms}$ alatt fut át a két végérték között. A kimenet a rövidebb köríves $\Delta\theta_{HS}=W_\pi(\hat\theta_{H,\mathrm{out}}-\hat\theta_S)$ szögkeveréssel készül, miközben az SMO integrátora állandósult indukált feszültséggel töltődik elő (visszaváltáskor $\hat\omega_H=\hat\omega_S$ és $\hat\theta_H=W(\hat\theta_S-\varphi_\Delta)$ adódik át, pontos egyenletek: F.3.4. alfejezet). Mivel a szögkeverés a $\Delta\theta_{HS}=\hat\theta_{H,\mathrm{out}}-\hat\theta_S$ eltérést $5\ \text{ms}$ alatt hidalja át, a kimeneti szög időderiváltjában megjelenik a zavaró áttűnési tag:
 
 $$
-\frac{\mathrm d\hat\theta_M}{\mathrm dt}
-=w\frac{\mathrm d\hat\theta_{H,\mathrm{out}}}{\mathrm dt}
-+(1-w)\frac{\mathrm d\hat\theta_S}{\mathrm dt}
-+\frac{\mathrm dw}{\mathrm dt}\,\Delta\theta_{HS}.
+\dot{\hat\theta}_M
+=w\dot{\hat\theta}_{H,\mathrm{out}}
++(1-w)\dot{\hat\theta}_S
++\dot w\,\Delta\theta_{HS}.
 \tag{4.11}
 $$
 
-Nagy $\mathrm dw/\mathrm dt$ meredekségnél ($|\mathrm dw/\mathrm dt|=200\ \text{s}^{-1}$) a két ág szögbecslésének eltérése hirtelen fázistolást, így áram- és nyomatéklökést kelt az áramszabályozóban.
+Nagy $\dot w$ meredekségnél ($|\dot w|=200\ \text{s}^{-1}$) a két ág szögbecslésének eltérése hirtelen fázistolást, így áram- és nyomatéklökést kelt az áramszabályozóban.
 
 ## 4.7. Az azonosított motoron kimutatható korlátok
 
-A 3.6. alfejezet referencia-bejárása $196$ munkapontban adja meg a differenciális induktivitásmátrix mind a négy elemét (3-5. ábra). A diagonális közelítés (4.4) szerinti $k_H=1-L_{dd}/L_{qq}$ detektormeredeksége ($\eta_H=+1$ mellett) a $196$ pontból $70$ esetben negatív: amikor nagy terhelésen $L_{qq}<L_{dd}$ alakul ki, az előjelváltás $90^\circ$-kal felcseréli a stabil és az instabil egyensúlyi tengelyt a (4.4) detektorban.
+A 3.6. alfejezet referenciabejárása $196$ munkapontban adja meg a differenciális induktivitásmátrix mind a négy elemét (3-5. ábra). A diagonális közelítés (4.4) szerinti $k_H=1-L_{dd}/L_{qq}$ detektormeredeksége ($\eta_H=+1$ mellett) a $196$ pontból $70$ esetben negatív: amikor nagy terhelésen $L_{qq}<L_{dd}$ alakul ki, az előjelváltás $90^\circ$-kal felcseréli a stabil és az instabil egyensúlyi tengelyt a (4.4) detektorban.
 
 ![4-2. ábra, felső panelek](<../abrak/figures/chapter7/fig_7_6_tensor_assumptions_marked_felso.png>)
 
@@ -173,20 +173,20 @@ A c) panel zöld görbéje viszont megmutatja, hogy a szimmetrizált keresztindu
 
 A kiinduló eljárás főbb korlátai három területen foglalhatók össze (5.6. alfejezet, 5-2. táblázat):
 
-- **A HFI-ág korlátai:** A csak főátlóbeli elemekkel számoló (4.4) detektor $k_H=1-L_{dd}/L_{qq}$ meredeksége erősen munkapontfüggő, nagy terhelésen pedig nullára csökken vagy előjelet vált. A kiinduló kód az előkészített szaliencia-erősítéskorrekciós és megbízhatósági keresőtáblát még nem kötötte be a (4.3) hibajelbe, ezért a PLL gyenge szaliencia mellett is korrigál. A (4.5) szerinti utólagos $\varphi_\Delta$ szögtábla durva, $30\ \text{A}$-es rácson tárolt, és elhagyja a 3.4. alfejezetben kimutatott 6. rendű térbeli felharmonikust (3-4. ábra). Emellett a $\pi$-periodikus detektor futás közben nem érzékeli a $180^\circ$-os póluscserét, az indulási impulzusteszt pedig lassú ($52\ \text{ms}$) és nyomatékzár hiányában zavarérzékeny.
-- **Az SMO-ág korlátai:** A (4.6) állórészi EEMF-árammegfigyelő $L_{dq}=0$-val számol, és a kimeneti (4.10) $\vartheta_{\mathrm{flux}}$ aktívfluxus-korrekció sem teszi egységessé az árammegfigyelő és a szögdetektor motormodelljét. A korai terhelésrámpán emiatt szimulációban $+0{,}60\ \text{rad}$ maradó szöghiba lépett fel. A rögzített, alulbecsült $R_s^r=3{,}75\ \text{m}\Omega$ ellenállás és a holtidő-kompenzálatlan $\mathbf u_{\alpha\beta}^{*}$ feszültségparancs terhelés- és hőmérsékletfüggő feszültséghibát okoz, amely kis sebességnél nagy szögeltéréshez vezet. A (4.9) korrekciót az utólag feltárt $k_s=0{,}001\ \text{A}^{-1}$ paraméterezési hiba is gyengíti ($1\ \text{A}$ áramhibánál az ideális kapcsolás ezredére csökkenti az integrátornövekményt). Végül a forgó vektorok explicit Euler-integrálása nagy fordulatszámon fázis- és amplitúdóhibát okoz, az irányváltás-tűrő $2\theta$-PLL pedig polaritásvak.
-- **Az átváltás korlátai:** A váltás kizárólag a $350/450\ \text{min}^{-1}$ sebességküszöbökön és rögzített $5\ \text{ms}$-os időzítőn alapul, a két becslés összhangját vagy megfigyelhetőségét ellenőrző minőségi kapu nélkül. HFI-ről SMO-ra váltáskor a gerjesztési amplitúdó már a keverés alatt csökken ($U_{\mathrm{inj}}=w U_{\mathrm{inj}}^*$), ami rontja a még súllyal szereplő HFI jel–zaj viszonyát. Eközben a két ág közötti $\Delta\theta_{HS}$ szögeltérés a (4.11) szerinti $(\mathrm dw/\mathrm dt)\,\Delta\theta_{HS}$ tag révén gyors fázistolást, sebesség- és áramlökést okozhat.
+- **A HFI becslőág korlátai:** A csak főátlóbeli elemekkel számoló (4.4) detektor $k_H=1-L_{dd}/L_{qq}$ meredeksége erősen munkapontfüggő, nagy terhelésen pedig nullára csökken vagy előjelet vált. A kiinduló kód az előkészített szaliencia-erősítéskorrekciós és megbízhatósági keresőtáblát még nem kötötte be a (4.3) hibajelbe, ezért a PLL gyenge szaliencia mellett is korrigál. A (4.5) szerinti utólagos $\varphi_\Delta$ szögtábla durva, $30\ \text{A}$-es rácson tárolt, és elhagyja a 3.4. alfejezetben kimutatott 6. rendű térbeli felharmonikust (3-4. ábra). Emellett a $\pi$-periodikus detektor futás közben nem érzékeli a $180^\circ$-os póluscserét, az indulási impulzusteszt pedig lassú ($52\ \text{ms}$) és nyomatékzár hiányában zavarérzékeny.
+- **Az SMO becslőág korlátai:** A (4.6) állórészi EEMF árammegfigyelő $L_{dq}=0$-val számol, és a kimeneti (4.10) $\vartheta_{\mathrm{flux}}$ aktívfluxus-korrekció sem teszi egységessé az árammegfigyelő és a szögdetektor motormodelljét. A korai terhelésrámpán emiatt szimulációban $+0{,}60\ \text{rad}$ maradó szöghiba lépett fel. A rögzített, alulbecsült $R_s^r=3{,}75\ \text{m}\Omega$ ellenállás és a holtidővel nem korrigált $\mathbf u_{\alpha\beta}^{*}$ feszültségparancs terhelés- és hőmérsékletfüggő feszültséghibát okoz, amely kis sebességnél nagy szögeltéréshez vezet. A (4.9) korrekciót az utólag feltárt $k_s=0{,}001\ \text{A}^{-1}$ paraméterezési hiba is gyengíti ($1\ \text{A}$ áramhibánál az ideális kapcsolás ezredére csökkenti az integrátornövekményt). Végül a forgó vektorok explicit Euler-integrálása nagy fordulatszámon fázis- és amplitúdóhibát okoz, az irányváltás-tűrő $2\theta$-PLL pedig polaritásvak.
+- **Az átváltás korlátai:** A váltás kizárólag a $350/450\ \text{min}^{-1}$ sebességküszöbökön és rögzített $5\ \text{ms}$-os időzítőn alapul, a két becslés összhangját vagy megfigyelhetőségét ellenőrző minőségi kapu nélkül. HFI-ről SMO-ra váltáskor a gerjesztési amplitúdó már a keverés alatt csökken ($U_{\mathrm{inj}}=w U_{\mathrm{inj}}^*$), ami rontja a még súllyal szereplő HFI jel–zaj viszonyát. Eközben a két ág közötti $\Delta\theta_{HS}$ szögeltérés a (4.11) szerinti $\dot w\,\Delta\theta_{HS}$ tag révén gyors fázistolást, sebesség- és áramlökést okozhat.
 
 ## 4.8. A továbbfejlesztett becslő tervezési követelményei
 
 A 4.7. alfejezetben feltárt korlátokból (5-2. táblázat) négy tervezési követelmény adódik az 5. fejezetben kidolgozott architektúrára:
 
-- **Teljes mátrixú HFI-előrejelzés (5.3. alfejezet):** A kis sebességű ágnak utólagos szögtábla helyett közvetlenül a kereszttelítődést és a 6. térbeli felharmonikust is tartalmazó differenciális induktivitásmátrixból kell előrejeleznie a jelöltszögek áramválaszát, a szögkorrekciót pedig irány-érzékenységi kapuhoz kell kötnie.
+- **Teljes mátrixú HFI előrejelzés (5.3. alfejezet):** A kis sebességű ágnak utólagos szögtábla helyett közvetlenül a kereszttelítődést és a 6. térbeli felharmonikust is tartalmazó differenciális induktivitásmátrixból kell előrejeleznie a jelöltszögek áramválaszát, a szögkorrekciót pedig irányérzékenységi kapuhoz kell kötnie.
 - **Nyomatékzár melletti polaritásazonosítás (5.3.5. alfejezet):** Álló helyzetben a tengelyirány meghatározását rövid bipoláris gerjesztés követi. Az áramreferenciát nullán kell tartani, amíg a próba egyértelműen meg nem adja a mágneses polaritást. Csak ezután engedélyezhető a nyomatékképzés.
-- **Fluxustérképes SMO és normatartó integrálás (5.4. alfejezet):** A nagy sebességű ágnak a 3.2. alfejezetben azonosított eredő ellenálláshoz igazított modell-ellenállást ($R_s=8{,}0\ \text{m}\Omega$) és a holtidő-korrigált feszültséget kell használnia, a megfigyelt feszültséget pedig implicit diszkretizálással és normatartó integrálással kell a fluxustérképes modellhez illesztenie.
+- **Fluxustérképes SMO és normatartó integrálás (5.4. alfejezet):** A nagy sebességű ágnak a 3.2. alfejezetben azonosított eredő ellenálláshoz igazított ellenállásmodellt ($R_s=8{,}0\ \text{m}\Omega$) és holtidővel korrigált feszültséget kell használnia, a megfigyelt feszültséget pedig implicit diszkretizálással és normatartó integrálással kell a fluxustérképes modellhez illesztenie.
 - **Minőségkapuzott átváltás és előtöltés (5.5. alfejezet):** Az átváltást pusztán időzítő helyett minőségkapuzott állapotgépnek, konvergált inaktív ági előtöltésnek és átadási vivőkioltásnak kell vezérelnie, hogy az ágváltás tranziens szögugrás nélkül menjen végbe.
 
-Az 5. fejezet teljes fluxustérképes becslője az itt azonosított terhelésfüggő hibákra és az átváltáskor fellépő szögugrásra ad megoldást (5.6. alfejezet, 5-2. táblázat, valamint a részletes egyenletek: F.3.5. alfejezet). A kiinduló becslő MIL-hibaelemzését a 6.5., a továbbfejlesztett becslő szimulációs vizsgálatát és részleges összevetését a 6.6., a próbapadi validációt pedig a 7. fejezet mutatja be.
+Az 5. fejezet teljes fluxustérképes becslője az itt azonosított terhelésfüggő hibákra és az átváltáskor fellépő szögugrásra ad megoldást (5.6. alfejezet, 5-2. táblázat, részletes egyenletek: F.3.5. alfejezet). A kiinduló becslő szimulációs hibaelemzését a 6.5., a továbbfejlesztett becslő szimulációs vizsgálatát és részleges összevetését a 6.6., a próbapadi validációt pedig a 7. fejezet mutatja be.
 
 ## Irodalomjegyzék
 

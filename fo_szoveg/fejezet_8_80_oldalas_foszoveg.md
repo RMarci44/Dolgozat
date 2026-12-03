@@ -54,11 +54,11 @@ L_{qd} & L_{qq}
 \tag{5.2}
 $$
 
-A megfigyelőben az áramderivált számításához használt differenciális induktivitásmátrixot $\mathbf L_{dq,\mathrm{obs}}$ jelöli. Kiolvasás előtt a szoftver ellenőrzi a $|i_d|,|i_q|\le350\ \text{A}$ érvényességi határt, ezen belül pedig a táblaperemre ($[-260;+80]\ \text{A}$, illetve $[-260;+260]\ \text{A}$) korlátozza az indexeket. Az invertálhatóságot a $D=\det\mathbf L_{dq,\mathrm{obs}}=L_{dd}L_{qq}-L_{dq}L_{qd}>10^{-10}\ \text{H}^2$ feltétel biztosítja, amelynek sérülésekor a kiértékelés érvénytelennek minősül. A fejezet egyenleteiben $R_s=8{,}0\ \text{m}\Omega$ a megfigyelő rögzített, összevont állórész-modell-ellenállása, amely közel áll a 3.2. alfejezet $R_\Sigma(22\,{}^\circ\text{C})=7{,}82\ \text{m}\Omega$ értékéhez (a hőmérsékletfüggő adaptáció lehetőségeit a 7.8. alfejezet tárgyalja).
+A megfigyelőben az áramderivált számításához használt differenciális induktivitásmátrixot $\mathbf L_{dq,\mathrm{obs}}$ jelöli. Kiolvasás előtt a szoftver ellenőrzi a $|i_d|,|i_q|\le350\ \text{A}$ érvényességi határt, ezen belül pedig a táblaperemre ($[-260;+80]\ \text{A}$, illetve $[-260;+260]\ \text{A}$) korlátozza az indexeket. Az invertálhatóságot a $D=\det\mathbf L_{dq,\mathrm{obs}}=L_{dd}L_{qq}-L_{dq}L_{qd}>10^{-10}\ \text{H}^2$ feltétel biztosítja, amelynek sérülésekor a kiértékelés érvénytelennek minősül. A fejezet egyenleteiben $R_s=8{,}0\ \text{m}\Omega$ a megfigyelő rögzített, összevont állórész-ellenállása, amely közel áll a 3.2. alfejezet $R_\Sigma(22\,{}^\circ\text{C})=7{,}82\ \text{m}\Omega$ értékéhez (a hőmérsékletfüggő adaptáció lehetőségeit a 7.8. alfejezet tárgyalja).
 
 ### 5.1.2. Szimmetrizálás és hasonlósági forgatás
 
-A 3. fejezetben azonosított nyers induktivitástábla a forgó motor állandósult feszültségmérlegéből, szomszédos áramrácspontok fluxuskülönbségéből készült. Ezzel szemben a kis sebességű szögbecslés a $2{,}5\ \text{kHz}$-es vivőfeszültségre adott nagyfrekvenciás áramválasz irányát követi. A nyers táblával végzett próbapadi mérésekben ezért az állandósult villamos szöghiba terhelésfüggő eltolást mutatott: kis pozitív áramnál negatív maradt (közel $-8{,}4^\circ$ csúccsal), közepes terhelésen megszűnt, nagy áramon pedig pozitív előjelet vett fel (5-2. ábra (b) panel). A megfigyelőben használt, szög szerint átlagolt $\bar{\mathbf L}_{dq,\mathrm{obs}}$ keresőtábla ezért két lépésben — a kereszttagok szimmetrizálásával és ortogonális hasonlósági forgatással — igazítja a modellt a nagyfrekvenciás áramválaszhoz.
+A 3. fejezetben azonosított nyers induktivitástábla a forgó motor állandósult feszültségmérlegéből, szomszédos áramrácspontok fluxuskülönbségéből készült. Ezzel szemben a kis sebességű szögbecslés a $2{,}5\ \text{kHz}$-es vivőfeszültségre adott nagyfrekvenciás áramválasz irányát követi. A nyers táblával végzett próbapadi mérésekben ezért az állandósult villamos szöghiba terhelésfüggő eltolást mutatott: kis pozitív áramnál negatív maradt (közel $-8{,}4^\circ$ csúccsal), közepes terhelésen megszűnt, nagy áramon pedig pozitív előjelet vett fel (5-2. ábra (b) panel). A megfigyelőben használt, szög szerint átlagolt $\bar{\mathbf L}_{dq,\mathrm{obs}}$ keresőtábla ezért két lépésben, a kereszttagok szimmetrizálásával és ortogonális hasonlósági forgatással igazítja a modellt a nagyfrekvenciás áramválaszhoz.
 
 Konzervatív koenergiafüggvény ($W_{\mathrm{co}}(i_d,i_q)$) esetén a Schwarz-tétel szerint a két kereszttag egyenlő ($L_{dq}=\partial^2 W_{\mathrm{co}}/\partial i_d\partial i_q=L_{qd}$) [[39]](https://doi.org/10.1109/TIA.2003.816538), [[57]](https://doi.org/10.1109/CDC.2014.7040330), a forgó méréssel azonosított nyers táblákban azonban az ohmos és inverteres feszültségmodell maradó hibája miatt eltértek egymástól (3.6. alfejezet). Az első lépés ezért az üzemi tartományban mindkét nyers kereszttagot a számtani átlagukkal helyettesíti:
 
@@ -99,7 +99,7 @@ $$
 \tag{5.4}
 $$
 
-és ugyanezzel a szerkezettel egészül ki a forgási feszültséghez tartozó $\boldsymbol\lambda^\perp(\mathbf i_{dq},\theta_e)$ fluxusvektor is. A $\cos(6\theta_e)$ és $\sin(6\theta_e)$ tényezőket a szoftver hatodrendű Csebisev-polinom-rekurzióval állítja elő, külön trigonometrikus függvényhívás nélkül [[122]](https://doi.org/10.1201/9781420036114). Az 5-3. ábra igazolja, hogy míg üresjáratban ($\phi_6=0^\circ$) a nyers hatodik tábla is közel tizedére csökkenti a szöghiba-hullámot, terhelésen a fázis- és amplitúdó-kalibráció elengedhetetlen.
+és ugyanezzel a szerkezettel egészül ki a forgási feszültséghez tartozó $\boldsymbol\lambda^\perp(\mathbf i_{dq},\theta_e)$ fluxusvektor is. A $\cos(6\theta_e)$ és $\sin(6\theta_e)$ tényezőket a szoftver hatodrendű Csebisev-polinomok rekurziójával állítja elő, külön trigonometrikus függvényhívás nélkül [[122]](https://doi.org/10.1201/9781420036114). Az 5-3. ábra igazolja, hogy míg üresjáratban ($\phi_6=0^\circ$) a nyers hatodik tábla is közel tizedére csökkenti a szöghiba hullámosságát, terhelésen a fázis- és amplitúdó-kalibráció elengedhetetlen.
 
 ![5-3. ábra, felső panelek](<../abrak/figures/chapter8/fig_8_2b_sixth_harmonic_compensation_felso.png>)
 
@@ -182,11 +182,11 @@ $$
 
 ## 5.3. Nagyfrekvenciás injektálás kis sebességnél
 
-Míg a kiinduló HFI-algoritmus a becsült $\hat q$ tengelyre vetített skalár áramválaszból képezte a szöghibajelet és a kereszttelítődést csak utólagos szögtáblával korrigálta (4.4. és 4.7. alfejezet), addig a továbbfejlesztett eljárás közvetlenül a teljes, nemlineáris motormodellre épül, amelyet az 5.1. alfejezet keresőtáblái írnak le. Az algoritmus minden ciklusban leválasztja a mért állórészáramból a $2{,}5\ \text{kHz}$-es vivőre adott nagyfrekvenciás áramválaszt (5.3.1. alfejezet), majd a keresőtáblákból meghatározza, mekkora áramválasz adódna a becsült szög körül szimmetrikusan felvett két jelöltszögnél ($\theta_0\pm\delta$, 5.3.2. alfejezet). A mért és a két prediktált válaszvektor legkisebb négyzetes illesztési költsége adja a szöghibajelet: a két jelölt költségének különbsége hajtja a harmadrendű fáziszárt hurkot (5.3.3. és 5.3.4. alfejezet). A hurok a mágneses tengelyt $180^\circ$-os bizonytalansággal azonosítja. A két lehetséges pólusirány közül álló helyzetben egy 16 ciklusos bipoláris feszültségimpulzusra adott áramválasz energia-aszimmetriája alapján választ a becslő (5.3.5. alfejezet).
+Míg a kiinduló HFI eljárás a becsült $\hat q$ tengelyre vetített skalár áramválaszból képezte a szöghibajelet és a kereszttelítődést utólagos szögtáblával korrigálta (4.4. és 4.7. alfejezet), a továbbfejlesztett módszer közvetlenül az 5.1. alfejezet nemlineáris keresőtábláira épül. Az algoritmus minden ciklusban leválasztja a mért állórészáramból a $2{,}5\ \text{kHz}$-es vivőre adott nagyfrekvenciás áramválaszt (5.3.1. alfejezet), majd kiszámítja, mekkora áramválasz adódna a becsült szög körül felvett két közeli jelöltszögnél ($\theta_0\pm\delta$, 5.3.2. alfejezet). A mért és a két előrejelzett válasz eltéréséből képzett hibajel hajtja a harmadrendű fáziszárt hurkot (5.3.3. és 5.3.4. alfejezet), a $180^\circ$-os pólusirányt pedig álló helyzetben rövid bipoláris feszültségimpulzus dönti el (5.3.5. alfejezet).
 
 ### 5.3.1. A forgó vivő és az áramválasz leválasztása
 
-A kis sebességű ág az álló $\alpha\beta$ rendszerben egy négylépéses, óramutató járásával megegyező irányban forgó, $-2{,}5\ \text{kHz}$ alapfrekvenciájú ($-90^\circ$-onként léptetett) $\mathbf u_{\mathrm{HFI},k}$ feszültségvektort injektál az $\alpha$ és $\beta$ tengelyekre (a vektor-alakot az F.3.5. alfejezet (F.36) egyenlete adja meg) [[20]](https://doi.org/10.1109/28.703973), [[71]](https://doi.org/10.1109/TIA.2011.2126552). A névleges amplitúdó $U_{\mathrm{inj}}=5{,}0\ \text{V}$, az első két indítási lépés ($k=0,1$) azonban csak fél amplitúdóval ($2{,}5\ \text{V}$) gerjeszt, hogy az áramválasz szimmetrikusan lengjen $0\ \text{A}$ körül. Az indulási pólusazonosításhoz a HFI-ág a mágneses tengely befogása után a becsült $\hat d$ irányban egy $1{,}6\ \text{ms}$-os bipoláris feszültségimpulzust is a vivőhöz ad [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418), [[106]](https://doi.org/10.3390/en15031131):
+A kis sebességű ág az álló $\alpha\beta$ rendszerben négylépéses, óramutató járásával megegyező irányban forgó, $-2{,}5\ \text{kHz}$ alapfrekvenciájú ($-90^\circ$-onként léptetett) $\mathbf u_{\mathrm{HFI},k}$ feszültségvektort injektál az $\alpha$ és $\beta$ tengelyekre (részletes alak: F.3.5. alfejezet, (F.36)) [[20]](https://doi.org/10.1109/28.703973), [[71]](https://doi.org/10.1109/TIA.2011.2126552). A $2{,}5\ \text{kHz}$ frekvencia pontosan a $10\ \text{kHz}$-es kapcsolási frekvencia negyede, így négymintás szűrővel elkülöníthető a lassú nyomatékképző áramtól, az $U_{\mathrm{inj}}=5{,}0\ \text{V}$ amplitúdó pedig megfelelő jel–zaj viszonyt ad úgy, hogy az akusztikai zaj és a feszültségigény is az üzemi korláton belül marad. Az indítás első két lépése ($k=0,1$) fél amplitúdóval ($2{,}5\ \text{V}$) gerjeszt, hogy az áramválasz szimmetrikusan lengjen $0\ \text{A}$ körül. A tengely befogása után az indulási pólusazonosításhoz a becsült $\hat d$ irányban egy $1{,}6\ \text{ms}$-os bipoláris feszültségimpulzus is a vivőhöz adódik [[73]](https://doi.org/10.1109/TIA.2004.840978), [[88]](https://doi.org/10.1109/TIA.2008.921418), [[106]](https://doi.org/10.3390/en15031131):
 
 $$
 u_{d,\mathrm{pol}}[k_{\mathrm{pol}}]=
@@ -206,13 +206,13 @@ H_{\mathrm{FIR}}(z)=\frac{1-3z^{-1}+3z^{-2}-z^{-3}}{4}=\frac{(1-z^{-1})^3}{4}.
 \tag{5.11}
 $$
 
-A 4.4. alfejezet (4.2) szűrője másodrendű. Az új szűrő három egymást követő különbséget képez ($z=1$-nél háromszoros zérus), így a $300\ \mu\text{s}$-os négymintás ablakon az állandó munkaponti áramot, a lineáris áramrámpát és a másodfokú (ívelt) alapáram-változást is kioltja. A félperiódusonként ellentétes előjelű nagyfrekvenciás tagok ($\mathbf i_{2,\mathrm{HFI}}=-\mathbf i_{0,\mathrm{HFI}}$, $\mathbf i_{3,\mathrm{HFI}}=-\mathbf i_{1,\mathrm{HFI}}$) előjelhelyesen $\mathbf m_{\mathrm{HFI}}=-\frac{1}{2}(\mathbf i_{0,\mathrm{HFI}}+\mathbf i_{1,\mathrm{HFI}})$ alakban összegződnek.
+A 4.4. alfejezet (4.2) szűrője másodrendű. Az új szűrő három egymást követő különbséget képez ($z=1$-nél háromszoros zérus), így a $300\ \mu\text{s}$-os négymintás ablakon az állandó munkaponti áramot, a lineáris áramrámpát és a másodfokú alapáram-változást is kioltja. A félperiódusonként ellentétes előjelű nagyfrekvenciás tagok ($\mathbf i_{2,\mathrm{HFI}}=-\mathbf i_{0,\mathrm{HFI}}$, $\mathbf i_{3,\mathrm{HFI}}=-\mathbf i_{1,\mathrm{HFI}}$) előjelhelyesen $\mathbf m_{\mathrm{HFI}}=-\frac{1}{2}(\mathbf i_{0,\mathrm{HFI}}+\mathbf i_{1,\mathrm{HFI}})$ alakban összegződnek.
 
 ### 5.3.2. A két szögjelölt számított áramválasza
 
-A kétjelöltes módszer lényege, hogy a becslő a jelenlegi becsült szög körül két közeli próbairányra ($\pm 5^\circ$) kiszámítja, milyen áramválaszt várna a motormodelltől, majd a mért válaszhoz jobban illeszkedő irány felé korrigál [[62]](https://doi.org/10.1109/TMAG.2008.2001419), [[71]](https://doi.org/10.1109/TIA.2011.2126552), [[115]](https://doi.org/10.1109/TIA.2013.2293000). A referenciapont a négymintás ablak $1{,}5\,T_s$-mal korábbi középszöge: $\theta_0=W(\theta_{\mathrm{pred}}-1{,}5\,\hat\omega_e T_s)$, ahol $\theta_{\mathrm{pred}}=W(\hat\theta_e+\hat\omega_e T_s)$ az egy lépéssel előre becsült szög, a két jelölt pedig $\theta_-=\theta_0-\delta$ és $\theta_+=\theta_0+\delta$ ($\delta=5{,}0^\circ$). Az algoritmus a négy áramminta $\bar{\mathbf i}_{\alpha\beta}=\frac{1}{4}\sum_{j=0}^3\mathbf i_j$ átlagát külön-külön a két jelölt forgó rendszerébe ($\bar{\mathbf i}_{dq,\pm}=\mathbf P^T(\theta_\pm)\bar{\mathbf i}_{\alpha\beta}$) transzformálja, és e két munkapontban olvassa ki az átlagos keresőtáblákat. A hatodik térbeli felharmonikust, a $6\times(\pm 5^\circ)=\pm 30^\circ$-os fázistorzulás elkerülésére, egyszer, a $\theta_0$ középszögnél értékeli ki, majd mindkét jelölthöz ugyanezt a korrekciót alkalmazza.
+A kétjelöltes módszer mérnöki ötlete egyszerű: a telítődő motorban egyetlen munkaponti szögjel nullátmenete eltolódhat, ezért a becslő a jelenlegi becsült szög körül két közeli próbairányra ($\theta_0\pm\delta$, ahol $\delta=5{,}0^\circ$) előrejelzi a várt áramválaszt, majd arrafelé lép, amelyik jobban egyezik a mért árammal [[62]](https://doi.org/10.1109/TMAG.2008.2001419), [[71]](https://doi.org/10.1109/TIA.2011.2126552), [[115]](https://doi.org/10.1109/TIA.2013.2293000). A $\pm 5^\circ$-os távolság elég nagy ahhoz, hogy a két válasz a mérési zaj fölé emelkedjen, ugyanakkor még a szögfüggő áramválasz lineáris környezetében marad. A referenciapont a négymintás ablak $1{,}5\,T_s$-mal korábbi középszöge: $\theta_0=W(\theta_{\mathrm{pred}}-1{,}5\,\hat\omega_e T_s)$, ahol $\theta_{\mathrm{pred}}=W(\hat\theta_e+\hat\omega_e T_s)$ az egy lépéssel előre becsült szög, a két jelölt pedig $\theta_-=\theta_0-\delta$ és $\theta_+=\theta_0+\delta$. Az algoritmus a négy áramminta $\bar{\mathbf i}_{\alpha\beta}=\frac{1}{4}\sum_{j=0}^3\mathbf i_j$ átlagát külön-külön a két jelölt forgó rendszerébe ($\bar{\mathbf i}_{dq,\pm}=\mathbf P^T(\theta_\pm)\bar{\mathbf i}_{\alpha\beta}$) transzformálja, és e két munkapontban olvassa ki az átlagos keresőtáblákat. A hatodik térbeli felharmonikust a $6\times(\pm 5^\circ)=\pm 30^\circ$-os fázistorzulás elkerülésére egyszer, a $\theta_0$ középszögnél értékeli ki, majd mindkét jelölthöz ugyanezt a korrekciót használja.
 
-Ezután a prediktor mindkét $\theta_{\mathrm H}\in\{\theta_-,\theta_+\}$ jelöltre, az ablak mindhárom $100\ \mu\text{s}$-os szakaszán ($m=3,2,1$) végigszámítja az áramváltozást a szakasz felezőpontjában ($\bar{\mathbf i}_m=(\mathbf i_m+\mathbf i_{m-1})/2$, az (5.8) szerinti $\bar{\mathbf u}_m$ feszültséggel és a $\theta_{\mathrm{H},m}=\theta_{\mathrm H}+(2-m)\hat\omega_e T_s$ szöggel). Az átlagáramon kiolvasott $\boldsymbol\lambda^\perp$ fluxust a differenciális induktivitásmátrixszal finomítja a $\Delta\mathbf i_m$ árameltérés mentén, majd az így nyert $\mathrm d\mathbf i_{dq,m}/\mathrm dt$ deriváltból az állórészrendszerbe visszaforgatva adja meg a $\Delta\mathbf i_{\alpha\beta,m}$ áramnövekményt. A kis sebességű, rövid ablakon a predikció elhanyagolja a (2.5) egyenlet külön $\omega_e\partial\boldsymbol\lambda_{dq}/\partial\theta_e$ tagját:
+Ezután a prediktor mindkét $\theta_{\mathrm H}\in\{\theta_-,\theta_+\}$ jelöltre, az ablak mindhárom $100\ \mu\text{s}$-os szakaszán ($m=3,2,1$) kiszámítja az áramváltozást a szakasz felezőpontjában ($\bar{\mathbf i}_m=(\mathbf i_m+\mathbf i_{m-1})/2$, az (5.8) szerinti $\bar{\mathbf u}_m$ feszültséggel és a $\theta_{\mathrm{H},m}=\theta_{\mathrm H}+(2-m)\hat\omega_e T_s$ szöggel). Az átlagáramon kiolvasott $\boldsymbol\lambda^\perp$ fluxust a differenciális induktivitásmátrixszal finomítja a $\Delta\mathbf i_m$ árameltérés mentén, majd az így kapott $\dot{\mathbf i}_{dq,m}$ áramderiváltból az állórészrendszerbe visszaforgatva adja meg a $\Delta\mathbf i_{\alpha\beta,m}$ áramnövekményt (a rövid, kis sebességű ablakon a (2.5) egyenlet külön $\omega_e\partial\boldsymbol\lambda_{dq}/\partial\theta_e$ tagja elhanyagolható):
 
 $$
 \begin{aligned}
@@ -221,10 +221,10 @@ $$
 \Delta\mathbf i_m&=\mathbf i_{dq,m}-\bar{\mathbf i}_{dq,\pm},\\
 \boldsymbol\lambda^\perp_m
 &=\boldsymbol\lambda^\perp+\mathbf J\mathbf L_{dq,\mathrm{obs}}\Delta\mathbf i_m,\\
-\frac{\mathrm d\mathbf i_{dq,m}}{\mathrm dt}
+\dot{\mathbf i}_{dq,m}
 &=\mathbf L_{dq,\mathrm{obs}}^{-1}\bigl(\mathbf u_{dq,m}-R_s\mathbf i_{dq,m}-\hat\omega_e\boldsymbol\lambda^\perp_m\bigr),\\
 \Delta\mathbf i_{\alpha\beta,m}
-&=T_s\mathbf P(\theta_{\mathrm{H},m})\left(\frac{\mathrm d\mathbf i_{dq,m}}{\mathrm dt}+\hat\omega_e\mathbf J\mathbf i_{dq,m}\right).
+&=T_s\mathbf P(\theta_{\mathrm{H},m})\bigl(\dot{\mathbf i}_{dq,m}+\hat\omega_e\mathbf J\mathbf i_{dq,m}\bigr).
 \end{aligned}
 \tag{5.12}
 $$
@@ -233,7 +233,7 @@ A három intervallum árammegváltozásaiból az (5.11) szűrővel algebrailag e
 
 ### 5.3.3. Illesztés, érzékenységi kapu és hibajel
 
-A szögbecsléshez a becslő a legutóbbi négy vivőlépés pufferében ($n\in\{0\ldots 3\}$) összeveti a mért $\mathbf m_n$ és a két jelöltre prediktált $\mathbf p_{\pm,n}$ válaszvektorokat. Mivel a hőmérséklet- és örvényáram-hatások megváltoztathatják a válasz teljes amplitúdóját anélkül, hogy az irányát eltolnák, az eljárás skálafüggetlen illesztést használ [[68]](https://doi.org/10.1007/978-0-387-40065-5_10). Először kiszámítja a mért és prediktált válaszok energiáját ($M=\sum_{n=0}^3\|\mathbf m_n\|^2$, $P_\pm=\sum_{n=0}^3\|\mathbf p_{\pm,n}\|^2$) és korrelációját ($N_\pm=\sum_{n=0}^3\mathbf p_{\pm,n}^T\mathbf m_n$), majd az $s_\pm=N_\pm/P_\pm$ optimális skálatényezővel kiejti a közös amplitúdóeltérést. A fennmaradó, energiára normált $\mathcal J_\pm=(M-s_\pm N_\pm)/(2M)$ irányhiba megmutatja, melyik jelölt illeszkedik jobban a méréshez (levezetés: F.3.5. alfejezet, (F.39)). A két költség különbsége adja az $e_0$ szöghibajelet, a két prediktált válasz eltérése pedig az $S$ lokális irányérzékenységet (5-5. ábra):
+A becslő a legutóbbi négy vivőlépés pufferében ($n\in\{0\ldots 3\}$) veti össze a mért $\mathbf m_n$ és a két jelöltre számított $\mathbf p_{\pm,n}$ válaszvektorokat. Mivel a hőmérséklet- és örvényáram-hatások megváltoztathatják a válasz amplitúdóját anélkül, hogy az irányát eltolnák, az eljárás skálafüggetlen illesztést alkalmaz [[68]](https://doi.org/10.1007/978-0-387-40065-5_10): minden jelöltre meghatározza a mért válaszhoz legközelebbi $s_\pm$ amplitúdóskálát, majd az energiára normált $\mathcal J_\pm\in[0;0{,}5]$ irányhibából képzi az $e_0$ szöghibajelet, a két prediktált válasz eltéréséből pedig az $S$ lokális irányérzékenységet (részletes definíciók: F.3.5. alfejezet, (F.39), 5-5. ábra):
 
 $$
 e_0=\frac{\mathcal J_--\mathcal J_+}{2\delta},
@@ -244,9 +244,9 @@ $$
 
 ![5-5. ábra: Az 5 V-os HFI érzékenységtérkép és a kétjelöltes költségfüggvény](<../abrak/figures/chapter8/fig_8_3_hfi_sensitivity_and_candidates.png>)
 
-*5-5. ábra: A HFI irányérzékenység-térképe $5\ \text{V}$ injektálásnál (a). A $\mathcal J_-$ és $\mathcal J_+$ irányhiba, valamint az $e_0$ hibajel a kijelölt $(-20,\ 80)\ \text{A}$ munkapontban (b).*
+*5-5. ábra: A HFI irányérzékenységi térképe $5\ \text{V}$ injektálásnál (a). A $\mathcal J_-$ és $\mathcal J_+$ irányhiba, valamint az $e_0$ hibajel a kijelölt $(-20,\ 80)\ \text{A}$ munkapontban (b).*
 
-Kis szöghibánál a detektor lineáris közelítése $e_0\approx S^2(\theta_e-\theta_0)$. Az 5-5. ábra (b) paneljén a nullátmenet azért tolódik $-2{,}4^\circ$-hoz, mert a $\pm 5^\circ$-os jelöltek eltérő $(i_d,i_q)$ pontokon olvassák ki a telítődő táblát. A szögkorrekciót a $\mathcal C$ érzékenységi kapu védi: a hurok csak négy érvényes minta, pozitív amplitúdó-illesztés ($s_\pm>0$) és elegendő irányérzékenység ($S > S_{\min}=0{,}12\ \text{rad}^{-1}$, (F.40)) esetén korrigál. Ha bármelyik feltétel sérül, a hibajel és a gyorsulásállapot nullázódik, és a hurok az utolsó megbízható sebességgel vezeti tovább a szöget. Nagy érzékenységű munkapontokban az $e_0$ meredekségének korlátozására a hurok $S_{\mathrm{lim}}$ felett arányosan visszaosztja a hibajelet:
+Kis szöghibánál a detektor lineáris közelítése $e_0\approx S^2(\theta_e-\theta_0)$. Az 5-5. ábra (b) paneljén a nullátmenet azért tolódik $-2{,}4^\circ$-hoz, mert a $\pm 5^\circ$-os jelöltek eltérő $(i_d,i_q)$ pontokon olvassák ki a telítődő táblát. A szögkorrekciót a $\mathcal C$ érzékenységi kapu védi: a hurok csak négy érvényes minta, pozitív amplitúdó-illesztés ($s_\pm>0$) és elegendő irányérzékenység ($S > S_{\min}=0{,}12\ \text{rad}^{-1}$) esetén korrigál. Ha bármelyik feltétel sérül, a hibajel és a gyorsulásállapot nullázódik, és a hurok az utolsó megbízható sebességgel vezeti tovább a szöget. Nagy érzékenységű munkapontokban az $e_0$ meredekségének korlátozására a hurok $S_{\mathrm{lim}}$ felett arányosan visszaosztja a hibajelet:
 
 $$
 e_{\mathrm H}=e_0\min\!\left(1,\frac{S_{\mathrm{lim}}}{S}\right),
@@ -255,20 +255,15 @@ S_{\mathrm{lim}}=0{,}70\ \text{rad}^{-1}.
 \tag{5.14}
 $$
 
-A belső üzemmódváltáshoz a hurok két, $\approx 2\ \text{ms}$ időállandóval simított minőségjelzőt vezet: az átlagos illesztési költséget ($\bar{\mathcal J}$) és a normált négyzetes hibamutatót ($m_{\mathrm H}=k_q^2\overline{e_{\mathrm H}^2}$). Utóbbiban a $k_q$ tényező az érzékenységfüggést, a $b$ tényező pedig a vivőamplitúdót kompenzálja ($U_{\mathrm{inj}}=5{,}0\ \text{V}$ esetén $b=0{,}5$, pontos alak: F.3.5. alfejezet, (F.41)).
-
 ### 5.3.4. Üzemmódváltás és harmadrendű fáziszárt hurok
 
-A fáziszárt hurok két belső üzemmód között vált. Befogó üzemmódban nagyobb huroksávszélességgel gyorsan behúzza a szögbecslést a rotor mágneses tengelyére, míg stabil zárolás után követő üzemmódba lépve kisebb erősítéssel mérsékli a becsült sebességjel zaját. Az elszigetelt zavarcsúcsok okozta téves váltások elkerülésére mindkét átmenet csak akkor történik meg, ha feltételei legalább $20$ egymást követő cikluson ($2{,}0\ \text{ms}$-on) át folyamatosan teljesülnek.
+A fáziszárt hurok két belső üzemmód között vált. **Befogó üzemmódban** nagyobb sávszélességgel gyorsan behúzza a szögbecslést a rotor mágneses tengelyére, míg stabil zárolás után **követő üzemmódba** lépve kisebb erősítéssel mérsékli a sebességjel zaját. A váltás két, $\approx 2\ \text{ms}$ időállandóval simított minőségjelzőre, az átlagos $\bar{\mathcal J}$ illesztési költségre és az érzékenységre normált $m_{\mathrm H}$ hibamutatóra épül (pontos küszöbképletek: F.3.5. alfejezet, (F.41)).
 
-* **Befogás $\to$ követés:** a hurok akkor lép követő üzemmódba, ha nyitva van a $\mathcal C$ érzékenységi kapu, a szűrt illesztési költség kicsi ($\bar{\mathcal J}<\mathcal J_{\mathrm{lock}}=0{,}028$), és a normált hibamutató is a küszöb alatt marad ($m_{\mathrm H}(k_q b)^2<e_{\mathrm{lock}}^2$, ahol $e_{\mathrm{lock}}=0{,}015\ \text{rad}^{-1}$). A $k_q$ és $b$ tényezők a befogási feltételt az aktuális érzékenységhez és vivőamplitúdóhoz igazítják ((F.41)). Az első állóhelyzeti befogás zárásakor a hurok nullázza a behúzás során felhalmozott sebesség- és gyorsulásállapotot, majd elindítja a pólustesztet (5.3.5. alfejezet).
-* **Követés $\to$ befogás:** ha a $\mathcal C$ érzékenységi kapu bezárul, a hibamutató meghaladja az $m_{\mathrm H}>e_{\mathrm{unlock}}^2$ ($e_{\mathrm{unlock}}=0{,}105\ \text{rad}^{-1}$) határt, vagy a szűrt költség $\bar{\mathcal J}>4\mathcal J_{\mathrm{lock}}=0{,}112$ fölé emelkedik, a hurok nagyobb sávszélességű befogásra vált vissza. A belépési és kilépési küszöbök közötti hiszterézissáv meggátolja a határfelület melletti oszcilláló oda-vissza kapcsolást.
+Az elszigetelt zavarcsúcsok okozta téves váltások elkerülésére mindkét átmenet csak akkor történik meg, ha a feltételek legalább $20$ egymást követő cikluson ($2{,}0\ \text{ms}$) át teljesülnek. A belépési és kilépési küszöbök közötti hiszterézissáv ($\mathcal J_{\mathrm{lock}}=0{,}028$ belépésnél, $4\mathcal J_{\mathrm{lock}}$ kilépésnél) megakadályozza az oda-vissza kapcsolgatást, próbapadi hangolással igazítva a nyomatéklépcsőkhöz. Az első állóhelyzeti befogás zárásakor a hurok nullázza a behúzás közben felhalmozott sebesség- és gyorsulásállapotot, majd elindítja a pólustesztet (5.3.5. alfejezet). A pólusmegerősítés rövid érzékenységesésekkor (például az $i_d\approx-66\ \text{A}$, $i_q\approx151\ \text{A}$ körüli keskeny izotróp völgy keresztezésekor) is megmarad, így nem szakad meg a nyomatékengedély.
 
-A küszöbértékek végső hangolása próbapadi mérések alapján történt a nyomatéklépcsők alatti téves visszaváltások és a befogási idő csökkentése érdekében. A pólusmegerősítés üzemmódváltás után is érvényes marad mindaddig, amíg a szűrt érzékenység és az illesztés elfogadható. Így a nyomatékengedély nem szakad meg rövid érzékenységesésekkor sem, például az $i_d\approx-66\ \text{A}$, $i_q\approx151\ \text{A}$ körüli keskeny izotróp völgy keresztezésekor.
+**Kilépés a $q$ tengely környezetéből.** Ha induláskor a becsült szög a valódi $q$ tengely közelébe esik ($\Delta\theta_0\approx\pm90^\circ$), mindkét jelölt egyformán rosszul illeszkedik a méréshez, ezért a különbségükből képzett $e_{\mathrm H}$ hibajel kicsi marad, és a becslő megrekedhet ebben a nyeregpontban. A polaritás megerősítése előtt ezért a hurok figyeli a két költség átlagát: ha tartósan magas ($\frac{1}{2}(\mathcal J_-+\mathcal J_+)>3{,}5\,\mathcal J_{\mathrm{lock}}$), azonnal $45^\circ$-kal elfordítja a becsült szöget az $e_{\mathrm H}$ előjele szerinti irányban, nullázza az integrátorokat és újratölti a válaszablakot (7.5. alfejezet).
 
-**Kilépés a $q$ tengely környezetéből.** Ha induláskor a becsült szög a valódi $q$ tengely közelébe esik ($\Delta\theta_0\approx\pm90^\circ$), mindkét jelölt rosszul illeszkedik a mért áramválaszhoz: a két költség nagy és közel azonos, ezért az $e_{\mathrm H}$ hibajel kicsi marad, és a hurok alig mozdítja a becsült szöget. Ebből a nyeregpontból a hurok úgy lép ki, hogy a polaritás megerősítése előtt figyeli a két pillanatnyi költség átlagát: ha $\frac{1}{2}(\mathcal J_-+\mathcal J_+)>3{,}5\,\mathcal J_{\mathrm{lock}}=0{,}098$, akkor $45^\circ$-kal elfordítja a becsült szöget az $e_{\mathrm H}$ előjele szerinti irányban, miközben nullázza az integrátorokat és újratölti a négymintás válaszablakot (7.5. alfejezet).
-
-A harmadrendű fáziszárt hurok az $e_{\mathrm H}$ hibajel alapján három állapotot frissít. Az (5.15) egyenletben az $a$ gyorsulás módosítja a $\xi_\omega$ sebességállapotot, a frissített sebesség pedig továbbvezeti a $\hat\theta_e$ becsült szöget. A $K_P e_{\mathrm H}$ tag közvetlenül a szöget korrigálja.
+A harmadrendű fáziszárt hurok az $e_{\mathrm H}$ hibajel alapján három állapotot frissít: az $a$ gyorsulás módosítja a $\xi_\omega$ sebességet, amely továbbvezeti a $\hat\theta_e$ szöget, a $K_P e_{\mathrm H}$ tag pedig közvetlenül korrigál:
 
 $$
 \begin{gathered}
@@ -279,12 +274,7 @@ a^+=a+K_A e_{\mathrm H}T_s,\\
 \tag{5.15}
 $$
 
-Az állapotkorlátokat, a telítésgátlást és a publikált sebesség képzését az F.3.5. alfejezet ((F.42)) tartalmazza. A $K_P$, $K_I$ és $K_A$ erősítések három tényezővel alkalmazkodnak az üzemállapothoz:
-- az érzékenységi $g\in[1;4]$ szorzó $S<S_{\mathrm{lim}}$ esetén ellensúlyozza a hibajel meredekségének csökkenését,
-- befogásból követésbe lépve a hurok $10\ \text{ms}$ alatt lágyan csökkenti az erősítéseket ($K_P:\ 400\to 220\ \text{rad}^2/\text{s}$, $K_I:\ 35\,000\to 15\,000\ \text{rad}^2/\text{s}^2$, $K_A=10\,000\ \text{rad}^2/\text{s}^3$),
-- megerősített polaritás mellett, gyors irányváltáskor átmeneti dinamikus erősítésemelés segíti a követést.
-
-A folytonos idejű kisjelű Routh–Hurwitz-elemzés szerint a hurok még az $S_{\min}=0{,}12\ \text{rad}^{-1}$ kapuhatáron ($g=4$) is stabil marad ($\zeta\approx 0{,}21$, míg névleges $S=0{,}70\ \text{rad}^{-1}$ érzékenységnél $\zeta\approx 0{,}63$, csillapítási görbe: F-6. ábra).
+Az állapotkorlátokat és a telítésgátlást az F.3.5. alfejezet ((F.42)) tartalmazza. A $K_P$, $K_I$ és $K_A$ erősítések három módon alkalmazkodnak az üzemállapothoz: kis érzékenységnél ($S<S_{\mathrm{lim}}$) egy $g\in[1;4]$ szorzó ellensúlyozza a meredekség csökkenését, befogásból követésbe lépve a hurok $10\ \text{ms}$ alatt lágyan csökkenti az erősítéseket ($K_P:\ 400\to 220\ \text{rad}^2/\text{s}$, $K_I:\ 35\,000\to 15\,000\ \text{rad}^2/\text{s}^2$, $K_A=10\,000\ \text{rad}^2/\text{s}^3$), gyors irányváltáskor pedig átmeneti erősítésemelés segíti a követést. A kisjelű Routh–Hurwitz-elemzés szerint a hurok még az $S_{\min}=0{,}12\ \text{rad}^{-1}$ kapuhatáron ($g=4$) is stabil marad ($\zeta\approx 0{,}21$, névleges érzékenységnél $\zeta\approx 0{,}63$, F-6. ábra).
 
 
 ### 5.3.5. Fésűszűrős energiaarányon alapuló pólusmegerősítés
@@ -312,39 +302,37 @@ A kiinduló megfigyelő tisztán $q$ irányúnak tekintette az indukált feszül
 
 A motormodell az állórészhez rögzített $\alpha\beta$ rendszerben kiszámítja azt az ohmos esésen felüli $\mathbf v(\theta_c)$ feszültségvektort, amely a jelenlegi szögbecslés mellett várható. A kiértékelés a legfrissebb ($\mathbf i_0$) és az előző ($\mathbf i_1$) áramminta közötti felezőpontban történik, a fél lépéssel előrevetített $\theta_c=W(\hat\theta_e+0{,}5\,\omega_{\mathrm{int}}T_s)$ szögnél, ahol $\omega_{\mathrm{int}}$ az 5.4.3. alfejezet fáziszárt hurkának belső szögléptetési sebessége. A két minta átlagát ebbe a forgó rendszerbe transzformálva adódik az $\mathbf i_{dq}=\mathbf P^T(\theta_c)(\mathbf i_0+\mathbf i_1)/2$ munkapont, amelynél a szoftver kiolvassa a szögátlagolt keresőtáblákból az (5.2) szerinti $\bar{\boldsymbol\lambda}^\perp$ forgási fluxusvektort és az 5.1.2. alfejezet szerint kalibrált $\bar{\mathbf L}_{dq,\mathrm{obs}}$ differenciális induktivitásmátrixot [[90]](https://doi.org/10.1109/TPEL.2020.3048922).
 
-Az álló rendszerben az áramvektor állandó $i_d$ és $i_q$ mellett is együtt forog a rotorral, ezért a két áramminta különbségéből képzett $(\mathbf i_0-\mathbf i_1)/T_s$ hányados a munkapont-változáson felül a koordinátarendszer elfordulását is tartalmazza. A (2.2) szerinti Park-transzformáció időderiváltja alapján a rotorhoz viszonyított tényleges áramváltozás az elfordulási járulék levonásával adódik: $\mathrm d\mathbf i_{dq}/\mathrm dt=\mathbf P^T(\theta_c)(\mathbf i_0-\mathbf i_1)/T_s-\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}$.
+Az álló rendszerben az áramvektor állandó $i_d$ és $i_q$ mellett is együtt forog a rotorral, ezért a két áramminta különbségéből képzett $(\mathbf i_0-\mathbf i_1)/T_s$ hányados a munkapont-változáson felül a koordinátarendszer elfordulását is tartalmazza. A (2.2) szerinti Park-transzformáció időderiváltja alapján a rotorhoz viszonyított tényleges áramváltozás az elfordulási járulék levonásával adódik: $\dot{\mathbf i}_{dq}=\mathbf P^T(\theta_c)(\mathbf i_0-\mathbf i_1)/T_s-\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}$.
 
-A forgó rendszerbeli (2.5) feszültségegyenlet szerint — szögátlagolt fluxustérképpel ($\partial\bar{\boldsymbol\lambda}_{dq}/\partial\theta_e=\mathbf 0$) — az ohmos esésen felüli feszültség két részből áll: a tranziens induktív tagból ($\bar{\mathbf L}_{dq,\mathrm{obs}}\,\mathrm d\mathbf i_{dq}/\mathrm dt$) és a forgási fluxusfeszültségből ($\omega_{\mathrm{int}}\bar{\boldsymbol\lambda}^\perp$). Mivel a véges különbségből számított $\mathrm d\mathbf i_{dq}/\mathrm dt$ felerősíti a PWM-kapcsolásból és a hatodik térbeli felharmonikusból eredő áramhullámosságot, a modell ezt a tranziens tagot $\gamma_{\mathrm{SMO}}=0{,}25$ csillapítási tényezővel mérsékli. A szöghelyzetet hordozó forgási tag eközben teljes súllyal marad bent, a $\mathbf P(\theta_c)$ mátrix pedig az eredményt az álló $\alpha\beta$ rendszerbe forgatja:
+A forgó rendszerbeli (2.5) feszültségegyenlet szerint, szögátlagolt fluxustérkép ($\partial\bar{\boldsymbol\lambda}_{dq}/\partial\theta_e=\mathbf 0$) mellett az ohmos esésen felüli feszültség két részből áll: a tranziens induktív tagból ($\bar{\mathbf L}_{dq,\mathrm{obs}}\dot{\mathbf i}_{dq}$) és a forgási fluxusfeszültségből ($\omega_{\mathrm{int}}\bar{\boldsymbol\lambda}^\perp$). Mivel a véges különbségből számított $\dot{\mathbf i}_{dq}$ felerősíti a PWM kapcsolásból és a hatodik térbeli felharmonikusból eredő áramhullámosságot, a modell ezt a tranziens tagot $\gamma_{\mathrm{SMO}}=0{,}25$ csillapítási tényezővel mérsékli. A szöghelyzetet hordozó forgási tag teljes súllyal marad bent, a $\mathbf P(\theta_c)$ mátrix pedig az eredményt az álló $\alpha\beta$ rendszerbe forgatja:
 
 $$
 \mathbf v(\theta_c)
 =\mathbf P(\theta_c)\left[
-\gamma_{\mathrm{SMO}}\bar{\mathbf L}_{dq,\mathrm{obs}}\frac{\mathrm d\mathbf i_{dq}}{\mathrm dt}
+\gamma_{\mathrm{SMO}}\bar{\mathbf L}_{dq,\mathrm{obs}}\dot{\mathbf i}_{dq}
 +\omega_{\mathrm{int}}\bar{\boldsymbol\lambda}^{\perp}
 \right].
 \tag{5.17}
 $$
 
-A $\gamma_{\mathrm{SMO}}=0{,}25$ csillapítás elhelyezése kritikus a terhelés alatti szögpontosság szempontjából. Az 5.4.2. alfejezet álló rendszerű árammegfigyelője a (2.6) egyenlet jobb oldalán szereplő sebességfüggő feszültségtagot becsüli meg, amelyhez az összehasonlíthatóság kedvéért hozzá kell adni a $\mathbf u_{L,\alpha\beta}$ állórészi induktív feszültségesést. Ha a $\gamma_{\mathrm{SMO}}=0{,}25$ tényező közvetlenül a nyers állórészi $\mathrm d\mathbf i_{\alpha\beta}/\mathrm dt=\mathbf P(\theta_c)(\mathrm d\mathbf i_{dq}/\mathrm dt+\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq})$ deriváltra hatna, akkor állandósult terhelésen ($\mathrm d\mathbf i_{dq}/\mathrm dt=\mathbf 0$) is negyedére vágná az $\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}$ forgási tagot, ami terhelésarányos fázishibát okozna. A csillapítás ezért kizárólag a zajos $\mathrm d\mathbf i_{dq}/\mathrm dt$ tranziens tagra hat, míg a stacionárius $\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}$ tag teljes egységsúllyal kerül vissza a transzformáció elé. Az így képzett $\tilde{\mathbf d}_{i,\alpha\beta}$ csillapított deriváltbecsléssel állandósult terhelésen nem keletkezik szögeltolás:
+A $\gamma_{\mathrm{SMO}}=0{,}25$ csillapítás elhelyezése döntő a terhelés alatti szögpontosság szempontjából. Az 5.4.2. alfejezet álló rendszerű árammegfigyelője a (2.6) egyenlet sebességfüggő feszültségtagját becsüli meg, amelyhez az összehasonlíthatóság kedvéért hozzá kell adni a $\mathbf u_{L,\alpha\beta}$ állórészi induktív feszültségesést. Ha a $\gamma_{\mathrm{SMO}}=0{,}25$ tényező közvetlenül a nyers állórészi $\dot{\mathbf i}_{\alpha\beta}=\mathbf P(\theta_c)(\dot{\mathbf i}_{dq}+\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq})$ deriváltra hatna, akkor állandósult terhelésen ($\dot{\mathbf i}_{dq}=\mathbf 0$) is negyedére vágná az $\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}$ forgási tagot, ami terhelésarányos fázishibát okozna. A csillapítás ezért kizárólag a zajos $\dot{\mathbf i}_{dq}$ tranziens tagra hat, míg a stacionárius $\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}$ tag teljes súllyal marad meg, így állandósult terhelésen nem keletkezik szögeltolás:
 
 $$
-\begin{aligned}
-\tilde{\mathbf d}_{i,\alpha\beta}
-&=\mathbf P(\theta_c)\left[\gamma_{\mathrm{SMO}}\frac{\mathrm d\mathbf i_{dq}}{\mathrm dt}
-+\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}\right],\\
-\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}
-&=\mathbf P(\theta_c)\bar{\mathbf L}_{dq,\mathrm{obs}}\mathbf P^T(\theta_c),\\
+\begin{gathered}
 \mathbf u_{L,\alpha\beta}
-&=\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}\tilde{\mathbf d}_{i,\alpha\beta}.
-\end{aligned}
+=\mathbf P(\theta_c)\bar{\mathbf L}_{dq,\mathrm{obs}}
+\bigl(\gamma_{\mathrm{SMO}}\dot{\mathbf i}_{dq}+\omega_{\mathrm{int}}\mathbf J\mathbf i_{dq}\bigr),\\
+\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}
+=\mathbf P(\theta_c)\bar{\mathbf L}_{dq,\mathrm{obs}}\mathbf P^T(\theta_c).
+\end{gathered}
 \tag{5.18}
 $$
 
 ### 5.4.2. Az árammegfigyelő implicit megoldása
 
-A $\mathbf v(\theta_c)$ modellfeszültséggel a $\mathbf v_{\mathrm{obs}}$ nem ohmos feszültségvektor vethető össze. Ennek meghatározásához az árammegfigyelő a kapocsfeszültségből és a mért állórészáramból becsüli meg a (2.6) szerinti sebességfüggő feszültségtagot, majd hozzáadja az (5.18) szerinti $\mathbf u_{L,\alpha\beta}$ állórészi induktív esést. Az áram zajérzékeny deriválása helyett az algoritmus az álló $\alpha\beta$ rendszerben szimulálja az $\hat{\mathbf i}$ állórészáramot, és visszacsatolt korrekciós feszültséggel a mért áramhoz igazítja (4.5. alfejezet). Ehhez két állapot frissül ciklusról ciklusra: az $\hat{\mathbf i}$ becsült áram és az állandósult feszültségtagot tároló $\mathbf z$ zavarbecslő integrátor.
+A $\mathbf v(\theta_c)$ modellfeszültséggel a $\mathbf v_{\mathrm{obs}}$ nem ohmos feszültségvektor vethető össze. A zajérzékeny áramderiválás helyett a megfigyelő az álló $\alpha\beta$ rendszerben szimulálja az $\hat{\mathbf i}$ áramot, és visszacsatolt korrekciós feszültséggel a mért áramhoz igazítja (4.5. alfejezet). Két állapot frissül ciklusonként: az $\hat{\mathbf i}$ becsült áram és az állandósult sebességfüggő feszültséget tároló $\mathbf z$ zavarbecslő integrátor.
 
-Explicit visszacsatolással a nagy erősítések $T_s=100\ \mu\text{s}$ mintavételi idő mellett túllövést és kapcsolási rezgést okoznának [[103]](https://doi.org/10.1109/VSS.2018.8460395). Az implicit megfogalmazásban ezért a korrekció már a lépés végén kialakuló $\mathbf e_i=\hat{\mathbf i}^+-\bar{\mathbf i}=[e_{i,\alpha},\ e_{i,\beta}]^T$ áramhibától függ (ahol $\bar{\mathbf i}$ normál ciklusban $\mathbf i_0$, átváltáskor pedig átlagolt minta). Az ugrásszerű előjelfüggvényt mindkét tengelyen a folytonos $\phi(e)$ kapcsolófüggvény váltja fel [[75]](https://doi.org/10.1109/41.184818), amely az $\varepsilon=8{,}3\ \text{A}$ átmeneti sávval elsimítja a kapcsolási rezgést. A (4.8) szerinti Super-Twisting törvény gyökös arányos tagja és az integrátor egyciklusos növekménye így egyetlen $f(e)$ korrekciós függvényben vonható össze, hangolt $K_1=4{,}4\ \text{V}/\sqrt{\text{A}}$ és $K_2=41\,441\ \text{V/s}$ erősítésekkel [[76]](https://doi.org/10.1080/00207179308923053), [[77]](https://doi.org/10.1109/TAC.2012.2186179):
+Explicit visszacsatolással a nagy erősítések $T_s=100\ \mu\text{s}$ lépésköz mellett túllövést és kapcsolási rezgést okoznának [[103]](https://doi.org/10.1109/VSS.2018.8460395). Az implicit megoldásban ezért a korrekció már a lépés végi $\mathbf e_i=\hat{\mathbf i}^+-\bar{\mathbf i}=[e_{i,\alpha},\ e_{i,\beta}]^T$ áramhibától függ, az ugrásszerű előjelfüggvényt pedig az $\varepsilon=8{,}3\ \text{A}$ átmeneti sávú, folytonos $\phi(e)$ függvény váltja fel [[75]](https://doi.org/10.1109/41.184818). A (4.8) szerinti Super-Twisting gyökös arányos tagja és az integrátor egyciklusos növekménye így egyetlen $f(e)$ függvényben vonható össze ($K_1=4{,}4\ \text{V}/\sqrt{\text{A}}$, $K_2=41\,441\ \text{V/s}$) [[76]](https://doi.org/10.1080/00207179308923053), [[77]](https://doi.org/10.1109/TAC.2012.2186179):
 
 $$
 \phi(e)=\frac{e}{\sqrt{e^2+\varepsilon^2}},
@@ -353,11 +341,11 @@ f(e)=\bigl(K_1\sqrt{|e|}+K_2 T_s\bigr)\phi(e).
 \tag{5.19}
 $$
 
-Egy mintavételi ciklusban az árammegfigyelő az alábbi négy lépést hajtja végre:
+Egy $100\ \mu\text{s}$-os ciklusban az árammegfigyelő négy lépést hajt végre:
 
-**1. Bemeneti minták kiválasztása.** Normál SMO-ciklusokban a megfigyelő a legfrissebb $\bar{\mathbf i}=\mathbf i_0$ árammintával és az (5.8) szerinti $\bar{\mathbf u}=\bar{\mathbf u}_1=(1-w_u)\mathbf u_2+w_u\mathbf u_1$ intervallumfeszültséggel számol. A nagyfrekvenciás feszültséginjektálásról történő átváltás első ciklusában azonban a mintatár még tartalmazza az utolsó vivőperiódust, ezért a szoftver két, fél vivőperiódussal ($2\,T_s$-sel) eltolt mintát átlagol ($\bar{\mathbf i}=\frac{1}{2}(\mathbf i_0+\mathbf i_2)$ és $\bar{\mathbf u}=\frac{1}{2}(\bar{\mathbf u}_1+\bar{\mathbf u}_3)$), amivel kiejti az ellentétes előjelű vivőimpulzusokat.
+**1. Bemeneti minták kiválasztása.** Normál SMO ciklusban $\bar{\mathbf i}=\mathbf i_0$ és $\bar{\mathbf u}=\bar{\mathbf u}_1=(1-w_u)\mathbf u_2+w_u\mathbf u_1$ az (5.8) szerint. A HFI-ről történő átváltás első ciklusában a mintatár még tartalmazza az utolsó vivőperiódust, ezért két, fél vivőperiódussal ($2\,T_s$) eltolt minta átlaga ($\bar{\mathbf i}=\frac{1}{2}(\mathbf i_0+\mathbf i_2)$, $\bar{\mathbf u}=\frac{1}{2}(\bar{\mathbf u}_1+\bar{\mathbf u}_3)$) ejti ki az ellentétes előjelű vivőimpulzusokat.
 
-**2. A $\mathbf z$ integrátor előforgatása.** Állandósult üzemben a sebességfüggő feszültségvektor ciklusonként $\omega_{\mathrm{int}} T_s$ szöggel forog. Közönséges integrátor fáziskésést okozna [[14]](https://doi.org/10.1109/TIE.2019.2952824), [[105]](https://doi.org/10.1109/TIA.2018.2858753), az explicit Euler-előforgatás pedig $4000\ \text{min}^{-1}$-en ciklusonként $+1{,}4\%$-kal nyújtaná a vektort (F-7. ábra) [[123]](https://doi.org/10.1109/TPEL.2010.2041256). A $\mathrm d\mathbf z/\mathrm dt=\omega_{\mathrm{int}}\mathbf J\mathbf z$ egyenletet a trapézszabállyal közelítve, $\chi=\frac{1}{2}\omega_{\mathrm{int}} T_s$ szög mellett adódik a trigonometrikus függvények nélkül is pontosan normatartó ($\|\mathbf z_r\|=\|\mathbf z\|$) **Cayley-forgatás** [[124]](https://doi.org/10.1007/3-540-30666-8):
+**2. A $\mathbf z$ integrátor előforgatása.** Állandósult üzemben a sebességfüggő feszültségvektor ciklusonként $\omega_{\mathrm{int}} T_s$ szöggel forog. Közönséges integrátor fáziskésést okozna [[14]](https://doi.org/10.1109/TIE.2019.2952824), [[105]](https://doi.org/10.1109/TIA.2018.2858753), az explicit Euler-előforgatás pedig $4000\ \text{min}^{-1}$-en ciklusonként $+1{,}4\%$-kal felfújná a vektor hosszát (F-7. ábra) [[123]](https://doi.org/10.1109/TPEL.2010.2041256). A $\dot{\mathbf z}=\omega_{\mathrm{int}}\mathbf J\mathbf z$ egyenletet trapézszabállyal közelítve ($\chi=\frac{1}{2}\omega_{\mathrm{int}} T_s$) adódik a trigonometrikus hívások nélkül is pontosan hossztartó ($\|\mathbf z_r\|=\|\mathbf z\|$) **Cayley-forgatás** [[124]](https://doi.org/10.1007/3-540-30666-8):
 
 $$
 \mathbf z_r
@@ -371,7 +359,7 @@ $$
 \tag{5.20}
 $$
 
-**3. Az $\mathbf e_i$ áramhiba meghatározása implicit feszültségmérlegből.** A $T_s$ lépés végi $\hat{\mathbf i}^+=\bar{\mathbf i}+\mathbf e_i$ helyettesítéssel a trapézszabállyal felírt feszültségmérleg közvetlenül $\mathbf e_i$-re rendezhető, ahol $\Delta\mathbf u$ a nulla hiba melletti feszültségmaradék [[103]](https://doi.org/10.1109/VSS.2018.8460395):
+**3. Az $\mathbf e_i$ áramhiba meghatározása implicit feszültségmérlegből.** A lépés végi $\hat{\mathbf i}^+=\bar{\mathbf i}+\mathbf e_i$ helyettesítéssel a trapézszabályos feszültségmérleg közvetlenül $\mathbf e_i$-re rendezhető, ahol $\Delta\mathbf u$ a nulla hiba melletti feszültségmaradék [[103]](https://doi.org/10.1109/VSS.2018.8460395):
 
 $$
 \begin{gathered}
@@ -381,9 +369,9 @@ $$
 \tag{5.21}
 $$
 
-A nemlineáris (5.21) egyenletet a megszakítás rögzített műveletszámmal, két $2\times 2$-es lineáris rendszerrel oldja meg: először a zérus hiba körüli $\frac{K_2 T_s}{\varepsilon}$ meredekséggel adja az $\mathbf e_i^{(0)}$ kezdőbecslést, majd egyetlen Newton–Raphson-lépéssel pontosítja (részletes alak: F.3.5. alfejezet, (F.44)). Mivel $f'(e)>0$, mindkét mátrix mindig invertálható marad.
+A megszakítás rögzített futásidővel, két $2\times 2$-es lineáris rendszerrel oldja meg az (5.21) egyenletet: egy lineáris kezdőbecslést ad, majd egyetlen Newton–Raphson-lépéssel pontosítja (részletes képlet: F.3.5. alfejezet, (F.44)). Mivel $f'(e)>0$, a mátrix mindig invertálható.
 
-**4. Az állapotok és a $\mathbf v_{\mathrm{obs}}$ feszültség frissítése.** A kapott $\mathbf e_i$ áramhibából közvetlenül frissül az $\hat{\mathbf i}^+$ becsült áram és a $\mathbf z^+$ integrátor (a $\boldsymbol\phi(\mathbf e_i)=[\phi(e_{i,\alpha}),\ \phi(e_{i,\beta})]^T$ kapcsolóvektorral). A kimeneti $\mathbf v_{\mathrm{obs}}$ nem ohmos feszültségvektor az (5.21) mérleg $\mathbf z_r+\mathbf f(\mathbf e_i)$ sebességfüggő tagjának és az (5.18) szerinti $\mathbf u_{L,\alpha\beta}$ állórészi induktív esésnek az összege, így definíciója pontosan megegyezik az (5.17) modellfeszültségével:
+**4. Az állapotok és a $\mathbf v_{\mathrm{obs}}$ feszültség frissítése.** A kapott $\mathbf e_i$ hibából frissül az $\hat{\mathbf i}^+$ becsült áram és a $\mathbf z^+$ integrátor ($\boldsymbol\phi(\mathbf e_i)=[\phi(e_{i,\alpha}),\ \phi(e_{i,\beta})]^T$). A kimeneti $\mathbf v_{\mathrm{obs}}$ feszültség a sebességfüggő $\mathbf z_r+\mathbf f(\mathbf e_i)$ tag és az (5.18) szerinti $\mathbf u_{L,\alpha\beta}$ induktív esés összege, így közvetlenül összevethető az (5.17) modellfeszültséggel, utólagos aluláteresztő szűrés nélkül:
 
 $$
 \hat{\mathbf i}^+=\bar{\mathbf i}+\mathbf e_i,
@@ -394,15 +382,11 @@ $$
 \tag{5.22}
 $$
 
-Mivel a simított $\boldsymbol\phi(\mathbf e_i)$ függvény és az implicit megoldás már a visszacsatolásban elnyomja a kapcsolási rezgést, $\mathbf v_{\mathrm{obs}}$ utólagos aluláteresztő szűrés nélkül áll elő, így közvetlenül összevethető a $\mathbf v(\theta_c)$ modellfeszültséggel az 5.4.3. alfejezet fázisdetektorában.
-
-**Stabilitási tartalék és az előforgatás szerepe.** A folytonos idejű Super-Twisting Lyapunov-feltétele szerint a hangolt erősítések ($K_1=4{,}4\ \text{V}/\sqrt{\text{A}}$, $K_2=41{,}4\ \text{kV/s}$) az $L=41\ldots 85\ \mu\text{H}$ tartományban legfeljebb $\rho_{\max} < \frac{K_1}{4L}\bigl(\sqrt{K_1^2+8K_2 L}-K_1\bigr) = 32{,}3\ldots 36{,}0\ \text{kV/s}$ feszültségváltozási sebességet engednek meg [[77]](https://doi.org/10.1109/TAC.2012.2186179). Előforgatás nélkül már $4000\ \text{min}^{-1}$-en is $\omega_e^2\Psi_{\mathrm{PM}}\approx 35{,}0\ \text{kV/s}$ lenne az indukált feszültség forgási sebessége, ami elérné ezt a stabilitási határt. Az (5.20) Cayley-forgatás azonban előre kiejti az állandósult forgást, így a $K_1$ és $K_2$ tagoknak csak a gyorsulásból, nyomatéklépcsőből és modellhibából adódó maradék eltérést kell követniük (próbapadi igazolás $\pm 4000\ \text{min}^{-1}$-ig: 7.3. alfejezet).
+**Stabilitási tartalék és az előforgatás szerepe.** A Super-Twisting Lyapunov-feltétele szerint a hangolt erősítések ($K_1=4{,}4\ \text{V}/\sqrt{\text{A}}$, $K_2=41{,}4\ \text{kV/s}$) az $L=41\ldots 85\ \mu\text{H}$ tartományban legfeljebb $\rho_{\max} < \frac{K_1}{4L}\bigl(\sqrt{K_1^2+8K_2 L}-K_1\bigr) = 32{,}3\ldots 36{,}0\ \text{kV/s}$ feszültségváltozási sebességet engednek meg [[77]](https://doi.org/10.1109/TAC.2012.2186179). Előforgatás nélkül már $4000\ \text{min}^{-1}$-en $\omega_e^2\Psi_{\mathrm{PM}}\approx 35{,}0\ \text{kV/s}$ lenne a forgási feszültség változási sebessége, ami elérné ezt a határt. Az (5.20) Cayley-forgatás előre kiejti az állandósult forgást, így a visszacsatolásnak csak a gyorsulásból, nyomatéklépcsőből és modellhibából adódó maradék eltérést kell követnie (7.3. alfejezet).
 
 ### 5.4.3. Fázisdetektor és szögkövető hurok
 
-A fázisdetektor azt határozza meg, mekkora szögkorrekció viszi legközelebb a $\mathbf v(\theta_c)$ modellfeszültséget a megfigyelt $\mathbf v_{\mathrm{obs}}$ feszültséghez. Ehhez a középponti $\theta_c$ szög körül két közeli értéken ($\theta_c\pm\delta_s$, ahol $\delta_s=0{,}33^\circ$) kiértékeli a modellfeszültséget, és véges differenciával meghatározza az $\mathbf s=\partial\mathbf v/\partial\theta_c$ szögérzékenységet ($\text{V/rad}$).
-
-Kis szögkorrekció ($\Delta\theta$) mellett a modellfeszültség közelítőleg $\Delta\theta\,\mathbf s$-sel változik, ezért a mért $\mathbf r=\mathbf v_{\mathrm{obs}}-\mathbf v(\theta_c)$ eltéréshez legjobban illeszkedő lépést ($\mathbf s\,\Delta\theta\approx\mathbf r$) az $\mathbf s$ irányú merőleges vetítés adja radiánban [[104]](https://doi.org/10.1109/TIA.2020.3009641), [[118]](https://doi.org/10.3390/en12071225), a nevezőben kis ($10^{-6}$) osztásvédelemmel:
+A fázisdetektor meghatározza, mekkora szögkorrekció viszi legközelebb a $\mathbf v(\theta_c)$ modellfeszültséget a megfigyelt $\mathbf v_{\mathrm{obs}}$ feszültséghez. Ehhez a $\theta_c$ szög körül két közeli értéken ($\theta_c\pm\delta_s$, ahol $\delta_s=0{,}33^\circ$) kiértékeli a modellt, és véges differenciával számítja az $\mathbf s=\partial\mathbf v/\partial\theta_c$ szögérzékenységet ($\text{V/rad}$). A mért $\mathbf r=\mathbf v_{\mathrm{obs}}-\mathbf v(\theta_c)$ eltéréshez legjobban illeszkedő szögkorrekciót az $\mathbf s$ irányú merőleges vetítés adja radiánban [[104]](https://doi.org/10.1109/TIA.2020.3009641), [[118]](https://doi.org/10.3390/en12071225):
 
 $$
 \mathbf s=\frac{\mathbf v(\theta_c+\delta_s)-\mathbf v(\theta_c-\delta_s)}{2\delta_s},
@@ -413,7 +397,7 @@ e_{\mathrm{S}}=\frac{\mathbf s^T\mathbf r}{\|\mathbf s\|^2+10^{-6}}.
 \tag{5.23}
 $$
 
-Az 5-6. ábra (a) panelje az $\alpha\beta$ feszültségsíkban mutatja a $\mathbf v(\theta_c)$ modellfeszültséget és a megfigyelt $\mathbf v_{\mathrm{obs}}$ vektort. A (b) panel azt az $e_{\mathrm{S}}\mathbf s$ feszültségkorrekciót szemlélteti, amelyet az $e_{\mathrm{S}}$ szögkorrekció a modell lineáris közelítésében eredményez. Az (5.23) szerint a detektor önműködően skáláz: érzékeny munkaponton kisebb szögkorrekciót ad ugyanakkora feszültségeltérésre, míg a korrigálás csak érvényes jelöltek és $\|\mathbf s\|>0{,}1\ \text{V/rad}$ érzékenység felett engedélyezett (különben $e_{\mathrm{S}}=0$).
+Az 5-6. ábra (a) panelje az $\alpha\beta$ feszültségsíkban mutatja a $\mathbf v(\theta_c)$ modellfeszültséget és a megfigyelt $\mathbf v_{\mathrm{obs}}$ vektort, a (b) panel pedig az $e_{\mathrm{S}}\mathbf s$ lineáris feszültségkorrekciót. Az (5.23) detektor önműködően skáláz: érzékeny munkaponton kisebb szögkorrekciót ad ugyanakkora feszültségeltérésre, a korrigálás pedig csak érvényes jelöltek és $\|\mathbf s\|>0{,}1\ \text{V/rad}$ érzékenység felett engedélyezett (különben $e_{\mathrm{S}}=0$).
 
 ![5-6. ábra: A feszültségeltérés vetítése a szögérzékenység irányára](<../abrak/figures/chapter8/fig_8_4b_phase_detector_projection.png>)
 
@@ -430,13 +414,13 @@ $$
 \tag{5.24}
 $$
 
-A hangolt paraméterek $K_{P,\mathrm{S}}=209\ \text{s}^{-1}$, $K_{I,\mathrm{S}}=55\,674\ \text{s}^{-2}$ és $\omega_{\mathrm{S,max}}=2513{,}27\ \text{rad/s}$ ($6000\ \text{min}^{-1}$). A $\xi_\omega$ integrátort a HFI-hurokéhoz hasonló feltételes telítésgátlás védi: a kimeneti $\omega_{\mathrm{int}}^+$ telítésekor az integrátor csak akkor frissül, ha $e_{\mathrm{S}}$ visszafelé hajtja a korlátról. Míg a $\hat\theta_e^+$ szöget a gyors $\omega_{\mathrm{int}}^+$ lépteti tovább, a koordinátorhoz továbbított sebességjel maga az $\hat\omega_e^+=\xi_\omega^+$ integrátorállapot, így az arányos $K_{P,\mathrm{S}}\,e_{\mathrm{S}}$ tag nem visz át zajt a publikált sebességjelbe.
+A hangolt paraméterek $K_{P,\mathrm{S}}=209\ \text{s}^{-1}$, $K_{I,\mathrm{S}}=55\,674\ \text{s}^{-2}$ és $\omega_{\mathrm{S,max}}=2513{,}27\ \text{rad/s}$ ($6000\ \text{min}^{-1}$). A $\xi_\omega$ integrátort feltételes telítésgátlás védi: a kimeneti $\omega_{\mathrm{int}}^+$ telítésekor az integrátor csak akkor frissül, ha $e_{\mathrm{S}}$ visszafelé hajtja a korlátról. Míg a $\hat\theta_e^+$ szöget a gyors $\omega_{\mathrm{int}}^+$ lépteti tovább, a koordinátorhoz továbbított sebességjel maga az $\hat\omega_e^+=\xi_\omega^+$ integrátorállapot, így az arányos $K_{P,\mathrm{S}}\,e_{\mathrm{S}}$ tag nem visz át zajt a publikált sebességjelbe.
 
 ## 5.5. Hibrid állapotgép, inaktív ági előtöltés és tranziens védelem
 
 ### 5.5.1. A nyolcállapotú koordinátor és a sebességhiszterézis
 
-Az 5-7. ábrán látható koordinátor egyetlen $100\ \mu\text{s}$-os ciklusban csak az aktív megfigyelőág keresőtáblás számítását futtatja, míg az inaktív ág kizárólag a belső állapotait frissíti, így a processzorterhelés és az átváltási tranziens is kicsi marad [[79]](https://doi.org/10.1109/TIE.2006.870867), [[87]](https://doi.org/10.3390/electronics15163526), [[96]](https://doi.org/10.1109/TPEL.2022.3151769). A két ág közötti váltást $p=4$ póluspár mellett $300\ \text{min}^{-1}$ és $400\ \text{min}^{-1}$ fordulatszámnak megfelelő villamos szögsebesség-hiszterézis vezérli:
+Az 5-7. ábrán látható koordinátor egyetlen $100\ \mu\text{s}$-os ciklusban csak az aktív megfigyelőág keresőtáblás számítását futtatja, míg az inaktív ág kizárólag a belső állapotait frissíti, így a processzorterhelés és az átváltási tranziens is kicsi marad [[79]](https://doi.org/10.1109/TIE.2006.870867), [[87]](https://doi.org/10.3390/electronics15163526), [[96]](https://doi.org/10.1109/TPEL.2022.3151769). A két ág közötti váltást $300/400\ \text{min}^{-1}$ fordulatszámnak megfelelő sebességhiszterézis vezérli: e sáv alatt még kicsi a forgási feszültség az ellenállás- és holtidőhibákhoz képest, fölötte viszont már megbízható az SMO, és kikapcsolható az akusztikai zajt keltő nagyfrekvenciás vivő:
 
 $$
 \begin{gathered}
@@ -492,18 +476,18 @@ Az 5-2. táblázat összefoglalja, hogyan válaszol a kidolgozott architektúra 
 
 | Kiinduló korlát (4.7. alfejezet) | Tervezési válasz (5. fejezet) | Részletezés és ellenőrzés |
 |:---|:---|:---|
-| 1. Diagonális HFI-detektor előjelváltása és izotróp zárása | Háromintervallumos áramválasz-predikció a teljes $2\times 2$-es differenciális induktivitásmátrixszal és kétjelöltes LS-illesztéssel | 5.1.1., 5.3.2–5.3.3., 6.6.2. és 7.2–7.4. alfejezet |
+| 1. Diagonális HFI detektor előjelváltása és izotróp zárása | Háromintervallumos áramválasz-predikció a teljes $2\times 2$-es differenciális induktivitásmátrixszal és kétjelöltes LS illesztéssel | 5.1.1., 5.3.2–5.3.3., 6.6.2. és 7.2–7.4. alfejezet |
 | 2. Nagyfrekvenciás főirány-eltérés és érzéketlen tartományok | Áramnorma-függő ortogonális hasonlósági forgatás ($\alpha_{\mathrm{kal}}$) és explicit érzékenységi kapu ($\mathcal C:\ S>0{,}12\ \text{rad}^{-1}$) | 5.1.2., 5.3.3., 6.6.2. és 7.2. alfejezet |
 | 3. Durva utólagos szögtábla és hiányzó 6. felharmonikus | Kalibrált $\mathbf H_{A6,\mathrm{kal}}$, $\mathbf H_{B6,\mathrm{kal}}$ keresőtáblák közös középszögű és középponti kiértékeléssel | 5.1.3., 5.3.2., 6.6.5. és 7.7. alfejezet |
 | 4. Lassú, nyomatékzár nélküli pólusteszt és $q$ tengelyi nyeregpont | $\pm 45^\circ$-os nyeregpont-kiléptetés, nyomatékzár ($\mathbf i_{dq,\mathrm{ref}}=\mathbf 0$) alatti $1{,}6\ \text{ms}$-os bipoláris pólusteszt és fésűszűrt energiaarány | 5.3.4–5.3.5., 6.6.2. és 7.5. alfejezet |
-| 5. Összehangolatlan $L_{dq}=0$ EEMF-modell és aktívfluxus-szög | Szögátlagolt teljes fluxus- és induktivitástáblák az árammegfigyelőben és a fázisdetektorban | 5.1.1–5.1.2., 5.4.1., 6.6.3–6.6.4. és 7.3. alfejezet |
-| 6. Alulbecsült ellenállás és holtidő-kompenzálatlan feszültség | Eredő modell-ellenállás ($R_s=8{,}0\ \text{m}\Omega$) és közvetlen $\alpha\beta$ feszültségút holtidő-kompenzált SVPWM előtt | 5.1.1., 5.2.3., 6.6.3. és 7.8. alfejezet |
-| 7. Véges különbségi áramderivált nagyfrekvenciás zaja | A $\gamma_{\mathrm{SMO}}=0{,}25$ csillapítás kizárólag a forgórendszerbeli $\mathrm d\mathbf i_{dq}/\mathrm dt$ tagon, terhelésfüggő fáziseltolás nélkül | 5.4.1., 6.6.4. és 7.3–7.4. alfejezet |
-| 8. Explicit SMO-lépés kapcsolási rezgése és skálahibája | Kétlépéses implicit Super-Twisting árammegfigyelő simított $\phi(e)$ kapcsolófüggvénnyel és $2\pi$-periodikus vetítő fázisdetektorral | 5.4.2–5.4.3., 6.6.3. és 7.3. alfejezet |
+| 5. Összehangolatlan $L_{dq}=0$ EEMF modell és aktívfluxus-szög | Szögátlagolt teljes fluxus- és induktivitástáblák az árammegfigyelőben és a fázisdetektorban | 5.1.1–5.1.2., 5.4.1., 6.6.3–6.6.4. és 7.3. alfejezet |
+| 6. Alulbecsült ellenállás és holtidővel nem korrigált feszültség | Eredő állórész-ellenállás ($R_s=8{,}0\ \text{m}\Omega$) és közvetlen $\alpha\beta$ feszültségút holtidő-kompenzált SVPWM előtt | 5.1.1., 5.2.3., 6.6.3. és 7.8. alfejezet |
+| 7. Véges különbségi áramderivált nagyfrekvenciás zaja | A $\gamma_{\mathrm{SMO}}=0{,}25$ csillapítás kizárólag a forgórendszerbeli $\dot{\mathbf i}_{dq}$ tagon, terhelésfüggő fáziseltolás nélkül | 5.4.1., 6.6.4. és 7.3–7.4. alfejezet |
+| 8. Explicit SMO lépés kapcsolási rezgése és skálahibája | Kétlépéses implicit Super-Twisting árammegfigyelő simított $\phi(e)$ kapcsolófüggvénnyel és $2\pi$-periodikus vetítő fázisdetektorral | 5.4.2–5.4.3., 6.6.3. és 7.3. alfejezet |
 | 9. Explicit Euler-integrálás nagy sebességű fázis- és normahibája | Normatartó Cayley-előforgatás a $\mathbf z$ integrátoron, trigonometrikus függvényhívás nélkül | 5.4.2., F.3.5. és 7.3. alfejezet |
 | 10. Időzítőre épülő átváltás minőségkapu nélkül | Nyolcállapotú hibrid koordinátor ($300/400\ \text{min}^{-1}$ hiszterézis) érzékenységi és illesztési feltételekkel | 5.3.4., 5.5.1., 6.6.3. és 7.2–7.4. alfejezet |
-| 11. Átváltási szögugrás, vivőtorzítás és előtöltés hiánya | Folyamatos inaktív ági előtöltés, átadási vivőkioltás, $8$ ciklusos visszatöltés és $30^\circ$-os SMO-ugrásvédelem | 5.4.2., 5.5.2., 6.6.3. és 7.4. alfejezet |
-| 12. Az ADC-mintavétel és az SVPWM-élesítés időzítési eltérése | Cikluskezdeti pillanatkép, rögzített végrehajtási sorrend és $w_u=0{,}568$ intervallumon belüli feszültségsúlyozás | 5.2.1–5.2.3. és 7.1–7.2. alfejezet |
+| 11. Átváltási szögugrás, vivőtorzítás és előtöltés hiánya | Folyamatos inaktív ági előtöltés, átadási vivőkioltás, $8$ ciklusos visszatöltés és $30^\circ$-os SMO ugrásvédelem | 5.4.2., 5.5.2., 6.6.3. és 7.4. alfejezet |
+| 12. Az ADC mintavétel és az SVPWM élesítés időzítési eltérése | Cikluskezdeti pillanatkép, rögzített végrehajtási sorrend és $w_u=0{,}568$ intervallumon belüli feszültségsúlyozás | 5.2.1–5.2.3. és 7.1–7.2. alfejezet |
 
 **Tervezési határok és továbblépés.** A főirány-forgatás, a $g_6$ és $\phi_6$ harmonikus korrekció, valamint a kalibrációs küszöbök és erősítések mérési adatokon alapulnak. A mögöttes örvényáramú és telítési részfolyamatok különválasztása, illetve a teljes diszkrét tartományra kiterjedő analitikus stabilitásbizonyítás nem része a dolgozatnak. A kidolgozott architektúra zárt hurkú működését először a 6. fejezet szimulációs (MIL) vizsgálatai, majd a 7. fejezet próbapadi és célhardveres mérései ellenőrzik.
 

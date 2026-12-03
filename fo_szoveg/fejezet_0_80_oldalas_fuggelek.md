@@ -141,18 +141,17 @@ Az F-1. táblázat a dolgozatban használt rövidítéseket, az F-2. táblázat 
 | $\hat d$, $\hat q$ | a becsült forgórészszög által kijelölt hossz- és keresztirányú tengelyek |
 | $h$, $\eta_{\mathrm{pol}}$ | harmonikus rend, illetve a HFI pólusimpulzusának dimenziótlan energia-aszimmetriája |
 | $\theta_0$, $\theta_c$ | a HFI válaszablakának, illetve az SMO időlépésének középszöge |
-| $\delta$, $\delta_s$ | a HFI- és SMO-szögjelöltek középtől vett távolsága |
-| $\tilde{\mathbf d}_{i,\alpha\beta}$ | az SMO álló rendszerű, súlyozott áramderivált-becslése (5.18) |
+| $\delta$, $\delta_s$ | a HFI és SMO szögjelöltek középtől vett távolsága |
 | $\gamma_{\mathrm{SMO}}$ | az SMO forgórendszerbeli áramderivált-csillapítási tényezője (5.17)–(5.18) |
 | $\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}$ | az árammegfigyelő álló rendszerű differenciális induktivitásmátrixa (5.18) |
-| $e_0$, $e_{\mathrm H}$, $e_{\mathrm S}$ | nyers HFI-költséggradiens, a HFI-hurok skálázott hibajele és a radiánban megadott SMO-fáziskorrekció |
+| $e_0$, $e_{\mathrm H}$, $e_{\mathrm S}$ | nyers HFI költséggradiens, a HFI hurok skálázott hibajele és a radiánban megadott SMO fáziskorrekció |
 | $\mathbf e_i$ | az SMO áramhibavektora az álló rendszerben |
 | $\xi_\omega$, $\omega_{\mathrm{int}}$ | a fáziszárt hurok sebességintegrátorának állapota, illetve az SMO belső szögléptetési sebessége |
 | $K_P$, $K_I$, $K_A$ | a HFI harmadrendű fáziszárt hurkának arányos, integráló és gyorsulásbecslő erősítése |
 | $N_\pm$, $\mathcal J_\pm$, $\bar{\mathcal J}$, $\mathcal J_{\mathrm{lock}}$ | a HFI mért és jelölt szerinti áramválaszának korrelációösszege, normált illesztési költsége, szűrt átlaga és befogási küszöbe |
 | $S$, $S_{\min}$, $S_{\mathrm{ref}}$, $S_{\mathrm{lim}}$ | a HFI irányérzékenysége, kapuhatára, valamint normálási és csillapítási küszöbe (5.13)–(5.14) |
 | $\mathcal C$, $k_q$, $b$ | a HFI irányérzékenységi kapuja ($S>S_{\min}$), az érzékenységnormáló tényező és a vivőamplitúdó-tényező |
-| $m_{\mathrm H}$, $e_{\mathrm{lock}}$, $e_{\mathrm{unlock}}$ | a HFI-hurok normált, szűrt négyzetes hibamutatója, valamint a befogási és újrakeresési hibaküszöbök |
+| $m_{\mathrm H}$, $e_{\mathrm{lock}}$, $e_{\mathrm{unlock}}$ | a HFI hurok normált, szűrt négyzetes hibamutatója, valamint a befogási és újrakeresési hibaküszöbök |
 
 ## F.3. A paraméterazonosítás és a helyzetbecslő megvalósításának kiegészítései
 
@@ -184,19 +183,19 @@ T_{e,1}=p\left[
 $$
 
 $$
-J_m\frac{\mathrm d\omega_m}{\mathrm dt}=T_{e,\Sigma}-T_L-B\omega_m.
+J_m\dot\omega_m=T_{e,\Sigma}-T_L-B\omega_m.
 \tag{F.3}
 $$
 
 Az áram szerinti integrál zérus áramnál nulla minden szögön, a fogazási nyomatékhoz tartozó külön $W_0(\theta_e)$ koenergia-tagot pedig az (F.2) alak nem tartalmazza.
 
-**A mezőorientált szabályozás két időléptékű felépítése és munkaponti egyenletei.** A 2.2.1. alfejezet referencia-generáló ($1\ \text{ms}$) és belső áramszabályozó ($100\ \mu\text{s}$) szintjének felépítését az F-1. ábra mutatja.
+**A mezőorientált szabályozás két időléptékű felépítése és munkaponti egyenletei.** A 2.2.1. alfejezet referenciageneráló ($1\ \text{ms}$) és belső áramszabályozó ($100\ \mu\text{s}$) szintjének felépítését az F-1. ábra mutatja.
 
 ![F-1. ábra: A mezőorientált szabályozás funkcionális felépítése](<../abrak/figures/chapter2/fig_5_9_foc_cascade_architecture.png>)
 
-*F-1. ábra: A kéttekercselésű EPS-hajtás referencia-generáló és áramszabályozó szintje.*
+*F-1. ábra: A kéttekercselésű EPS hajtás referenciageneráló és áramszabályozó szintje.*
 
-A 2.2.2. alfejezetben hivatkozott, szögátlagolt fluxustérképre épülő MTPA-munkapontkeresés feltételes minimalizálása [[54]](https://doi.org/10.1109/tte.2016.2528505), a mezőgyengítő PI-korrekció ($U_{\mathrm{lim}}=k_v U_{\max}$) [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013) és a veszteségmentes lineáris MTPV-határpálya ($C=U_{\mathrm{lim}}/|\omega_e|$) [[53]](https://doi.org/10.1109/ISIE.2010.5637031):
+A 2.2.2. alfejezetben hivatkozott, szögátlagolt fluxustérképre épülő MTPA munkapontkeresés feltételes minimalizálása [[54]](https://doi.org/10.1109/tte.2016.2528505), a mezőgyengítő PI korrekció ($U_{\mathrm{lim}}=k_v U_{\max}$) [[18]](https://doi.org/10.1109/28.60058), [[19]](https://doi.org/10.1109/TIA.2002.803013) és a veszteségmentes lineáris MTPV határpálya ($C=U_{\mathrm{lim}}/|\omega_e|$) [[53]](https://doi.org/10.1109/ISIE.2010.5637031):
 
 $$
 \begin{aligned}
@@ -236,10 +235,10 @@ A 2.2.3. alfejezet belső áramszabályozójának teljes fluxustérképes feszü
 $$
 \begin{aligned}
 u_d^*&=u_{d,\mathrm{PI}}+R_\Sigma(T)i_d^*
-+L_{dd}\frac{\mathrm di_d^*}{\mathrm dt}+L_{dq}\frac{\mathrm di_q^*}{\mathrm dt}
++L_{dd}\dot i_d^*+L_{dq}\dot i_q^*
 +\omega_e\left(\frac{\partial\lambda_d}{\partial\theta_e}-\lambda_q\right),\\
 u_q^*&=u_{q,\mathrm{PI}}+R_\Sigma(T)i_q^*
-+L_{qd}\frac{\mathrm di_d^*}{\mathrm dt}+L_{qq}\frac{\mathrm di_q^*}{\mathrm dt}
++L_{qd}\dot i_d^*+L_{qq}\dot i_q^*
 +\omega_e\left(\frac{\partial\lambda_q}{\partial\theta_e}+\lambda_d\right),
 \end{aligned}
 \tag{F.7}
@@ -292,12 +291,12 @@ $$
 A (2.5) feszültségegyenletet a munkapont körül linearizálva ($\delta\mathbf i=\mathbf e_{I,h}$, $\delta\boldsymbol\lambda=\mathbf L_{dq}\mathbf e_{I,h}$), majd állandó $\omega_e$ mellett deriválva adódik a feszültségkorrekció [[15]](https://doi.org/10.1002/9781118524336):
 
 $$
-\delta\mathbf u_h=(R_\Sigma\mathbf I+\omega_e\mathbf J\mathbf L_{dq})\,\mathbf e_{I,h}+\mathbf L_{dq}\frac{\mathrm d\mathbf e_{I,h}}{\mathrm dt},
+\delta\mathbf u_h=(R_\Sigma\mathbf I+\omega_e\mathbf J\mathbf L_{dq})\,\mathbf e_{I,h}+\mathbf L_{dq}\dot{\mathbf e}_{I,h},
 \tag{F.10}
 $$
 
 $$
-\frac{\mathrm d\mathbf e_{I,h}}{\mathrm dt}
+\dot{\mathbf e}_{I,h}
 =h\omega_e\big[-\mathbf e_{c,h}\sin(h\theta_e)+\mathbf e_{s,h}\cos(h\theta_e)\big].
 \tag{F.11}
 $$
@@ -501,38 +500,38 @@ L_\Sigma-L_\Delta\cos(2\tilde\theta_H)\\
 \tag{F.25}
 $$
 
-**A kiinduló EEMF-SMO és az átváltás köztes egyenletei.** A 4.5. alfejezet kiinduló SMO-ága a (2.5) forgó $dq$ feszültségegyenletnek a (2.7) lineáris, kereszttelítődést és térbeli felharmonikusokat elhanyagoló alakjából ($\partial\boldsymbol\lambda_{dq}/\partial\theta_e=\mathbf 0$, $\mathbf L_{dq}=\operatorname{diag}(L_d,L_q)$) indul ki:
+**A kiinduló EEMF SMO és az átváltás köztes egyenletei.** A 4.5. alfejezet kiinduló SMO ága a (2.5) forgó $dq$ feszültségegyenletnek a (2.7) lineáris, kereszttelítődést és térbeli felharmonikusokat elhanyagoló alakjából ($\partial\boldsymbol\lambda_{dq}/\partial\theta_e=\mathbf 0$, $\mathbf L_{dq}=\operatorname{diag}(L_d,L_q)$) indul ki:
 
 $$
 \begin{bmatrix}u_d\\u_q\end{bmatrix}
 =R_s\begin{bmatrix}i_d\\i_q\end{bmatrix}
 +\begin{bmatrix}L_d&0\\0&L_q\end{bmatrix}
-\begin{bmatrix}\mathrm di_d/\mathrm dt\\\mathrm di_q/\mathrm dt\end{bmatrix}
+\begin{bmatrix}\dot i_d\\\dot i_q\end{bmatrix}
 +\omega_e\begin{bmatrix}-L_q i_q\\L_d i_d+\Psi_{\mathrm{PM}}\end{bmatrix}.
 \tag{F.26}
 $$
 
-A kiterjesztett indukált feszültségmodell (EEMF) [[22]](https://doi.org/10.1109/TIE.2003.809391) mindkét áramderivált együtthatójaként $L_d$-t használja az $\omega_e L_d i_d=\omega_e L_q i_d+\omega_e(L_d-L_q)i_d$ és $L_q\,\mathrm di_q/\mathrm dt=L_d\,\mathrm di_q/\mathrm dt-(L_d-L_q)\,\mathrm di_q/\mathrm dt$ felbontással:
+A kiterjesztett indukált feszültségmodell (EEMF) [[22]](https://doi.org/10.1109/TIE.2003.809391) mindkét áramderivált együtthatójaként $L_d$-t használja az $\omega_e L_d i_d=\omega_e L_q i_d+\omega_e(L_d-L_q)i_d$ és $L_q\dot i_q=L_d\dot i_q-(L_d-L_q)\dot i_q$ felbontással:
 
 $$
 \begin{gathered}
 \begin{bmatrix}u_d\\u_q\end{bmatrix}
 =\begin{bmatrix}R_s&-\omega_e L_q\\\omega_e L_q&R_s\end{bmatrix}
 \begin{bmatrix}i_d\\i_q\end{bmatrix}
-+L_d\begin{bmatrix}\mathrm di_d/\mathrm dt\\\mathrm di_q/\mathrm dt\end{bmatrix}
++L_d\begin{bmatrix}\dot i_d\\\dot i_q\end{bmatrix}
 +\begin{bmatrix}0\\E_{\mathrm{ext}}\end{bmatrix},\\
-E_{\mathrm{ext}}=\omega_e\bigl[\Psi_{\mathrm{PM}}+(L_d-L_q)i_d\bigr]-(L_d-L_q)\frac{\mathrm di_q}{\mathrm dt}.
+E_{\mathrm{ext}}=\omega_e\bigl[\Psi_{\mathrm{PM}}+(L_d-L_q)i_d\bigr]-(L_d-L_q)\dot i_q.
 \end{gathered}
 \tag{F.27}
 $$
 
-Az állórészi rendszerre áttérve ($\mathbf P(\theta_e)\,\mathrm d\mathbf i_{dq}/\mathrm dt=\mathrm d\mathbf i_{\alpha\beta}/\mathrm dt-\omega_e\mathbf J\mathbf i_{\alpha\beta}$) a $q$-irányú $E_{\mathrm{ext}}$ a helyzetinformációt hordozó $\mathbf e_{\alpha\beta}$ vektorrá alakul [[22]](https://doi.org/10.1109/TIE.2003.809391), amelyre a (4.6) megfigyelő épül:
+Az állórészi rendszerre áttérve ($\mathbf P(\theta_e)\dot{\mathbf i}_{dq}=\dot{\mathbf i}_{\alpha\beta}-\omega_e\mathbf J\mathbf i_{\alpha\beta}$) a $q$ irányú $E_{\mathrm{ext}}$ a helyzetinformációt hordozó $\mathbf e_{\alpha\beta}$ vektorrá alakul [[22]](https://doi.org/10.1109/TIE.2003.809391), amelyre a (4.6) megfigyelő épül:
 
 $$
 \begin{gathered}
 \mathbf u_{\alpha\beta}
 =R_s\mathbf i_{\alpha\beta}
-+L_d\frac{\mathrm d\mathbf i_{\alpha\beta}}{\mathrm dt}
++L_d\dot{\mathbf i}_{\alpha\beta}
 -\omega_e(L_d-L_q)\mathbf J\mathbf i_{\alpha\beta}
 +\mathbf e_{\alpha\beta},\\
 \mathbf e_{\alpha\beta}=\mathbf P(\theta_e)
@@ -627,17 +626,13 @@ $$
 **2. A HFI-ág diszkrét egyenletei, kisjelű stabilitása és pólustesztje (5.3. alfejezet).** A négylépéses, óramutató járásával megegyező irányban forgó, $-2{,}5\ \text{kHz}$-es vivőfeszültség-vektor az egymást követő ciklusokban ($k\bmod 4 = 0,1,2,3$) [[20]](https://doi.org/10.1109/28.703973), [[71]](https://doi.org/10.1109/TIA.2011.2126552):
 
 $$
-\mathbf u_{\mathrm{HFI},k}=
-\begin{bmatrix}
-u_{\alpha,\mathrm{HFI},k}\\
-u_{\beta,\mathrm{HFI},k}
-\end{bmatrix}
-\in
-\left\{
-\begin{bmatrix}0\\-U_{\mathrm{inj,eff}}\end{bmatrix},\ 
-\begin{bmatrix}-U_{\mathrm{inj,eff}}\\0\end{bmatrix},\ 
-\begin{bmatrix}0\\+U_{\mathrm{inj,eff}}\end{bmatrix},\ 
-\begin{bmatrix}+U_{\mathrm{inj,eff}}\\0\end{bmatrix}
+\mathbf u_{\mathrm{HFI},k}
+=\begin{bmatrix}u_{\alpha,\mathrm{HFI},k}\\u_{\beta,\mathrm{HFI},k}\end{bmatrix}
+\in U_{\mathrm{inj,eff}}\left\{
+\begin{bmatrix}0\\-1\end{bmatrix},\ 
+\begin{bmatrix}-1\\0\end{bmatrix},\ 
+\begin{bmatrix}0\\1\end{bmatrix},\ 
+\begin{bmatrix}1\\0\end{bmatrix}
 \right\},
 \tag{F.36}
 $$
@@ -738,9 +733,11 @@ Az (5.21) nemlineáris implicit egyenlet megoldásához a szoftver rögzített m
 
 $$
 \begin{gathered}
-\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I+\frac{K_2 T_s}{\varepsilon}\mathbf I\right)\mathbf e_i^{(0)}=\Delta\mathbf u,\\[4pt]
-\left[\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I+\operatorname{diag}\!\bigl(f'(e_{i,\alpha}^{(0)}),\ f'(e_{i,\beta}^{(0)})\bigr)\right]\bigl(\mathbf e_i-\mathbf e_i^{(0)}\bigr)=\\{} \Delta\mathbf u-\mathbf f\bigl(\mathbf e_i^{(0)}\bigr)\\
-{}-\left(\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I\right)\mathbf e_i^{(0)}.
+\mathbf A=\frac{\bar{\mathbf L}_{\alpha\beta,\mathrm{obs}}}{T_s}+\frac{1}{2}R_s\mathbf I,
+\qquad
+\left(\mathbf A+\frac{K_2 T_s}{\varepsilon}\mathbf I\right)\mathbf e_i^{(0)}=\Delta\mathbf u,\\[4pt]
+\Bigl[\mathbf A+\operatorname{diag}\!\bigl(f'(e_{i,\alpha}^{(0)}),\ f'(e_{i,\beta}^{(0)})\bigr)\Bigr]\bigl(\mathbf e_i-\mathbf e_i^{(0)}\bigr)
+=\Delta\mathbf u-\mathbf A\mathbf e_i^{(0)}-\mathbf f\bigl(\mathbf e_i^{(0)}\bigr).
 \end{gathered}
 \tag{F.44}
 $$
@@ -789,7 +786,7 @@ Az F-8. táblázat a kiinduló helyzetbecslő $111$ munkaponti és átváltási 
 
 **F-9. táblázat: A kiinduló helyzetbecslő előzetes MIL-próbáinak eredményei (6.5. alfejezet).** A HFI- és SMO-munkapontok értékelési ablaka $0{,}4\ldots0{,}5\ \text{s}$, az átváltási rámpáé $0\ldots2{,}2\ \text{s}$. A gondolatjel a nem közölt értékeket jelöli.
 
-| Eset és hurok | Szöghiba RMS [°] | Tengelyhiba RMS [°] | Sebességhiba RMS [min⁻¹] | Nyomatékkövetési hiba RMS [N m] | Átlagsebesség [min⁻¹] | Átlagnyomaték [N m] |
+| Eset és hurok | Szöghiba RMS [°] | Tengelyhiba RMS [°] | Sebességhiba RMS [min⁻¹] | Nyomatékhiba RMS [N m] | Átlag $n$ [min⁻¹] | Átlagnyomaték [N m] |
 |---|---:|---:|---:|---:|---:|---:|
 | HFI, állóhelyzet, nyílt | 3,336 | — | 6,420 | 0,014 | — | — |
 | HFI, 100 min⁻¹, +5 N m, nyílt | 179,205 | 0,995 | 6,339 | 0,532 | 100,929 | 5,532 |
@@ -840,7 +837,7 @@ A 6.6. alfejezetben és a 7. fejezetben vizsgált négy egymásra épülő szoft
 
 **F-11. táblázat: A hét kritikus kezdőszög és a $270^\circ$-os kontroll az alap- és a javított pólus-helyreállítási változatban (névleges táblák, zaj nélkül, szögek $3\ \text{ms}$-nál, szöghiba $0{,}6\ \text{s}$-os, átlagnyomaték $1{,}6\ \text{s}$-os $20\ \text{N}\,\text{m}$-es profilon).**
 
-| Kezdőszög [°] | Alapváltozat: szög az újrairányítás előtt → után [°] | Alapváltozat: átlagnyomaték [N m] | Javított változat: szög az újrairányítás előtt → után [°] | Javított változat: legnagyobb szöghiba [°] | Javított változat: átlagnyomaték [N m] |
+| Szög [°] | Alapváltozat: szög az újrairányítás előtt → után [°] | Alapváltozat: átlagnyomaték [N m] | Javított változat: szög az újrairányítás előtt → után [°] | Javított változat: legnagyobb szöghiba [°] | Javított változat: átlagnyomaték [N m] |
 |---|---|---|---|---|---|
 | 90 | 340,5 → 270,0 | 0,00 | 340,5 → 90,0 | 3,19 | 21,52 |
 | 105 | 329,8 → 285,0 | 0,00 | 329,8 → 105,0 | 3,35 | 21,46 |
@@ -853,40 +850,40 @@ A 6.6. alfejezetben és a 7. fejezetben vizsgált négy egymásra épülő szoft
 
 ![A pólusmegerősítés ideje, a szöghiba és az átlagnyomaték a kezdeti rotorszög függvényében](<../abrak/figures/chapter9/fig_9_initial_angle_diagnostics.png>)
 
-*F-17. ábra: Az alapfutások és a javított teljes profil HFI-indulási mutatói az első tekercsrendszeren.*
+*F-17. ábra: Az alapfutások és a javított teljes profil HFI indulási mutatói az első tekercsrendszeren.*
 
-A 6.6.2. alfejezetben vizsgált kilencpontos dinamikus irányváltási HFI-profil ($0$, $+400$ és $-400\ \text{min}^{-1}$-es fordulatszám-lépcsők $\pm 20\ \text{N}\,\text{m}$ terheléssel) teljes idősorait az F-18. ábra mutatja az első tekercsrendszeren.
+A 6.6.2. alfejezetben vizsgált kilencpontos dinamikus irányváltási HFI profil ($0$, $+400$ és $-400\ \text{min}^{-1}$-es fordulatszám-lépcsők $\pm 20\ \text{N}\,\text{m}$ terheléssel) teljes idősorait az F-18. ábra mutatja az első tekercsrendszeren.
 
 ![A kilencpontos dinamikus HFI-profil teljes idősorai](<../abrak/figures/chapter9/fig_9_21_nine_point_hfi_time_series.png>){width=88%}
 
-*F-18. ábra: A kilencpontos dinamikus HFI-profil fordulatszáma, nyomatéka és villamos szöghibája az első tekercsrendszeren.*
+*F-18. ábra: A kilencpontos dinamikus HFI profil fordulatszáma, nyomatéka és villamos szöghibája az első tekercsrendszeren.*
 
 ### F.4.3. A paraméter-perturbációs vizsgálat részletes eredményei
 
-A 6.6.4. alfejezet $18$ paraméter-perturbációs futásának részletes eredményeit a holtidő-kompenzáció bevezetése előtti és utáni C-kódállapotra az F-12. táblázat foglalja össze. Kikapcsolt holtidő-modellel és kompenzációval a HFI-profil névleges beállt hibája $0{,}149^\circ$, a $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 0{,}9$ eset $34{,}3^\circ$, a $4\times$ ADC-kvantálás pedig $114{,}4^\circ$ RMS lett. A HFI-profil rámpaideje $0{,}15\ \text{s}$, a hibrid profilé $0{,}25\ \text{s}$. Az átlagnyomaték-eltérés a munkapontonként átlagolt össznyomaték és a nyomatékreferencia közötti abszolút különbség maximuma, a $30^\circ$-ot meghaladó szöghiba mintaaránya pedig a teljes futásra vonatkozik.
+A 6.6.4. alfejezet $18$ paraméter-perturbációs futásának részletes eredményeit a holtidő-kompenzáció bevezetése előtti és utáni C kódállapotra az F-12. táblázat foglalja össze. Kikapcsolt holtidőmodellel és kompenzációval a HFI profil névleges beállt hibája $0{,}149^\circ$, a $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 0{,}9$ eset $34{,}3^\circ$, a $4\times$ ADC kvantálás pedig $114{,}4^\circ$ RMS lett. A HFI profil rámpaideje $0{,}15\ \text{s}$, a hibrid profilé $0{,}25\ \text{s}$. Az átlagnyomaték-eltérés a munkapontonként átlagolt össznyomaték és a nyomatékreferencia közötti abszolút különbség maximuma, a $30^\circ$-ot meghaladó szöghiba mintaaránya pedig a teljes futásra vonatkozik.
 
-**F-12. táblázat: A vizsgált MIL-szoftverváltozat 18 paraméter-perturbációs futásának részletes eredményei és a holtidő-kompenzáció előtti kódállapot beállt RMS-szöghibája. A két tekercsrendszer eredményei azonosak. A tr. a tranziens ablakot jelöli, $\lvert\Delta\bar T\rvert$ az átlagnyomaték abszolút eltérése.**
+**F-12. táblázat: A vizsgált MIL szoftverváltozat 18 paraméter-perturbációs futásának részletes eredményei és a holtidő-kompenzáció előtti kódállapot beállt szöghiba RMS értéke (profil: fordulatszám min⁻¹-ben, nyomaték). A két tekercsrendszer eredményei azonosak. A tr. a tranziens ablakot jelöli, $\lvert\Delta\bar T\rvert$ az átlagnyomaték abszolút eltérése.**
 
 | Profil | Perturbáció | Beállt RMS [°] | Korábbi kód RMS [°] | Beállt max. [°] | Tr. RMS [°] | Max. $\lvert\Delta\bar T\rvert$ [N m] | Max. $\Delta n$ [min⁻¹] | $\lvert\Delta\theta_e\rvert>30^\circ$ [%] |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **HFI (0 min⁻¹, 20 N m)** | Névleges eset | 1,100 | 0,16 | 1,574 | 1,488 | 0,351 | 3,26 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | $R_s\times 0{,}7$ ($-30\%$) | 0,814 | 0,28 | 1,253 | 1,371 | 0,345 | 3,26 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | $R_s\times 1{,}3$ ($+30\%$) | 1,066 | 0,22 | 1,508 | 1,561 | 0,356 | 3,26 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 0{,}9$ ($-10\%$) | 1,149 | 39,66 | 1,934 | 1,693 | 1,693 | 2,94 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 1{,}1$ ($+10\%$) | 1,302 | 0,33 | 1,862 | 1,592 | 2,343 | 3,58 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | $U_{\mathrm{DC}}=24\ \text{V}$ | 0,819 | 0,26 | 1,301 | 1,363 | 0,351 | 3,26 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | $U_{\mathrm{DC}}=32\ \text{V}$ | 1,067 | 0,25 | 1,532 | 1,551 | 0,351 | 3,26 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | Áramzaj $\sigma_i=0{,}1\ \text{A}$ | 1,018 | 0,39 | 2,040 | 1,454 | 0,351 | 3,26 | 0 |
-| **HFI (0 min⁻¹, 20 N m)** | $4\times$ ADC-kvantálás | **46,500** | **39,99** | **111,435** | 81,792 | 20,000 | 0,00 | **45,5** |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | Névleges eset | 1,270 | 0,21 | 1,566 | 1,481 | 0,389 | 1,55 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | $R_s\times 0{,}7$ ($-30\%$) | 0,979 | 0,24 | 1,302 | 1,269 | 0,389 | 1,55 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | $R_s\times 1{,}3$ ($+30\%$) | 1,260 | 0,22 | 1,506 | 1,497 | 0,389 | 1,55 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 0{,}9$ ($-10\%$) | 2,437 | **73,90** | 3,623 | 2,454 | 0,666 | 1,39 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 1{,}1$ ($+10\%$) | 1,447 | 1,10 | 1,903 | 1,514 | 1,430 | 1,71 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | $U_{\mathrm{DC}}=24\ \text{V}$ | 0,987 | 0,27 | 1,319 | 1,228 | 0,390 | 1,55 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | $U_{\mathrm{DC}}=32\ \text{V}$ | 1,331 | 0,27 | 1,828 | 1,510 | 0,389 | 1,55 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | Áramzaj $\sigma_i=0{,}1\ \text{A}$ | 1,215 | 0,41 | 2,627 | 1,474 | 0,389 | 1,55 | 0 |
-| **HFI+SMO (600 min⁻¹, 10 N m)** | $4\times$ ADC-kvantálás | **91,468** | **74,06** | **179,998** | 71,815 | 18,712 | 1,22 | **53,5** |
+| **HFI (0, 20 N·m)** | Névleges eset | 1,100 | 0,16 | 1,574 | 1,488 | 0,351 | 3,26 | 0 |
+| **HFI (0, 20 N·m)** | $R_s\times 0{,}7$ ($-30\%$) | 0,814 | 0,28 | 1,253 | 1,371 | 0,345 | 3,26 | 0 |
+| **HFI (0, 20 N·m)** | $R_s\times 1{,}3$ ($+30\%$) | 1,066 | 0,22 | 1,508 | 1,561 | 0,356 | 3,26 | 0 |
+| **HFI (0, 20 N·m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 0{,}9$ ($-10\%$) | 1,149 | 39,66 | 1,934 | 1,693 | 1,693 | 2,94 | 0 |
+| **HFI (0, 20 N·m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 1{,}1$ ($+10\%$) | 1,302 | 0,33 | 1,862 | 1,592 | 2,343 | 3,58 | 0 |
+| **HFI (0, 20 N·m)** | $U_{\mathrm{DC}}=24\ \text{V}$ | 0,819 | 0,26 | 1,301 | 1,363 | 0,351 | 3,26 | 0 |
+| **HFI (0, 20 N·m)** | $U_{\mathrm{DC}}=32\ \text{V}$ | 1,067 | 0,25 | 1,532 | 1,551 | 0,351 | 3,26 | 0 |
+| **HFI (0, 20 N·m)** | Áramzaj $\sigma_i=0{,}1\ \text{A}$ | 1,018 | 0,39 | 2,040 | 1,454 | 0,351 | 3,26 | 0 |
+| **HFI (0, 20 N·m)** | $4\times$ ADC kvantálás | **46,500** | **39,99** | **111,435** | 81,792 | 20,000 | 0,00 | **45,5** |
+| **HFI+SMO (600, 10 N·m)** | Névleges eset | 1,270 | 0,21 | 1,566 | 1,481 | 0,389 | 1,55 | 0 |
+| **HFI+SMO (600, 10 N·m)** | $R_s\times 0{,}7$ ($-30\%$) | 0,979 | 0,24 | 1,302 | 1,269 | 0,389 | 1,55 | 0 |
+| **HFI+SMO (600, 10 N·m)** | $R_s\times 1{,}3$ ($+30\%$) | 1,260 | 0,22 | 1,506 | 1,497 | 0,389 | 1,55 | 0 |
+| **HFI+SMO (600, 10 N·m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 0{,}9$ ($-10\%$) | 2,437 | **73,90** | 3,623 | 2,454 | 0,666 | 1,39 | 0 |
+| **HFI+SMO (600, 10 N·m)** | $(\boldsymbol\lambda_{dq},\mathbf L_{dq})\times 1{,}1$ ($+10\%$) | 1,447 | 1,10 | 1,903 | 1,514 | 1,430 | 1,71 | 0 |
+| **HFI+SMO (600, 10 N·m)** | $U_{\mathrm{DC}}=24\ \text{V}$ | 0,987 | 0,27 | 1,319 | 1,228 | 0,390 | 1,55 | 0 |
+| **HFI+SMO (600, 10 N·m)** | $U_{\mathrm{DC}}=32\ \text{V}$ | 1,331 | 0,27 | 1,828 | 1,510 | 0,389 | 1,55 | 0 |
+| **HFI+SMO (600, 10 N·m)** | Áramzaj $\sigma_i=0{,}1\ \text{A}$ | 1,215 | 0,41 | 2,627 | 1,474 | 0,389 | 1,55 | 0 |
+| **HFI+SMO (600, 10 N·m)** | $4\times$ ADC kvantálás | **91,468** | **74,06** | **179,998** | 71,815 | 18,712 | 1,22 | **53,5** |
 
 A 6.6.4. alfejezet fluxusskálázási sorozatának munkaponti hibaösszevetését az F-19. ábra, a 6.6.5. alfejezet szimulációs SMO hatodik harmonikus korrekciójának $20\ \text{N}\,\text{m}$-es egyoldalas amplitúdóértékeit pedig az F-13. táblázat mutatja.
 
@@ -903,39 +900,39 @@ A 6.6.4. alfejezet fluxusskálázási sorozatának munkaponti hibaösszevetésé
 
 ## F.5. Kiegészítő próbapadi eredmények és mérési feltételek
 
-### F.5.1. Mérési feltételek, reprodukciós alapelvek és referencia-korlátok
+### F.5.1. Mérési feltételek, reprodukciós alapelvek és referenciakorlátok
 
 ![F-20. ábra: A próbapadi hajtáslánc sematikus ábrázolása](<../abrak/figures/chapter10/fig_10_2_test_bench_schematic_single_panel.png>)
 
-*F-20. ábra: A próbapadi hajtáslánc és az EPS-motor vezérlőegysége (hivatkozás: 7.1. alfejezet).*
+*F-20. ábra: A próbapadi hajtáslánc és az EPS motor vezérlőegysége (hivatkozás: 7.1. alfejezet).*
 
 **Szimulációs reprodukciós feltételek.** A párosított modellvizsgálatok MATLAB/Simulink R2023b Update 5 környezetben készültek, harmadrendű Bogacki–Shampine fix lépésközű megoldóval és $10\ \mu\text{s}$-os lépésközzel. A szabályozás és a diagnosztika egyaránt $100\ \mu\text{s}$-os periódussal futott, a kezdeti villamos szög $0^\circ$ volt, a hozzáadott fázisáram-zaj pedig nulla. A szöghiba körszöghelyes visszahajtással, a nyomatékeltérés a két tekercsrendszer összegzett fizikai nyomatékából számítandó. Az átlagos nyomaték hibáját a motor eredeti időalapján kell értékelni, mert a diagnosztikai időrácsra történő átmintavételezés a vivőösszetevők miatt eltérő átlagot eredményezhet. A mozgó profil követési hibáihoz az indulást kizáró dinamikus időablak tartozik, nem állandósult munkaponti minősítés.
 
 **Próbapadi feldolgozási elvek és kódelérhetőség.** A nyomatékot Kistler 4503B sorozatú nyomatékmérő, a szögreferenciát az Infineon TLE5014SP16D mágneses szögadó szolgáltatta (7.1.2. alfejezet). A próbapadi statisztikák számításakor minden érvényes minta azonos súlyt kapott, a szórás a teljes vizsgált mintahalmazra vonatkozik, a szenzor nélküli kiválasztás feltétele pedig a becsült szög szerinti visszacsatolás. A sávdiagramok a teljes rögzített koordinátatartományt lefedik, de csak legalább $50$ mintás sávot jelenítenek meg. A beágyazott forráskód és a nyers mérési adatok a Knorr-Bremse megállapodása alapján zárt kezelésűek, ezért a mellékletben nem szerepelnek.
 
-**A próbapadi referenciajelek értelmezési korlátai.** A rendelkezésre álló felvételekben a szögreferencia és a feszültség–áram mintapárok fizikai mintavételi időpontja külön nem azonosítható. Az első gyors ellenőrző hibrid felvételen a $+4000$ és $-4000\ \text{min}^{-1}$ körüli átlagos SMO-szöghiba félösszege $-0{,}29^\circ$, félkülönbsége $-0{,}21^\circ$. Az utóbbi nagysága mintegy $2{,}2\ \mu\text{s}$ időeltolásnak felel meg (7.2. alfejezet). A referencia és a becslő időzítési hozzájárulásának elkülönítéséhez szinkronizált szög-, áram- és PWM-adatok, valamint egymástól függetlenül változtatott fordulatszám és terhelés szükséges.
+**A próbapadi referenciajelek értelmezési korlátai.** A rendelkezésre álló felvételekben a szögreferencia és a feszültség–áram mintapárok fizikai mintavételi időpontja külön nem azonosítható. Az első gyors ellenőrző hibrid felvételen a $+4000$ és $-4000\ \text{min}^{-1}$ körüli átlagos SMO szöghiba félösszege $-0{,}29^\circ$, félkülönbsége $-0{,}21^\circ$. Az utóbbi nagysága mintegy $2{,}2\ \mu\text{s}$ időeltolásnak felel meg (7.2. alfejezet). A referencia és a becslő időzítési hozzájárulásának elkülönítéséhez szinkronizált szög-, áram- és PWM adatok, valamint egymástól függetlenül változtatott fordulatszám és terhelés szükséges.
 
 A nyomatékkövetés értékelése az állandósult ablakokra vonatkozik. A két tekercsrendszer között közel fele-fele arányú megosztás adódott ($\lvert I_{q1}-I_{q2}\rvert<0{,}3\ \text{A}$). A nyomatékmérő lánc (Kistler 4503B) és a szögadó (TLE5014SP16D) fizikai pontossági korlátait a 7.1.2. alfejezet rögzíti, míg a nyomatéklánc független hitelesítéséhez a két tekercsrendszert külön és együttesen terhelő, közös időalapú vizsgálat szükséges.
 
 ### F.5.2. A 100 μs-os ellenőrző és végleges méréssorozatok összesítése
 
-Az alapfelvételeket két, $100\ \mu\text{s}$-os szög- és állapottelemetriával rögzített méréssorozat követte: az első ellenőrző sorozat már tartalmazta a Cayley-forgatást és az ági előtöltéseket, míg a végleges sorozat ECU-változata irányváltáskor módosítja a fáziszárt hurok erősítését. Az állapotváltások száma a szomszédos gyors minták eltérő állapotértékeinek száma, míg az ágváltás a HFI és az SMO közötti teljes átmenet.
+Az alapfelvételeket két, $100\ \mu\text{s}$-os szög- és állapottelemetriával rögzített méréssorozat követte: az első ellenőrző sorozat már tartalmazta a Cayley-forgatást és az ági előtöltéseket, míg a végleges sorozat ECU változata irányváltáskor módosítja a fáziszárt hurok erősítését. Az állapotváltások száma a szomszédos gyors minták eltérő állapotértékeinek száma, míg az ágváltás a HFI és az SMO közötti teljes átmenet.
 
-A forgó hajtásból induló előtöltéssel a tizenkét jelenetes ellenőrző hidegindítási felvételen mind a $12$ jelenet hibakód nélkül futott le: az állóhelyzeti indulás $13{,}91\ \text{ms}$, a 11 forgó indulás ($100\ldots 1500\ \text{min}^{-1}$) egységesen $0{,}79\ldots 0{,}81\ \text{ms}$ alatt zárolt, és a zárolás előtti legnagyobb szöghiba $\le 6{,}5^\circ$ maradt. A $\pm 4000\ \text{min}^{-1}$-es terheletlen szakaszokon a végleges hibrid és nagy sebességű felvételek SMO-hibájának RMS-értéke $0{,}94\ldots 1{,}04^\circ$ között maradt, és az első ellenőrző sorozat nagy sebességű profilján észlelt két átmeneti hibajelzés a végleges sorozatban már nem jelent meg. A végleges sorozat három jellemző terhelési és kormányzási profilját az F-21. ábra, a két gyors sorozat fő felvételeit és az öt kormányzási profil aktív ablakos eredményeit az F-14. táblázat, a hosszú hibrid felvétel szimulációs visszajátszásának idősorát pedig az F-22. ábra mutatja (7.1.3. és 7.6. alfejezet).
+A forgó hajtásból induló előtöltéssel a tizenkét jelenetes ellenőrző hidegindítási felvételen mind a $12$ jelenet hibakód nélkül futott le: az állóhelyzeti indulás $13{,}91\ \text{ms}$, a 11 forgó indulás ($100\ldots 1500\ \text{min}^{-1}$) egységesen $0{,}79\ldots 0{,}81\ \text{ms}$ alatt zárolt, és a zárolás előtti legnagyobb szöghiba $\le 6{,}5^\circ$ maradt. A $\pm 4000\ \text{min}^{-1}$-es terheletlen szakaszokon a végleges hibrid és nagy sebességű felvételek SMO hibájának RMS értéke $0{,}94\ldots 1{,}04^\circ$ között maradt, és az első ellenőrző sorozat nagy sebességű profilján észlelt két átmeneti hibajelzés a végleges sorozatban már nem jelent meg. A végleges sorozat három jellemző terhelési és kormányzási profilját az F-21. ábra, a két gyors sorozat fő felvételeit és az öt kormányzási profil aktív ablakos eredményeit az F-14. táblázat, a hosszú hibrid felvétel szimulációs visszajátszásának idősorát pedig az F-22. ábra mutatja (7.1.3. és 7.6. alfejezet).
 
 ![F-21. ábra: A végleges próbapadi terhelési és kormányzási profilok](<../abrak/figures/chapter10/fig_10_2a_bench_profile_overview.png>)
 
 *F-21. ábra: A végleges próbapadi terhelési és kormányzási profilok. A (c) panel sorrendje: parkolás ($120$, $250$ és $350^\circ/\text{s}$), kitérés ($540^\circ/\text{s}$), nyolcas profil.*
 
-**F-14. táblázat: A $100\ \mu\text{s}$-os ellenőrző és végleges méréssorozatok fő felvételei és az öt próbapadi EPS-kormányzási profil szöghiba-statisztikája (zárójelben az első ellenőrző méréssorozat megfelelő értékei, ahol a véglegesített ECU-kód új mérést tartalmaz).**
+**F-14. táblázat: A $100\ \mu\text{s}$-os ellenőrző és végleges méréssorozatok fő felvételei és az öt próbapadi EPS kormányzási profil szöghiba-statisztikája (zárójelben az első ellenőrző méréssorozat megfelelő értékei, ahol a véglegesített ECU kód új mérést tartalmaz).**
 
-| Felvétel / Vezetési ciklus | Időtartam [s] | Hibamentes arány [%] | HFI RMS [°] | SMO RMS [°] | Teljes RMS [°] | $100\ \mu\text{s}$ váltási lökés max. (HFI→SMO / SMO→HFI) [°] |
+| Felvétel / Vezetési ciklus | Időtartam [s] | Siker [%] | HFI RMS [°] | SMO RMS [°] | Teljes RMS [°] | $100\ \mu\text{s}$ váltási lökés max. (HFI→SMO / SMO→HFI) [°] |
 |---|---:|---:|---:|---:|---:|---:|
-| Kezdőszög-sorozat — beállt üresjárat / teljes $+10\ \text{N}\,\text{m}$-rel (35 / 48 indítás) | 250,2 (226,4) | 100 | 1,85 / 2,29 (2,04 / 2,61) | — | 1,85 / 2,29 (2,04 / 2,61) | — |
+| Kezdőszög-sorozat: beállt üresjárat / teljes $+10\ \text{N}\,\text{m}$-rel (35 / 48 indítás) | 250,2 (226,4) | 100 | 1,85 / 2,29 (2,04 / 2,61) | — | 1,85 / 2,29 (2,04 / 2,61) | — |
 | Hibrid validációs felvétel (46 lépés, végleges / első) | 151,6 (152,0) | 100 | 3,56 (3,56) | 2,96 (3,73) | 3,33 (3,63) | 0,20 / 0,12 (0,33 / 0,37) |
 | Hidegindítási ellenőrző felvétel (12 jelenet) | 80,7 | 100 | 3,14 | 3,98 | 3,70 | 2,73 / 0,23 |
 | Nagy sebességű felvétel ($\pm 4000\ \text{min}^{-1}$, $\pm 25\ \text{N}\,\text{m}$, végleges / első) | 62,9 (63,4) | 100 (99,99) | 5,72 (5,74) | 5,44 (5,97) | 5,58 (5,86) | 0,11 / 0,03 (0,21 / 0,64) |
-| Vezetésiciklus-felvétel — teljes mérés (végleges / első) | 122,1 (126,1) | 100 | 4,39 (4,67) | 3,80 (4,12) | 4,02 (4,32) | 0,24 / 0,10 (0,39 / 1,09) |
+| Vezetésiciklus-felvétel: teljes mérés (végleges / első) | 122,1 (126,1) | 100 | 4,39 (4,67) | 3,80 (4,12) | 4,02 (4,32) | 0,24 / 0,10 (0,39 / 1,09) |
 | ↳ 1. Parkolási kormányzás, $120^\circ/\text{s}$ (aktív ablak) | 35,1 | 100 | 4,22 (4,32) | 3,83 (3,75) | 3,88 (3,81) | — |
 | ↳ 2. Parkolási kormányzás, $250^\circ/\text{s}$ (aktív ablak) | 16,8 | 100 | 5,91 (6,28) | 4,04 (4,77) | 4,20 (4,89) | — |
 | ↳ 3. Parkolási kormányzás, $350^\circ/\text{s}$ (aktív ablak) | 14,5 | 100 | 6,07 (8,36) | 3,86 (4,69) | 4,06 (5,05) | — |

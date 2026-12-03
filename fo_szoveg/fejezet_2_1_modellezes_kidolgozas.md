@@ -26,7 +26,7 @@ A $2\times3$ fázisú inverter villamos topológiáját a 2-3. ábra szemléltet
 
 *2-3. ábra: A két független háromfázisú MOSFET-híd és az elszigetelt csillagpontú ABC ($H1$), illetve UVW ($H2$) tekercsrendszerek villamos topológiája.*
 
-A modell eredő ellenállása a tekercs-, csatlakozási és félvezető-híd-ellenállást tartalmazza: $R_\Sigma(T)=R_s(T)+R_{\mathrm{csatl}}(T)+R_{\mathrm{FET}}(T)$ (3.2. alfejezet). A hajtás fő adatait a 2-1. táblázat foglalja össze.
+A modell eredő ellenállása a tekercs-, a csatlakozási és a félvezető híd ellenállását is tartalmazza: $R_\Sigma(T)=R_s(T)+R_{\mathrm{csatl}}(T)+R_{\mathrm{FET}}(T)$ (3.2. alfejezet). A hajtás fő adatait a 2-1. táblázat foglalja össze.
 
 **2-1. táblázat: A vizsgált hajtás és a modell főbb adatai.**
 
@@ -42,9 +42,9 @@ A modell eredő ellenállása a tekercs-, csatlakozási és félvezető-híd-ell
 | Differenciális induktivitások, $L_{dd}, L_{qq}$ | Zérus áramnál: $L_{dd}=46{,}7\ \mu\text{H}$, $L_{qq}=84{,}1\ \mu\text{H}$, mezőgyengítési pontban $(-140\ \text{A},0\ \text{A})$: $L_{dd}=84{,}7\ \mu\text{H}$, $L_{qq}=101{,}1\ \mu\text{H}$ |
 | Tehetetlenségi nyomaték, $J_m$ | $0{,}002\ \text{kg}\,\text{m}^2$ (az adatlap $\approx 0{,}0018\ \text{kg}\,\text{m}^2$ értékének kerekítése) |
 | Áramhurok mintavételi ideje, impulzusszélesség-modulációs (PWM) frekvencia | $100\ \mu\text{s}$, $10\ \text{kHz}$ |
-| Fázisellenállás ($22\,{}^\circ\text{C}$-on) | Tekercsellenállás: $R_s=6{,}43\ \text{m}\Omega$ ($22{,}4\ \mu\Omega/\text{K}$), csatlakozásokkal és félvezető-híddal vett eredő: $R_\Sigma=7{,}82\ \text{m}\Omega$ (3.2. alfejezet) |
+| Fázisellenállás ($22\,{}^\circ\text{C}$-on) | Tekercsellenállás: $R_s=6{,}43\ \text{m}\Omega$ ($22{,}4\ \mu\Omega/\text{K}$), csatlakozásokkal és félvezető híddal vett eredő: $R_\Sigma=7{,}82\ \text{m}\Omega$ (3.2. alfejezet) |
 
-**Szaliencia és reluktancia-elv.** A beágyazott mágnesek miatt a $d$ tengelyű fluxus a kis permeabilitású mágnesen és fluxusgátakon, a $q$ tengelyű fluxus ezeket megkerülve, vasban záródik [[17]](https://doi.org/10.1109/TIA.1986.4504786). Így telítetlenül $\mathcal R_q<\mathcal R_d$, ezért az $L=N^2/\mathcal R$ szerint $L_q>L_d$ ($N$ a menetszám). A szalienciaarány:
+**Szaliencia és reluktanciaelv.** A beágyazott mágnesek miatt a $d$ tengelyű fluxus a kis permeabilitású mágnesen és fluxusgátakon, a $q$ tengelyű fluxus ezeket megkerülve, vasban záródik [[17]](https://doi.org/10.1109/TIA.1986.4504786). Így telítetlenül $\mathcal R_q<\mathcal R_d$, ezért az $L=N^2/\mathcal R$ szerint $L_q>L_d$ ($N$ a menetszám). A szalienciaarány:
 
 $$
 \xi=\frac{L_q}{L_d}>1 .
@@ -58,33 +58,34 @@ Az $L_q>L_d$ viszony telítésfüggő, ezért munkapontonként ellenőrizendő. 
 Az amplitúdóinvariáns Clarke-transzformáció egy háromfázisú tekercsrendszerre vonatkozik. Az $a,b,c$ fázisok a $H1$, az $u,v,w$ fázisok a $H2$ tekercsrendszerhez tartoznak. A transzformáció a $120^\circ$-kal eltolt fázismennyiségeket az állórészi, ortogonális $\alpha\beta$ rendszerbe képezi. Szimmetrikus, zérussorrend nélküli áramra ($i_a+i_b+i_c=0$): $i_\alpha=\tfrac23(i_a-\tfrac12i_b-\tfrac12i_c)=i_a$, $i_\beta=\tfrac1{\sqrt3}(i_b-i_c)$. A Park-transzformáció az $\alpha\beta$ rendszert a forgórész $\theta_e=p\theta_m$ villamos szögével forgó $dq$ rendszerbe viszi, ahol az állandósult szinuszos mennyiségek állandó komponensekké válnak:
 
 $$
+\begin{gathered}
 \mathbf P(\theta_e)=
 \begin{bmatrix}\cos\theta_e&-\sin\theta_e\\
-\sin\theta_e&\cos\theta_e\end{bmatrix},
-\qquad
+\sin\theta_e&\cos\theta_e\end{bmatrix},\\
 \mathbf x_{\alpha\beta}=\mathbf P(\theta_e)\mathbf x_{dq},
 \qquad
 \mathbf x_{dq}=\mathbf P^T(\theta_e)\mathbf x_{\alpha\beta}.
+\end{gathered}
 \tag{2.2}
 $$
 
-A forgó rendszer deriváltja $\mathrm d\mathbf P/\mathrm dt=\omega_e\mathbf P\mathbf J$, ahol $\mathbf J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ a $+90^\circ$-os forgatómátrix. A mechanikai és villamos mennyiségek kapcsolata $\theta_e=p\theta_m$, $\omega_e=p\omega_m$. A $\tfrac23$-os Clarke-normálás miatt a $dq$ vektor hossza a fázismennyiség csúcsértéke. A teljesítményben ezért $\tfrac32$ szorzó szerepel: $p_{\mathrm{el}}=\tfrac32(u_di_d+u_qi_q)=\tfrac32\mathbf u_{dq}^T\mathbf i_{dq}$ [[16]](https://doi.org/10.1002/9780470876541).
+A forgó rendszer időderiváltja $\dot{\mathbf P}=\omega_e\mathbf P\mathbf J$, ahol $\mathbf J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ a $+90^\circ$-os forgatómátrix. A mechanikai és villamos mennyiségek kapcsolata $\theta_e=p\theta_m$, $\omega_e=p\omega_m$. A $\tfrac23$-os Clarke-normálás miatt a $dq$ vektor hossza a fázismennyiség csúcsértéke. A teljesítményben ezért $\tfrac32$ szorzó szerepel: $p_{\mathrm{el}}=\tfrac32(u_di_d+u_qi_q)=\tfrac32\mathbf u_{dq}^T\mathbf i_{dq}$ [[16]](https://doi.org/10.1002/9780470876541).
 
 A $W(x)$ operátor a szöget a $[0;2\pi)$, a $W_\pi(x)$ a szögkülönbséget a $[-\pi;\pi)$ tartományba hajtja vissza (a fő rövidítéseket és jelöléseket az F.2. függelék F-1. és F-2. táblázata foglalja össze).
 
 ### 2.1.3. Teljes fluxusmodell és áramdinamika
 
-Egy háromfázisú tekercsrendszer állórészi feszültségegyenlete $\mathbf u_{\alpha\beta}=R_s\mathbf i_{\alpha\beta}+\mathrm d\boldsymbol\lambda_{\alpha\beta}/\mathrm dt$. A (2.2) Park-transzformációval és $\mathrm d\mathbf P(\theta_e)/\mathrm dt=\omega_e\mathbf P(\theta_e)\mathbf J$ deriváltjával a forgó $dq$ rendszer általános feszültségegyenlete [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541):
+Egy háromfázisú tekercsrendszer állórészi feszültségegyenlete $\mathbf u_{\alpha\beta}=R_s\mathbf i_{\alpha\beta}+\dot{\boldsymbol\lambda}_{\alpha\beta}$. A (2.2) Park-transzformációval és $\dot{\mathbf P}(\theta_e)=\omega_e\mathbf P(\theta_e)\mathbf J$ időderiváltjával a forgó $dq$ rendszer általános feszültségegyenlete [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541):
 
 $$
 \mathbf u_{dq}
 =R_s\mathbf i_{dq}
-+\frac{\mathrm d\boldsymbol\lambda_{dq}}{\mathrm dt}
++\dot{\boldsymbol\lambda}_{dq}
 +\omega_e\mathbf J\boldsymbol\lambda_{dq}.
 \tag{2.3}
 $$
 
-A telítődés és a kereszttelítődés miatt az átlagfluxus ($\bar{\boldsymbol\lambda}(\mathbf i_{dq})$) nemlineárisan függ az áramtól. Erre páros rendű térbeli fluxus-felharmonikusok rakódnak. Forrásuk a fázisaszimmetria ($2\theta_e$), az egytekercses gerjesztés félkerületi aszimmetriája ($4\theta_e$), valamint a $12$ horony és a $8$ pólus kölcsönhatása ($6\theta_e$). A $h\in\{2,4,6\}$ rendű összetevőket a 3.4. alfejezet tárgyalja, a teljes kifejezést az F.3.1. alfejezet adja meg [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541), [[98]](https://doi.org/10.1109/TPEL.2021.3084558). A fluxus időderiváltját a láncszabály $\mathrm d\boldsymbol\lambda_{dq}/\mathrm dt=\mathbf L_{dq}\,\mathrm d\mathbf i_{dq}/\mathrm dt+\omega_e(\partial\boldsymbol\lambda_{dq}/\partial\theta_e)$ alakban bontja fel, ahol $\mathbf L_{dq}$ a $2\times2$-es differenciális induktivitásmátrix:
+A telítődés és a kereszttelítődés miatt az átlagfluxus ($\bar{\boldsymbol\lambda}(\mathbf i_{dq})$) nemlineárisan függ az áramtól. Erre páros rendű térbeli fluxus-felharmonikusok rakódnak. Forrásuk a fázisaszimmetria ($2\theta_e$), az egytekercses gerjesztés félkerületi aszimmetriája ($4\theta_e$), valamint a $12$ horony és a $8$ pólus kölcsönhatása ($6\theta_e$). A $h\in\{2,4,6\}$ rendű összetevőket a 3.4. alfejezet tárgyalja, a teljes kifejezést az F.3.1. alfejezet adja meg [[15]](https://doi.org/10.1002/9781118524336), [[16]](https://doi.org/10.1002/9780470876541), [[98]](https://doi.org/10.1109/TPEL.2021.3084558). A fluxus időderiváltját a láncszabály $\dot{\boldsymbol\lambda}_{dq}=\mathbf L_{dq}\dot{\mathbf i}_{dq}+\omega_e(\partial\boldsymbol\lambda_{dq}/\partial\theta_e)$ alakban bontja fel, ahol $\mathbf L_{dq}$ a $2\times2$-es differenciális induktivitásmátrix:
 
 $$
 \mathbf L_{dq}=
@@ -98,19 +99,19 @@ Behelyettesítve adódik a forgó $dq$ rendszerű áramdinamikai egyenlet:
 $$
 \mathbf u_{dq}
 =R_s\mathbf i_{dq}
-+\mathbf L_{dq}\frac{\mathrm d\mathbf i_{dq}}{\mathrm dt}
++\mathbf L_{dq}\dot{\mathbf i}_{dq}
 +\omega_e\left(
 \frac{\partial\boldsymbol\lambda_{dq}}{\partial\theta_e}
 +\mathbf J\boldsymbol\lambda_{dq}\right).
 \tag{2.5}
 $$
 
-A (2.5) egyenletet balról $\mathbf P(\theta_e)$-vel szorozva és az $\mathrm d\mathbf i_{dq}/\mathrm dt=\mathbf P^T(\theta_e)\,\mathrm d\mathbf i_{\alpha\beta}/\mathrm dt-\omega_e\mathbf J\mathbf i_{dq}$ összefüggést behelyettesítve adódik az állórészi induktivitásmátrixszal ($\mathbf L_{\alpha\beta}=\mathbf P\mathbf L_{dq}\mathbf P^T$) felírt állapotegyenlet:
+A (2.5) egyenletet balról $\mathbf P(\theta_e)$-vel szorozva és a $\dot{\mathbf i}_{dq}=\mathbf P^T(\theta_e)\dot{\mathbf i}_{\alpha\beta}-\omega_e\mathbf J\mathbf i_{dq}$ összefüggést behelyettesítve adódik az állórészi induktivitásmátrixszal ($\mathbf L_{\alpha\beta}=\mathbf P\mathbf L_{dq}\mathbf P^T$) felírt állapotegyenlet:
 
 $$
 \mathbf u_{\alpha\beta}
 =R_s\mathbf i_{\alpha\beta}
-+\mathbf L_{\alpha\beta}\frac{\mathrm d\mathbf i_{\alpha\beta}}{\mathrm dt}
++\mathbf L_{\alpha\beta}\dot{\mathbf i}_{\alpha\beta}
 +\omega_e\mathbf P(\theta_e)\left(
 \frac{\partial\boldsymbol\lambda_{dq}}{\partial\theta_e}
 +\mathbf J\boldsymbol\lambda_{dq}
@@ -127,7 +128,7 @@ $$
 \tag{2.7}
 $$
 
-Ekkor a (2.5) egyenlet $u_d=R_si_d+L_d\,\mathrm di_d/\mathrm dt-\omega_eL_qi_q$ és $u_q=R_si_q+L_q\,\mathrm di_q/\mathrm dt+\omega_eL_di_d+\omega_e\Psi_{\mathrm{PM}}$ alakú, és nagy fordulatszámon az $\omega_e\Psi_{\mathrm{PM}}$ feszültségnövekedés miatt negatív $i_d$ áramú mezőgyengítés szükséges.
+Ekkor a (2.5) egyenlet $u_d=R_si_d+L_d\dot i_d-\omega_eL_qi_q$ és $u_q=R_si_q+L_q\dot i_q+\omega_eL_di_d+\omega_e\Psi_{\mathrm{PM}}$ alakú, és nagy fordulatszámon az $\omega_e\Psi_{\mathrm{PM}}$ feszültségnövekedés miatt negatív $i_d$ áramú mezőgyengítés szükséges.
 
 ### 2.1.4. Nyomaték és mechanika
 
@@ -143,7 +144,7 @@ T_{e,1}=\frac32p\left[\Psi_{\mathrm{PM}}i_q+(L_d-L_q)i_di_q\right].
 \tag{2.9}
 $$
 
-Az első tag az $i_q$-val arányos mágnesnyomaték, a második a reluktancianyomaték, amely $L_d<L_q$ és $i_d<0$ mellett növeli az eredő nyomatékot. A két tekercsrendszer összegzett $T_{e,\Sigma}=T_{e,1}+T_{e,2}$ nyomatékából, a $T_L$ terhelőnyomatékból és a $B$ viszkózus csillapításból a forgórész mozgásegyenlete $J_m\,\mathrm d\omega_m/\mathrm dt=T_{e,\Sigma}-T_L-B\omega_m$ (F.3.1. alfejezet).
+Az első tag az $i_q$-val arányos mágnesnyomaték, a második a reluktancianyomaték, amely $L_d<L_q$ és $i_d<0$ mellett növeli az eredő nyomatékot. A két tekercsrendszer összegzett $T_{e,\Sigma}=T_{e,1}+T_{e,2}$ nyomatékából, a $T_L$ terhelőnyomatékból és a $B$ viszkózus csillapításból a forgórész mozgásegyenlete $J_m\dot\omega_m=T_{e,\Sigma}-T_L-B\omega_m$ (F.3.1. alfejezet).
 
 ### 2.1.5. Mágneses telítődés és inverter-nemlinearitások
 
